@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { MotionConfig } from "motion/react";
+import { AuthProvider } from "@/providers/auth-provider";
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
@@ -20,7 +21,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      <AuthProvider>
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      </AuthProvider>
     </ThemeProvider>
   );
 }

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
+import { AuthNavActions } from "@/components/auth/auth-nav-actions";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -132,13 +133,17 @@ export function DesignProof() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-border/80">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <BrandLogo />
-          <div className="flex items-center gap-2">
-            <Badge variant="outline" className="hidden sm:inline-flex">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-8">
+          <span className="shrink-0">
+            <BrandLogo className="hidden sm:inline-flex" />
+            <BrandLogo showWordmark={false} className="sm:hidden" markClassName="size-9" />
+          </span>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Badge variant="outline" className="hidden lg:inline-flex">
               Field guide · v0.1
             </Badge>
-            <ThemeToggle />
+            <AuthNavActions />
+            <ThemeToggle className="size-9" />
           </div>
         </div>
       </header>
