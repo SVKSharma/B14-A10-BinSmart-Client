@@ -175,14 +175,16 @@ const ADMIN_NAV: RoleNavConfig = {
       label: "Service areas",
       description: "Pickup zones across Dhaka",
       icon: MapPinIcon,
-      live: false,
+      live: true,
+      activeMatch: ["/admin/areas"],
     },
     {
       href: "/admin/recycling-centers",
       label: "Recycling centres",
       description: "Partner sorting and recycling facilities",
       icon: FactoryIcon,
-      live: false,
+      live: true,
+      activeMatch: ["/admin/recycling-centers"],
     },
     {
       href: "/admin/profile",
