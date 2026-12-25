@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="Waste category illustration">
+  <rect width="512" height="384" rx="32" fill="#DFF5D8"/>
+  <circle cx="430" cy="70" r="46" fill="#C9F26B" opacity=".35"/>
+  <path d="M0 330c90-26 180-16 270 0s160 12 242-10v64H0z" fill="#10231B" opacity=".08"/>
+  <g stroke="#10231B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="208" y="104" width="96" height="36" rx="12" fill="#F6F2E8"/>
+    <path d="M220 140h72l12 34v124a20 20 0 0 1-20 20h-56a20 20 0 0 1-20-20V174z" fill="#A8D5FF"/>
+    <path d="M220 188h72M220 248h72" fill="none" stroke="#5673F5" stroke-width="6"/>
+    <path d="M256 140V106" fill="none"/>
+    <rect x="320" y="220" width="76" height="98" rx="14" fill="#F6F2E8"/>
+    <rect x="336" y="196" width="44" height="24" rx="8" fill="#C9F26B"/>
+    <path d="M336 252h44" fill="none" stroke-width="6"/>
+    <path d="M112 226l34-56 34 56z" fill="#C9F26B"/>
+    <path d="M124 226h44l-10 72h-24z" fill="#F6F2E8"/>
+  </g>
+</svg>

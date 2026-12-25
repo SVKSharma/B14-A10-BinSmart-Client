@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="Waste category illustration">
+  <rect width="512" height="384" rx="32" fill="#E9ECF2"/>
+  <circle cx="430" cy="70" r="46" fill="#B8C4D6" opacity=".35"/>
+  <path d="M0 330c90-26 180-16 270 0s160 12 242-10v64H0z" fill="#10231B" opacity=".08"/>
+  <g stroke="#10231B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="208" cy="148" rx="62" ry="20" fill="#F6F2E8"/>
+    <path d="M146 148v118a62 20 0 0 0 124 0V148" fill="#C9D4E2"/>
+    <path d="M146 184a62 20 0 0 0 124 0M146 220a62 20 0 0 0 124 0" fill="none" stroke-width="6"/>
+    <path d="M320 196h84l-8 112a14 14 0 0 1-14 12h-40a14 14 0 0 1-14-12z" fill="#F6F2E8"/>
+    <ellipse cx="362" cy="196" rx="42" ry="14" fill="#FFD36B"/>
+    <path d="M330 250h64" fill="none" stroke-width="6"/>
+    <path d="M112 204l42-22 14 42-42 20z" fill="#C9F26B"/>
+    <path d="M110 230l50 30" fill="none" stroke-width="6"/>
+  </g>
+</svg>
