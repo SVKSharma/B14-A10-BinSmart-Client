@@ -49,6 +49,15 @@ Google OAuth is configured on the Express server; its authorized redirect URI us
 
 Admin accounts are promoted manually in Atlas (`role: "admin"`). Operator accounts are created by an Admin in a later section with a temporary password and forced first-login change.
 
+## Image uploads
+
+Shared upload pieces for every role:
+
+- `src/lib/image-compression.ts`: validates the browser file type (JPG/PNG/WebP), decodes the image, scales it to at most 2560 px on the longest side and re-encodes to WebP when the file is larger than 3.5 MB, so most phone photos upload under the server's 4 MB limit. Files over 25 MB are rejected before decode.
+- `src/lib/uploads.ts`: `uploadImage(file, { purpose, onProgress, onPrepared, signal })` runs preparation then `POST /api/uploads` via XMLHttpRequest (real progress), validates the response DTO, normalizes errors to `ApiError`, and broadcasts the session-invalid event on 401 / disabled-account 403. `sendPreparedImage` uses the same pipeline for a pre-prepared blob.
+- `src/components/uploads/image-uploader.tsx`: reusable controlled `ImageUploader` (preview, drag-and-drop, progress bar, optimise note, retry, replace, remove, avatar or card layout, accessible label/error/status wiring). Uses `next/image` with `i.ibb.co` allowed through `images.remotePatterns` in `next.config.ts`, and object URLs (`blob:`) for local previews.
+- The guarded dashboard placeholders (`/dashboard`, `/operator/dashboard`, `/admin/dashboard`) include a temporary `UploadPreviewCard` proving the full browser → Express → ImgBB path with the `profile` purpose. Saving the image onto the profile is Section 7; category/operator/waste/collection-proof uploads reuse the same `ImageUploader` with their own purpose in their feature sections.
+
 ## Scripts
 
 ```bash

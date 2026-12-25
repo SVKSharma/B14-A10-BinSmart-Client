@@ -27,6 +27,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { UploadPreviewCard } from "@/components/uploads/upload-preview-card";
 
 const ROLE_COPY: Record<
   UserRole,
@@ -195,6 +196,8 @@ export function RoleLandingPlaceholder({ role }: RoleLandingPlaceholderProps) {
             </Link>
           </CardFooter>
         </Card>
+
+        <UploadPreviewCard />
       </main>
     </div>
   );
