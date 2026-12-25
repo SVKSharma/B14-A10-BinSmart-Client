@@ -21,7 +21,7 @@ export function UploadPreviewCard() {
   const [uploaded, setUploaded] = useState<UploadedImage | null>(null);
 
   return (
-    <Card className="mt-4 max-w-2xl">
+    <Card className="max-w-3xl">
       <CardHeader>
         <CardTitle className="font-display text-xl">Profile image upload</CardTitle>
         <CardDescription>

@@ -40,14 +40,24 @@ Google OAuth is configured on the Express server; its authorized redirect URI us
 | `/complete-profile` | Customer needing phone onboarding | Google users add a mobile number before customer features unlock. |
 | `/change-password` | Signed in (forced flow for temporary passwords) | Wraps `POST /api/me/change-password`; rotates the session cookie and clears `mustChangePassword`. |
 | `/auth/continue` | OAuth landing | Resolves `/api/me` then routes to password change, phone onboarding or the role landing. |
-| `/dashboard` | Customer | Guarded placeholder landing (replaced by the full dashboard shell later). |
-| `/operator/dashboard` | Operator | Guarded placeholder landing. |
-| `/admin/dashboard` | Admin | Guarded placeholder landing. |
+| `/dashboard` | Customer | Customer workspace overview inside the role shell. |
+| `/operator/dashboard` | Operator | Operator workspace overview inside the role shell. |
+| `/admin/dashboard` | Admin | Admin workspace overview inside the role shell. |
 | `/unauthorized` | Public | 401 state with sign-in action. |
 | `/access-denied` | Public | 403 state with a button to the signed-in user's own dashboard. |
 | `not-found` / `error` / `global-error` | — | Custom 404 and 500 boundaries. |
 
 Admin accounts are promoted manually in Atlas (`role: "admin"`). Operator accounts are created by an Admin in a later section with a temporary password and forced first-login change.
+
+## Dashboard shell ({customer,operator,admin} route groups)
+
+- Route groups: `src/app/(customer)/dashboard/**`, `src/app/(operator)/operator/dashboard/**`, `src/app/(admin)/admin/dashboard/**`. Each group's `layout.tsx` renders `RoleGuardLayout` (`AuthGate mode="roles"` with the shared precedence) around `DashboardShell`; nested routes inherit both. Exporting `metadata` per page still works.
+- `src/lib/dashboard-nav.ts`: per-role nav config (`getRoleNavConfig`, `getLiveNavItems`, `findActiveNavItem`, `buildBreadcrumbs`, `ACCENT_STYLES`). Planned routes sit in the config with `live: false` and are **not** rendered until their feature section flips the flag — there are no dead links. Accents: customer signal lime, operator clay, admin sky.
+- `src/components/dashboard/dashboard-shell.tsx`: 264 px fixed sidebar on `lg+`, 76 px icon rail on `md`–`lg`, Base UI Dialog off-canvas sheet on `<md` (focus trap, Escape, close on navigate, slide motion), sticky topbar with breadcrumb, theme toggle and account menu (real name/email/role chip/sign out; sign out calls `AuthProvider.signOut`, toasts and routes to `/login`). Includes skip-to-content and `aria-current="page"` on the active nav item. No notification bell until Section 8 ships `/notifications`.
+- `src/components/dashboard/dashboard-overview.tsx`: honest role overview using only real `/api/me` fields, a list of tools coming next, an empty state and the temporary `UploadPreviewCard` (replaced by the profile editor in Section 7). No fabricated KPIs or sample charts.
+- Shared primitives in `src/components/dashboard/` (reused by every feature section): `PageHeader`, `StatCard` (skeleton while loading, real values only), `ChartFrame` (loading skeleton + empty slot), `EmptyState`, `FilterBar`/`FilterControl`/`SearchInput` (pair with `useDebouncedValue` from `src/hooks/use-debounced-value.ts`), `Pagination`, `DataTable<T>` (sortable headers with `aria-sort`, skeleton rows, mobile card layout, footer slot), `ConfirmDialog` (Base UI AlertDialog wrapper: pending state, inline error keeps it open, closes on success).
+- Data layer: `@tanstack/react-query` `QueryClientProvider` is mounted in `src/components/providers.tsx` (staleTime 30 s, no window-focus refetch, no 4xx retries, one retry for network/5xx). Key conventions live in `src/lib/query-keys.ts` (`queryKeys`, `compactFilters`).
+- Presentation helpers: `src/lib/format.ts` (`formatTakaFromPoisha`, `formatKgFromGrams`, `formatDhakaDate`, `formatDhakaDateTime`, `formatCount`, `getInitials`) and `src/lib/request-status.ts` (status machine labels/tones/icons; never colour-only).
 
 ## Image uploads
 
@@ -56,7 +66,7 @@ Shared upload pieces for every role:
 - `src/lib/image-compression.ts`: validates the browser file type (JPG/PNG/WebP), decodes the image, scales it to at most 2560 px on the longest side and re-encodes to WebP when the file is larger than 3.5 MB, so most phone photos upload under the server's 4 MB limit. Files over 25 MB are rejected before decode.
 - `src/lib/uploads.ts`: `uploadImage(file, { purpose, onProgress, onPrepared, signal })` runs preparation then `POST /api/uploads` via XMLHttpRequest (real progress), validates the response DTO, normalizes errors to `ApiError`, and broadcasts the session-invalid event on 401 / disabled-account 403. `sendPreparedImage` uses the same pipeline for a pre-prepared blob.
 - `src/components/uploads/image-uploader.tsx`: reusable controlled `ImageUploader` (preview, drag-and-drop, progress bar, optimise note, retry, replace, remove, avatar or card layout, accessible label/error/status wiring). Uses `next/image` with `i.ibb.co` allowed through `images.remotePatterns` in `next.config.ts`, and object URLs (`blob:`) for local previews.
-- The guarded dashboard placeholders (`/dashboard`, `/operator/dashboard`, `/admin/dashboard`) include a temporary `UploadPreviewCard` proving the full browser → Express → ImgBB path with the `profile` purpose. Saving the image onto the profile is Section 7; category/operator/waste/collection-proof uploads reuse the same `ImageUploader` with their own purpose in their feature sections.
+- The dashboard overview (`/dashboard`, `/operator/dashboard`, `/admin/dashboard`) includes a temporary `UploadPreviewCard` proving the full browser → Express → ImgBB path with the `profile` purpose. Saving the image onto the profile is Section 7; category/operator/waste/collection-proof uploads reuse the same `ImageUploader` with their own purpose in their feature sections.
 
 ## Scripts
 

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { RequireRole } from "@/components/auth/auth-gate";
-import { RoleLandingPlaceholder } from "@/components/auth/role-landing-placeholder";
+import { DashboardOverview } from "@/components/dashboard/dashboard-overview";
 
 export const metadata: Metadata = {
   title: "Customer dashboard",
@@ -8,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function CustomerDashboardPage() {
-  return (
-    <RequireRole role="customer">
-      <RoleLandingPlaceholder role="customer" />
-    </RequireRole>
-  );
+  return <DashboardOverview role="customer" />;
 }
