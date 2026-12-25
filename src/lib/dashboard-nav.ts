@@ -193,14 +193,14 @@ const ADMIN_NAV: RoleNavConfig = {
   ],
 };
 
-/** Shared across all roles once Section 8 ships the notifications inbox. */
+/** Shared across all roles: the notifications inbox shipped in Section 8. */
 const SHARED_NAV: NavItem[] = [
   {
     href: "/notifications",
     label: "Notifications",
     description: "Updates about your requests and payments",
     icon: BellIcon,
-    live: false,
+    live: true,
   },
 ];
 

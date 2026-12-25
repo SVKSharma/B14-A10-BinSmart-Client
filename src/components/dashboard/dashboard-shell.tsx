@@ -32,6 +32,7 @@ import {
 } from "@/lib/dashboard-nav";
 import { getInitials } from "@/lib/format";
 import { BrandMark } from "@/components/brand/brand-logo";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -414,7 +415,7 @@ export function DashboardShell({
               className="inline-flex items-center gap-2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
             >
               <BrandMark className="size-8" />
-              <span className="font-display text-lg leading-none font-semibold tracking-[-0.035em] text-foreground">
+              <span className="hidden font-display text-lg leading-none font-semibold tracking-[-0.035em] text-foreground sm:inline">
                 Bin <span className="text-primary">Smart</span>
               </span>
             </Link>
@@ -461,6 +462,7 @@ export function DashboardShell({
             </nav>
 
             <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <NotificationBell role={role} />
               <ThemeToggle />
               <ProfileMenu
                 user={user}

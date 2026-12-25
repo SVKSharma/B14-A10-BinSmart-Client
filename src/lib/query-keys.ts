@@ -1,3 +1,5 @@
+import type { NotificationListFilters } from "@/lib/notifications";
+
 /**
  * TanStack Query key conventions. Feature sections add their own functions
  * here so cache invalidation stays predictable across pages.
@@ -21,13 +23,13 @@ export const queryKeys = {
   notifications: {
     all: () => ["notifications"] as const,
     unreadCount: () => ["notifications", "unread-count"] as const,
+    list: (filters: NotificationListFilters) =>
+      ["notifications", "list", compactFilters(filters)] as const,
   },
 } as const;
 
 /** Drops empty/undefined filter values so equivalent queries share a cache key. */
-export function compactFilters<T extends Record<string, unknown>>(
-  filters: T,
-): Partial<T> {
+export function compactFilters<T extends object>(filters: T): Partial<T> {
   const entries = Object.entries(filters).filter(
     ([, value]) =>
       value !== undefined &&
