@@ -31,6 +31,7 @@ interface ConfirmDialogProps {
   triggerVariant?: "default" | "destructive" | "outline" | "secondary" | "ghost";
   triggerSize?: "default" | "sm" | "lg" | "xs" | "icon" | "icon-sm" | "icon-xs";
   triggerClassName?: string;
+  triggerDisabled?: boolean;
   /** Controlled open state (optional). Uncontrolled by default. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -53,6 +54,7 @@ export function ConfirmDialog({
   triggerVariant,
   triggerSize = "sm",
   triggerClassName,
+  triggerDisabled = false,
   open,
   onOpenChange,
 }: ConfirmDialogProps) {
@@ -94,6 +96,7 @@ export function ConfirmDialog({
   return (
     <AlertDialog open={isOpen} onOpenChange={setOpen}>
       <AlertDialogTrigger
+        disabled={triggerDisabled}
         className={cn(
           buttonVariants({
             variant: triggerVariant ?? (destructive ? "destructive" : "outline"),

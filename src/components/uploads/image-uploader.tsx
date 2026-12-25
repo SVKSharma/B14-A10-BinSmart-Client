@@ -385,7 +385,7 @@ export function ImageUploader({
                   )}
                   {hasValue ? "Replace" : "Choose image"}
                 </Button>
-                {hasValue ? (
+                {hasValue && (value || onClearExisting) ? (
                   <Button
                     type="button"
                     variant="ghost"
@@ -435,19 +435,21 @@ export function ImageUploader({
                   <RefreshCwIcon aria-hidden="true" />
                   Replace
                 </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  disabled={isLocked}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    handleRemove();
-                  }}
-                >
-                  <Trash2Icon aria-hidden="true" />
-                  Remove
-                </Button>
+                {value || onClearExisting ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={isLocked}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleRemove();
+                    }}
+                  >
+                    <Trash2Icon aria-hidden="true" />
+                    Remove
+                  </Button>
+                ) : null}
               </div>
             </div>
           </div>

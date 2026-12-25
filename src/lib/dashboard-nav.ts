@@ -160,7 +160,8 @@ const ADMIN_NAV: RoleNavConfig = {
       label: "Categories",
       description: "Waste categories, pricing and images",
       icon: TagsIcon,
-      live: false,
+      live: true,
+      activeMatch: ["/admin/categories"],
     },
     {
       href: "/admin/operators",

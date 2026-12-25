@@ -1,4 +1,5 @@
 import type { NotificationListFilters } from "@/lib/notifications";
+import type { AdminCategoryListFilters } from "@/lib/admin-categories";
 
 /**
  * TanStack Query key conventions. Feature sections add their own functions
@@ -25,6 +26,12 @@ export const queryKeys = {
     unreadCount: () => ["notifications", "unread-count"] as const,
     list: (filters: NotificationListFilters) =>
       ["notifications", "list", compactFilters(filters)] as const,
+  },
+  adminCategories: {
+    all: () => ["admin", "categories"] as const,
+    list: (filters: AdminCategoryListFilters) =>
+      ["admin", "categories", "list", compactFilters(filters)] as const,
+    detail: (id: string) => ["admin", "categories", "detail", id] as const,
   },
 } as const;
 
