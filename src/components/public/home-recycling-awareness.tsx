@@ -1,0 +1,221 @@
+import {
+  ArrowDownIcon,
+  DropletsIcon,
+  LayersIcon,
+  RecycleIcon,
+  ScaleIcon,
+  ShoppingBagIcon,
+  TruckIcon,
+} from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
+
+const PREP_NOTES = [
+  {
+    icon: DropletsIcon,
+    title: "Rinse and drain",
+    description:
+      "Empty bottles, jars and cans, then give them a quick rinse. Keeping food and liquid out of dry recycling protects the whole load.",
+    tile: "bg-sky text-sky-foreground",
+  },
+  {
+    icon: LayersIcon,
+    title: "Keep streams apart",
+    description:
+      "Plastic, paper, glass, metal, organic and e-waste each take a different route. Sort at the kerb, not at the sorting line.",
+    tile: "bg-signal text-signal-foreground",
+  },
+  {
+    icon: ShoppingBagIcon,
+    title: "Reuse before you recycle",
+    description:
+      "Refill, repair and pass things on first. Recycling is the last step of a circular habit, not a license to consume more.",
+    tile: "bg-clay text-clay-foreground",
+  },
+] as const;
+
+const AFTER_HANDOVER = [
+  {
+    icon: TruckIcon,
+    label: "Doorstep collection",
+    detail: "Your sorted material is picked up from your area.",
+  },
+  {
+    icon: ScaleIcon,
+    label: "Weighed & recorded",
+    detail: "Weight is captured per material before the truck moves on.",
+  },
+  {
+    icon: LayersIcon,
+    label: "Sorted by material",
+    detail: "Clean streams are separated so each can take its best route.",
+  },
+  {
+    icon: RecycleIcon,
+    label: "Back in circulation",
+    detail: "Recovered material becomes feedstock for something new.",
+  },
+] as const;
+
+/**
+ * Home section 5: a forest-green awareness spread covering how to prepare
+ * material, why separating streams matters and what happens after handover.
+ */
+export function HomeRecyclingAwareness() {
+  return (
+    <section
+      id="recycling-awareness"
+      aria-labelledby="home-recycling-title"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-[#155E43] text-[#F6F2E8]"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 -z-10 size-[420px] rounded-full bg-[#C9F26B]/15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -left-20 -z-10 size-[360px] rounded-full bg-[#72C7D9]/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-12 right-[8%] hidden size-44 rounded-full border-[22px] border-[#F6F2E8]/5 lg:block"
+      />
+
+      <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <div className="max-w-xl">
+              <p className="metric text-xs font-medium tracking-[0.2em] text-[#C9F26B] uppercase">
+                05 · Recycling awareness
+              </p>
+              <h2
+                id="home-recycling-title"
+                className="mt-3 font-display text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-[#F6F2E8] sm:text-4xl lg:text-5xl"
+              >
+                Recycling starts{" "}
+                <span className="text-[#C9F26B]">before the truck</span>{" "}
+                arrives.
+              </h2>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-[#F6F2E8]/75 sm:text-lg">
+                The cleanest load is the one sorted at the source. A few
+                minutes at the kitchen bin can keep a whole bag of material in
+                circulation instead of sending it to landfill.
+              </p>
+            </div>
+
+            <Reveal delay={0.06} className="mt-8">
+              <div className="rounded-[2rem] border border-[#F6F2E8]/15 bg-[#0F4A35] p-5 sm:p-6">
+                <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
+                  Three habits that travel well
+                </p>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#F6F2E8]/80">
+                  <li className="flex items-start gap-3">
+                    <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#C9F26B]" />
+                    Rinse food containers so paper and plastic stay clean.
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#C9F26B]" />
+                    Keep batteries, chargers and bulbs out of everyday bins.
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#C9F26B]" />
+                    Flatten boxes and squash bottles to make room for more.
+                  </li>
+                </ul>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#sorting-guide"
+                    className={cn(
+                      buttonVariants({ variant: "default", size: "default" }),
+                      "bg-[#C9F26B] text-[#10231B] hover:bg-[#C9F26B]/90",
+                    )}
+                  >
+                    Open the sorting guide
+                    <ArrowDownIcon aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            {PREP_NOTES.map((note, index) => {
+              const Icon = note.icon;
+              return (
+                <li key={note.title}>
+                  <Reveal delay={index * 0.06} className="h-full">
+                    <article className="flex h-full flex-col rounded-[2rem] border border-[#F6F2E8]/15 bg-[#0F4A35]/85 p-6">
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "flex size-11 items-center justify-center rounded-2xl ring-1 ring-[#10231B]/15",
+                          note.tile,
+                        )}
+                      >
+                        <Icon className="size-5" />
+                      </span>
+                      <h3 className="mt-5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#F6F2E8]">
+                        {note.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#F6F2E8]/70">
+                        {note.description}
+                      </p>
+                    </article>
+                  </Reveal>
+                </li>
+              );
+            })}
+
+            <li className="sm:col-span-2">
+              <Reveal delay={0.12}>
+                <div className="rounded-[2rem] border border-[#C9F26B]/25 bg-[#10231B] p-6">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                      <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
+                        After the handover
+                      </p>
+                      <h3 className="mt-1.5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#F6F2E8]">
+                        What happens to the bag you leave out
+                      </h3>
+                    </div>
+                    <p className="metric shrink-0 text-[11px] tracking-[0.12em] text-[#F6F2E8]/50 uppercase">
+                      The loop, in four moves
+                    </p>
+                  </div>
+
+                  <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {AFTER_HANDOVER.map((step, index) => {
+                      const Icon = step.icon;
+                      return (
+                        <li key={step.label} className="relative">
+                          <div className="flex items-center gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#C9F26B] text-[#10231B]"
+                            >
+                              <Icon className="size-4" />
+                            </span>
+                            <span className="metric text-[11px] tracking-[0.16em] text-[#F6F2E8]/45 uppercase">
+                              0{index + 1}
+                            </span>
+                          </div>
+                          <p className="mt-3 text-sm font-semibold text-[#F6F2E8]">
+                            {step.label}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-[#F6F2E8]/60">
+                            {step.detail}
+                          </p>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              </Reveal>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
