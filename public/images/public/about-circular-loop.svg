@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" role="img" aria-label="A circular neighbourhood handover map linking homes to sorted material tokens and a central recycling loop">
+  <defs>
+    <pattern id="about-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#F6F2E8" opacity="0.5"/>
+    </pattern>
+    <filter id="about-shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="540" fill="#10231B"/>
+  <rect width="640" height="540" fill="url(#about-dots)" opacity="0.12"/>
+
+  <!-- Lime sun and botanical field -->
+  <circle cx="520" cy="104" r="118" fill="#C9F26B"/>
+  <circle cx="520" cy="104" r="86" fill="none" stroke="#10231B" stroke-width="2" stroke-dasharray="4 11" opacity="0.25"/>
+  <circle cx="320" cy="270" r="206" fill="#155E43"/>
+  <circle cx="320" cy="270" r="206" fill="none" stroke="#F6F2E8" stroke-width="2" opacity="0.12"/>
+
+  <!-- Neighbourhood street at the base -->
+  <path d="M0 440c150-24 340-24 640 0v100H0Z" fill="#0B1B15"/>
+  <path d="M0 440c150-24 340-24 640 0" fill="none" stroke="#F6F2E8" stroke-width="2" opacity="0.15"/>
+  <path d="M34 480h70M134 480h70M234 480h70M334 480h70M434 480h70M534 480h70" stroke="#C9F26B" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Little homes on the route -->
+  <g>
+    <rect x="58" y="348" width="84" height="72" rx="8" fill="#E8D9BE" stroke="#10231B" stroke-width="5"/>
+    <path d="M44 352 100 302l56 50Z" fill="#E56B4A" stroke="#10231B" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="90" y="378" width="22" height="42" rx="4" fill="#155E43" stroke="#10231B" stroke-width="4"/>
+    <rect x="68" y="366" width="14" height="17" rx="3" fill="#72C7D9" stroke="#10231B" stroke-width="3.5"/>
+  </g>
+  <g>
+    <rect x="496" y="360" width="72" height="60" rx="8" fill="#F6F2E8" stroke="#10231B" stroke-width="5"/>
+    <path d="M484 364 532 322l48 42Z" fill="#72C7D9" stroke="#10231B" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="520" y="386" width="18" height="34" rx="4" fill="#E56B4A" stroke="#10231B" stroke-width="4"/>
+    <circle cx="550" cy="382" r="8" fill="#C9F26B" stroke="#10231B" stroke-width="3.5"/>
+  </g>
+
+  <!-- Dotted collection routes into the loop -->
+  <path d="M146 366c34-18 58-40 78-68" fill="none" stroke="#F6F2E8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 11" opacity="0.5"/>
+  <path d="M492 368c-32-20-54-42-72-70" fill="none" stroke="#10231B" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 11" opacity="0.45"/>
+
+  <!-- Circular handover orbit -->
+  <circle cx="320" cy="270" r="160" fill="none" stroke="#F6F2E8" stroke-width="2.5" stroke-dasharray="3 13" stroke-linecap="round" opacity="0.34"/>
+  <path d="M320 110a160 160 0 0 1 146 95" fill="none" stroke="#C9F26B" stroke-width="4" stroke-linecap="round"/>
+  <path d="m469 195-4 20-16-10Z" fill="#C9F26B"/>
+  <path d="M320 430a160 160 0 0 1-146-95" fill="none" stroke="#C9F26B" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <path d="m171 345 4-20 16 10Z" fill="#C9F26B" opacity="0.8"/>
+
+  <!-- Central recycling loop badge -->
+  <g filter="url(#about-shadow)">
+    <circle cx="320" cy="270" r="96" fill="#0B1B15" stroke="#F6F2E8" stroke-width="2.5"/>
+    <circle cx="320" cy="270" r="82" fill="#C9F26B"/>
+    <path d="M320 218c33 22 33 64 0 96-33-32-33-74 0-96Z" fill="#155E43" stroke="#10231B" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M320 238v72M320 272l-19-17M320 296l22-19" fill="none" stroke="#C9F26B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M252 304c8 18 24 32 44 38" fill="none" stroke="#10231B" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- Material token: plastic -->
+  <g filter="url(#about-shadow)">
+    <circle cx="158" cy="150" r="42" fill="#FFFDF7" stroke="#10231B" stroke-width="5"/>
+    <rect x="146" y="119" width="24" height="11" rx="4" fill="#5673F5" stroke="#10231B" stroke-width="3.5"/>
+    <path d="M143 130h30l7 12v28a8 8 0 0 1-8 8h-28a8 8 0 0 1-8-8v-28Z" fill="#A8D5FF" stroke="#10231B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M143 150h30M143 166h30" stroke="#5673F5" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Material token: paper -->
+  <g filter="url(#about-shadow)">
+    <circle cx="484" cy="150" r="42" fill="#FFFDF7" stroke="#10231B" stroke-width="5"/>
+    <path d="M462 124h34l12 13v37h-46Z" fill="#FFE2B8" stroke="#10231B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M496 124v13h12" fill="none" stroke="#10231B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M470 148h24M470 159h18M470 170h22" stroke="#10231B" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Material token: organic -->
+  <g filter="url(#about-shadow)">
+    <circle cx="166" cy="362" r="40" fill="#FFFDF7" stroke="#10231B" stroke-width="5"/>
+    <path d="M166 332c20 13 20 34 0 50-20-16-20-37 0-50Z" fill="#8FBF6A" stroke="#10231B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M166 346v35M166 360l-10-9M166 369l11-10" fill="none" stroke="#155E43" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="186" cy="378" r="7" fill="#E56B4A" stroke="#10231B" stroke-width="3"/>
+  </g>
+
+  <!-- Material token: metal -->
+  <g filter="url(#about-shadow)">
+    <circle cx="474" cy="372" r="40" fill="#FFFDF7" stroke="#10231B" stroke-width="5"/>
+    <ellipse cx="474" cy="357" rx="18" ry="6" fill="#C9D4E2" stroke="#10231B" stroke-width="3.5"/>
+    <path d="M456 357v28c0 4 8 7 18 7s18-3 18-7v-28" fill="#C9D4E2" stroke="#10231B" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M456 370c0 4 8 7 18 7s18-3 18-7" fill="none" stroke="#10231B" stroke-width="3" opacity="0.4"/>
+    <path d="M466 383h16" stroke="#E56B4A" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Collection note card -->
+  <g filter="url(#about-shadow)">
+    <rect x="36" y="40" width="170" height="58" rx="18" fill="#F6F2E8" stroke="#10231B" stroke-width="4"/>
+    <circle cx="64" cy="69" r="12" fill="#C9F26B" stroke="#10231B" stroke-width="3.5"/>
+    <path d="m58 69 4 4 8-9" fill="none" stroke="#10231B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 61h92M88 77h62" stroke="#10231B" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Small recovery van on the road -->
+  <g filter="url(#about-shadow)">
+    <rect x="286" y="456" width="76" height="42" rx="9" fill="#E56B4A" stroke="#10231B" stroke-width="4.5"/>
+    <path d="M362 476h28l16 15v7h-44Z" fill="#F6F2E8" stroke="#10231B" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M370 482h17l10 9h-27Z" fill="#72C7D9" stroke="#10231B" stroke-width="3"/>
+    <circle cx="310" cy="500" r="10" fill="#10231B" stroke="#F6F2E8" stroke-width="4"/>
+    <circle cx="386" cy="500" r="10" fill="#10231B" stroke="#F6F2E8" stroke-width="4"/>
+    <circle cx="310" cy="500" r="3" fill="#C9F26B"/>
+    <circle cx="386" cy="500" r="3" fill="#C9F26B"/>
+  </g>
+</svg>
