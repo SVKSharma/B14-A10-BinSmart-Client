@@ -90,7 +90,7 @@ const CUSTOMER_NAV: RoleNavConfig = {
       label: "Profile",
       description: "Your account details",
       icon: UserRoundIcon,
-      live: false,
+      live: true,
     },
   ],
 };
@@ -129,7 +129,7 @@ const OPERATOR_NAV: RoleNavConfig = {
       label: "Profile",
       description: "Your account details",
       icon: UserRoundIcon,
-      live: false,
+      live: true,
     },
   ],
 };
@@ -188,7 +188,7 @@ const ADMIN_NAV: RoleNavConfig = {
       label: "Profile",
       description: "Your account details",
       icon: UserRoundIcon,
-      live: false,
+      live: true,
     },
   ],
 };
@@ -203,6 +203,13 @@ const SHARED_NAV: NavItem[] = [
     live: false,
   },
 ];
+
+/** Each role's self-profile route; live from Section 7 for every account. */
+export const ROLE_PROFILE_PATHS: Record<UserRole, string> = {
+  customer: "/dashboard/profile",
+  operator: "/operator/profile",
+  admin: "/admin/profile",
+};
 
 export function getRoleNavConfig(role: UserRole): RoleNavConfig {
   if (role === "operator") return OPERATOR_NAV;

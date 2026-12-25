@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   CircleCheckIcon,
   InboxIcon,
@@ -11,10 +12,14 @@ import {
 import { cn } from "cn";
 import { useAuth } from "@/providers/auth-provider";
 import { ROLE_LABELS, type UserRole } from "@/lib/auth-types";
-import { ACCENT_STYLES, getRoleNavConfig } from "@/lib/dashboard-nav";
+import {
+  ACCENT_STYLES,
+  getRoleNavConfig,
+  ROLE_PROFILE_PATHS,
+} from "@/lib/dashboard-nav";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { EmptyState } from "@/components/dashboard/empty-state";
-import { UploadPreviewCard } from "@/components/uploads/upload-preview-card";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -58,7 +63,7 @@ const ROLE_OVERVIEW: Record<UserRole, RoleOverviewCopy> = {
       "Review requests assigned to you by admin",
       "Log arrival, collected weight and proof of collection",
       "Record where each load was sent for recycling",
-      "Keep your contact details and profile up to date",
+      "Review completed collections and recycling history",
     ],
     emptyTitle: "No assignments yet",
     emptyDescription:
@@ -123,9 +128,22 @@ export function DashboardOverview({ role }: { role: UserRole }) {
                   Signed in with the {ROLE_LABELS[role].toLowerCase()} role.
                 </CardDescription>
               </div>
-              <StatusBadge tone="success" icon={<CircleCheckIcon aria-hidden="true" />}>
-                Session active
-              </StatusBadge>
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusBadge
+                  tone="success"
+                  icon={<CircleCheckIcon aria-hidden="true" />}
+                >
+                  Session active
+                </StatusBadge>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  render={<Link href={ROLE_PROFILE_PATHS[role]} />}
+                >
+                  <UserRoundIcon aria-hidden="true" />
+                  Edit profile
+                </Button>
+              </div>
             </div>
           </CardHeader>
 
@@ -225,8 +243,6 @@ export function DashboardOverview({ role }: { role: UserRole }) {
         title={copy.emptyTitle}
         description={copy.emptyDescription}
       />
-
-      <UploadPreviewCard />
     </div>
   );
 }

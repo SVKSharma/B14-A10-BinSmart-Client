@@ -10,6 +10,7 @@ import {
   LogOutIcon,
   MenuIcon,
   ShieldCheckIcon,
+  UserRoundIcon,
   XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -27,6 +28,7 @@ import {
   findActiveNavItem,
   getLiveNavItems,
   getRoleNavConfig,
+  ROLE_PROFILE_PATHS,
 } from "@/lib/dashboard-nav";
 import { getInitials } from "@/lib/format";
 import { BrandMark } from "@/components/brand/brand-logo";
@@ -301,6 +303,13 @@ function ProfileMenu({
           </span>
         </div>
         <DropdownMenuSeparator />
+        <DropdownMenuItem
+          render={<Link href={ROLE_PROFILE_PATHS[role]} />}
+          className="py-2 font-medium"
+        >
+          <UserRoundIcon aria-hidden="true" />
+          Profile
+        </DropdownMenuItem>
         <DropdownMenuItem
           variant="destructive"
           disabled={signingOut}

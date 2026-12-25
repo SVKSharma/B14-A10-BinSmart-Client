@@ -119,6 +119,43 @@ export const changePasswordSchema = z
     message: "Choose a password different from your current one.",
   });
 
+export interface ProfileFormValues {
+  name: string;
+  phone: string;
+}
+
+/**
+ * Self-profile details. Customers must keep a valid phone; staff may leave
+ * the phone blank in the form to keep the number already on file. Email is
+ * read-only and is never part of this schema or the PATCH payload.
+ */
+export function profileSchema(phoneRequired: boolean) {
+  return z
+    .object({
+      name: nameSchema,
+      phone: z.string().trim(),
+    })
+    .superRefine((values, ctx) => {
+      if (values.phone.length === 0) {
+        if (phoneRequired) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["phone"],
+            message: PHONE_REQUIRED_MESSAGE,
+          });
+        }
+        return;
+      }
+      if (normalizePhone(values.phone) === null) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["phone"],
+          message: PHONE_INVALID_MESSAGE,
+        });
+      }
+    });
+}
+
 export type LoginValues = z.infer<typeof loginSchema>;
 export type RegisterValues = z.infer<typeof registerSchema>;
 export type CompleteProfileValues = z.infer<typeof completeProfileSchema>;

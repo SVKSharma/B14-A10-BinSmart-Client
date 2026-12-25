@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { RoleGuardLayout } from "@/components/dashboard/role-guard-layout";
 
-export default function OperatorDashboardLayout({
+export default function AdminLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  return <RoleGuardLayout role="operator">{children}</RoleGuardLayout>;
+  return <RoleGuardLayout role="admin">{children}</RoleGuardLayout>;
 }
