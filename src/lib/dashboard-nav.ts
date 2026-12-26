@@ -60,7 +60,8 @@ const CUSTOMER_NAV: RoleNavConfig = {
       label: "Request pickup",
       description: "Schedule a waste collection",
       icon: PlusCircleIcon,
-      live: false,
+      live: true,
+      activeMatch: ["/dashboard/request-pickup"],
     },
     {
       href: "/dashboard/requests",
