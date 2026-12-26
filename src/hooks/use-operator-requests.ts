@@ -9,9 +9,12 @@ import {
 import { useAuth } from "@/providers/auth-provider";
 import { ApiError } from "@/lib/api";
 import {
+  confirmOperatorFinalFee,
   fetchOperatorRequest,
   fetchOperatorRequests,
+  recordOperatorCollection,
   scheduleOperatorRequest,
+  type OperatorRequestCollectionPayload,
   type OperatorRequestDetail,
   type OperatorRequestListFilters,
   type OperatorRequestListResponse,
@@ -87,6 +90,43 @@ export function useScheduleOperatorRequest() {
   >({
     mutationFn: ({ id, pickupDate, timeSlot }) =>
       scheduleOperatorRequest(id, { pickupDate, timeSlot }),
+    onSuccess: (updated, { id }) => {
+      queryClient.setQueryData(queryKeys.operatorRequests.detail(id), updated);
+      invalidateRequestViews(queryClient);
+    },
+    onError: (error) => refreshOnConflict(queryClient, error),
+  });
+}
+
+/**
+ * Record actual collected weights (SCHEDULED → COLLECTED) or save a correction
+ * while COLLECTED. The server recalculates the final fee; the returned detail
+ * replaces the cached row and all related views refresh.
+ */
+export function useRecordOperatorCollection() {
+  const queryClient = useQueryClient();
+  return useMutation<
+    OperatorRequestDetail,
+    Error,
+    { id: string; payload: OperatorRequestCollectionPayload }
+  >({
+    mutationFn: ({ id, payload }) => recordOperatorCollection(id, payload),
+    onSuccess: (updated, { id }) => {
+      queryClient.setQueryData(queryKeys.operatorRequests.detail(id), updated);
+      invalidateRequestViews(queryClient);
+    },
+    onError: (error) => refreshOnConflict(queryClient, error),
+  });
+}
+
+/**
+ * Confirm the server-calculated final fee (COLLECTED → AWAITING_PAYMENT).
+ * After this the actual weights and final fee are locked by the server.
+ */
+export function useConfirmOperatorFinalFee() {
+  const queryClient = useQueryClient();
+  return useMutation<OperatorRequestDetail, Error, { id: string }>({
+    mutationFn: ({ id }) => confirmOperatorFinalFee(id),
     onSuccess: (updated, { id }) => {
       queryClient.setQueryData(queryKeys.operatorRequests.detail(id), updated);
       invalidateRequestViews(queryClient);

@@ -113,6 +113,14 @@ export function isDhakaDateTodayOrLater(
   return isValidDateOnly(value) && value >= dhakaDateString(now);
 }
 
+/** True when a real `YYYY-MM-DD` date falls on or before today in Dhaka. */
+export function isDhakaDateTodayOrEarlier(
+  value: string,
+  now: Date = new Date(),
+): boolean {
+  return isValidDateOnly(value) && value <= dhakaDateString(now);
+}
+
 /**
  * Parses a kilogram input into integer grams without floating point
  * rounding. Accepts up to 3 decimal places (1 g precision) and enforces the

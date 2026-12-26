@@ -38,8 +38,12 @@ import {
   formatTakaFromPoisha,
 } from "@/lib/format";
 import {
+  isOperatorRequestCollectable,
+  isOperatorRequestCollectionCorrectable,
+  isOperatorRequestFeeConfirmable,
   isOperatorRequestReschedulable,
   isOperatorRequestSchedulable,
+  operatorCollectedDateLabel,
   operatorScheduleLabel,
   pickupTimeSlotWindow,
   type OperatorRequestDetail,
@@ -75,6 +79,8 @@ import {
   RequestStatusBadge,
 } from "@/components/customer/request-badges";
 import { SchedulePickupDialog } from "@/components/operator/schedule-pickup-dialog";
+import { RecordCollectionDialog } from "@/components/operator/record-collection-dialog";
+import { ConfirmFinalFeeDialog } from "@/components/operator/confirm-final-fee-dialog";
 
 interface OperatorRequestDetailViewProps {
   requestId: string;
@@ -211,9 +217,9 @@ function DetailLoading({ header }: { header: ReactNode }) {
  * Fetches one request assigned to the signed-in operator (foreign, unknown and
  * malformed ids all return 404) and renders its customer contact, pickup
  * details, confirmed schedule, waste categories & weights, fee summary,
- * collection/recycling records and timeline. The confirm/reschedule action is
- * shown only while the request is `APPROVED` or `SCHEDULED`; other workflow
- * actions arrive in their own sections rather than as dead buttons.
+ * collection/recycling records and timeline. Workflow actions are state-gated:
+ * confirm/reschedule for `APPROVED`/`SCHEDULED`, record collection for
+ * `SCHEDULED`, edit collection and confirm final fee for `COLLECTED`.
  */
 export function OperatorRequestDetailView({
   requestId,
@@ -317,6 +323,13 @@ export function OperatorRequestDetailView({
   const PaymentIcon = paymentMeta.icon;
   const schedulable = isOperatorRequestSchedulable(request.status);
   const reschedulable = isOperatorRequestReschedulable(request.status);
+  const collectable = isOperatorRequestCollectable(request.status);
+  const correctable = isOperatorRequestCollectionCorrectable(request.status);
+  const feeConfirmable = isOperatorRequestFeeConfirmable(request.status);
+  const feeConfirmed =
+    request.status === "AWAITING_PAYMENT" ||
+    request.status === "PAID" ||
+    request.status === "COMPLETED";
   const items = request.items;
   const estimatedTotalGrams = totalEstimatedGrams(items);
   const actualTotalGrams = totalActualGrams(items);
@@ -361,12 +374,20 @@ export function OperatorRequestDetailView({
     request.status === "APPROVED"
       ? "Assigned to you and waiting for a confirmed pickup schedule. Use Confirm schedule to choose a date and time slot; the request moves to Scheduled and the customer is notified."
       : request.status === "SCHEDULED"
-        ? `Pickup confirmed for ${operatorScheduleLabel(request.schedule)} (${pickupTimeSlotWindow(request.schedule?.timeSlot)}). You can reschedule until collection starts; the customer is notified of every change.`
-        : request.status === "REQUESTED"
-          ? "This request has not been approved and assigned by admin yet."
-          : request.status === "CANCELLED"
-            ? "This request was cancelled and is closed."
-            : "Collection, payment or recycling has started, so scheduling is no longer available for this request.";
+        ? `Pickup confirmed for ${operatorScheduleLabel(request.schedule)} (${pickupTimeSlotWindow(request.schedule?.timeSlot)}). You can reschedule until collection starts, then use Record collection to enter the actual collected weights.`
+        : request.status === "COLLECTED"
+          ? "Collection is recorded and the final fee is calculated from the actual weights. Correct any weight or date with Edit collection; when the weights are right, use Confirm final fee to request payment."
+          : request.status === "AWAITING_PAYMENT"
+            ? "The final fee is confirmed and the customer has been notified to pay. Actual weights and the final fee are now locked."
+            : request.status === "PAID"
+              ? "Payment is confirmed by the server. Recycling processing for the collected items follows next."
+              : request.status === "COMPLETED"
+                ? "This request is completed and closed."
+                : request.status === "REQUESTED"
+                  ? "This request has not been approved and assigned by admin yet."
+                  : request.status === "CANCELLED"
+                    ? "This request was cancelled and is closed."
+                    : "This request is no longer active for collection actions.";
 
   const itemColumns: DataTableColumn<OperatorRequestItem>[] = [
     {
@@ -451,12 +472,19 @@ export function OperatorRequestDetailView({
     },
     {
       id: "lineFee",
-      header: "Est. fee",
+      header: "Line fee",
       headerClassName: "text-right",
       className: "text-right",
       cell: (item) => (
-        <span className="metric text-sm font-medium whitespace-nowrap text-foreground">
-          {formatTakaFromPoisha(item.estimatedLineFeePoisha)}
+        <span className="metric block text-sm font-medium whitespace-nowrap text-foreground">
+          {formatTakaFromPoisha(
+            item.actualLineFeePoisha ?? item.estimatedLineFeePoisha,
+          )}
+          <span className="block text-[11px] font-normal text-muted-foreground">
+            {item.actualLineFeePoisha !== null
+              ? `Est. ${formatTakaFromPoisha(item.estimatedLineFeePoisha)}`
+              : "Estimate"}
+          </span>
         </span>
       ),
     },
@@ -520,10 +548,18 @@ export function OperatorRequestDetailView({
           </div>
           <div>
             <dt className="text-muted-foreground">Estimated fee</dt>
-            <dd className="metric mt-0.5 font-medium text-foreground">
+            <dd className="metric mt-0.5 text-foreground">
               {formatTakaFromPoisha(item.estimatedLineFeePoisha)}
             </dd>
           </div>
+          {item.actualLineFeePoisha !== null ? (
+            <div>
+              <dt className="text-muted-foreground">Actual line fee</dt>
+              <dd className="metric mt-0.5 font-medium text-foreground">
+                {formatTakaFromPoisha(item.actualLineFeePoisha)}
+              </dd>
+            </div>
+          ) : null}
         </dl>
       </div>
     );
@@ -559,6 +595,10 @@ export function OperatorRequestDetailView({
               Refresh
             </Button>
             {schedulable ? <SchedulePickupDialog request={request} /> : null}
+            {collectable ? <RecordCollectionDialog request={request} /> : null}
+            {feeConfirmable ? (
+              <ConfirmFinalFeeDialog request={request} />
+            ) : null}
           </>
         }
       />
@@ -759,7 +799,8 @@ export function OperatorRequestDetailView({
               </CardTitle>
               <CardDescription>
                 Server-calculated from the unit prices saved at submission.
-                Scheduling never changes fees or payment status.
+                Recording collection recalculates the final fee from actual
+                weights; scheduling never changes fees or payment status.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -792,7 +833,17 @@ export function OperatorRequestDetailView({
                       <ClockIcon aria-hidden="true" className="size-3.5" />
                       Awaiting collection
                     </span>
-                  ) : null}
+                  ) : feeConfirmed ? (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+                      <CircleCheckIcon aria-hidden="true" className="size-3.5" />
+                      Confirmed final fee
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                      <ClockIcon aria-hidden="true" className="size-3.5" />
+                      Recorded — awaiting confirmation
+                    </span>
+                  )}
                 </div>
                 <p className="mt-0.5 font-display text-xl font-semibold tracking-[-0.02em] tabular-nums text-foreground">
                   {request.finalFeePoisha === null
@@ -801,10 +852,12 @@ export function OperatorRequestDetailView({
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   {request.finalFeePoisha === null
-                    ? "Confirmed after the actual collected weight is recorded for each item."
-                    : finalFeeDiffers
-                      ? "Recalculated from the actual collected weight, so it differs from the initial estimate."
-                      : "Confirmed from the actual collected weight; it matches the initial estimate."}
+                    ? "Calculated after the actual collected weight is recorded for each item."
+                    : feeConfirmed
+                      ? finalFeeDiffers
+                        ? "Confirmed from the actual collected weight, so it differs from the initial estimate."
+                        : "Confirmed from the actual collected weight; it matches the initial estimate."
+                      : "Recorded from the actual collected weights. Review the collection, then use Confirm final fee to request payment."}
                 </p>
               </div>
 
@@ -957,10 +1010,10 @@ export function OperatorRequestDetailView({
                     </div>
                     <div className="rounded-xl bg-muted/45 px-3.5 py-3">
                       <dt className="text-xs text-muted-foreground">
-                        Collected at
+                        Collected date
                       </dt>
                       <dd className="metric mt-1 font-medium text-foreground">
-                        {formatDhakaDateTime(
+                        {operatorCollectedDateLabel(
                           request.collection?.collectedAt ?? null,
                         )}
                       </dd>
@@ -1007,13 +1060,30 @@ export function OperatorRequestDetailView({
                       </a>
                     </figure>
                   ) : null}
+                  {correctable ? (
+                    <p className="flex items-start gap-1.5 border-t border-border/70 pt-3 text-xs leading-relaxed text-muted-foreground">
+                      <InfoIcon
+                        aria-hidden="true"
+                        className="mt-0.5 size-3.5 shrink-0 text-primary"
+                      />
+                      <span>
+                        Weights and date can still be corrected until the final
+                        fee is confirmed. Use Edit collection to change them; the
+                        server recalculates the final fee on every save.
+                      </span>
+                    </p>
+                  ) : null}
                 </div>
               ) : (
                 <EmptyState
                   size="sm"
                   icon={<PackageCheckIcon aria-hidden="true" />}
                   title="Collection not recorded yet"
-                  description="Actual weights, collection notes and proof of collection will appear here once the pickup has been collected and recorded."
+                  description={
+                    request.status === "SCHEDULED"
+                      ? "Use Record collection in the header to enter the actual collected weight for each waste category, the collection date, notes and optional proof photo."
+                      : "Actual weights, collection notes and proof of collection will appear here once the pickup has been collected and recorded."
+                  }
                 />
               )}
             </CardContent>
@@ -1269,8 +1339,9 @@ export function OperatorRequestDetailView({
           className="mt-0.5 size-3.5 shrink-0 text-primary"
         />
         Operator view: only requests assigned to you can be opened here. Every
-        schedule change is recorded on the timeline, and customer notifications
-        are sent after the server commits the change.
+        schedule and collection change is recorded on the timeline, fees are
+        calculated by the server, and customer notifications are sent after the
+        server commits the change.
       </p>
     </div>
   );

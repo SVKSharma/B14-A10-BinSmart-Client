@@ -30,6 +30,7 @@ export const NOTIFICATION_TYPES = [
   "PICKUP_SCHEDULED",
   "PICKUP_RESCHEDULED",
   "WASTE_COLLECTED",
+  "FINAL_FEE_CONFIRMED",
   "PAYMENT_COMPLETED",
   "RECYCLING_COMPLETED",
   "REQUEST_COMPLETED",
@@ -244,6 +245,11 @@ export const NOTIFICATION_TYPE_META: Record<NotificationType, NotificationTypeMe
     label: "Collected",
     tone: "success",
     icon: TruckIcon,
+  },
+  FINAL_FEE_CONFIRMED: {
+    label: "Final fee",
+    tone: "info",
+    icon: WalletIcon,
   },
   PAYMENT_COMPLETED: {
     label: "Payment",

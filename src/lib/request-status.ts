@@ -7,6 +7,7 @@ import {
   ClipboardListIcon,
   ClockIcon,
   PackageCheckIcon,
+  PencilIcon,
   RecycleIcon,
   TruckIcon,
   UserRoundIcon,
@@ -216,6 +217,16 @@ export const REQUEST_TIMELINE_META: Record<string, RequestTimelineMeta> = {
     label: "Waste collected",
     tone: "signal",
     icon: PackageCheckIcon,
+  },
+  COLLECTION_UPDATED: {
+    label: "Collection corrected",
+    tone: "warning",
+    icon: PencilIcon,
+  },
+  FEE_CONFIRMED: {
+    label: "Final fee confirmed",
+    tone: "info",
+    icon: CircleDollarSignIcon,
   },
   PAYMENT_COMPLETED: {
     label: "Payment completed",

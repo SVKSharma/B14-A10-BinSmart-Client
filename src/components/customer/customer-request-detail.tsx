@@ -690,7 +690,20 @@ export function CustomerRequestDetailView({
                       <ClockIcon aria-hidden="true" className="size-3.5" />
                       Awaiting collection
                     </span>
-                  ) : null}
+                  ) : request.status === "COLLECTED" ? (
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                      <ClockIcon aria-hidden="true" className="size-3.5" />
+                      Recorded — awaiting confirmation
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+                      <CircleCheckIcon
+                        aria-hidden="true"
+                        className="size-3.5"
+                      />
+                      Confirmed final fee
+                    </span>
+                  )}
                 </div>
                 <p className="mt-0.5 font-display text-xl font-semibold tracking-[-0.02em] tabular-nums text-foreground">
                   {request.finalFeePoisha === null
@@ -700,9 +713,11 @@ export function CustomerRequestDetailView({
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   {request.finalFeePoisha === null
                     ? "Confirmed after the operator records the actual collected weight."
-                    : finalFeeDiffers
-                      ? "Recalculated from the actual collected weight, so it differs from the initial estimate."
-                      : "Confirmed from the actual collected weight; it matches the initial estimate."}
+                    : request.status === "COLLECTED"
+                      ? "Recorded from the actual collected weight. Payment opens after the operator confirms the final fee."
+                      : finalFeeDiffers
+                        ? "Recalculated from the actual collected weight, so it differs from the initial estimate."
+                        : "Confirmed from the actual collected weight; it matches the initial estimate."}
                 </p>
               </div>
 
@@ -953,10 +968,10 @@ export function CustomerRequestDetailView({
                     </div>
                     <div className="rounded-xl bg-muted/45 px-3.5 py-3">
                       <dt className="text-xs text-muted-foreground">
-                        Collected at
+                        Collected date
                       </dt>
                       <dd className="metric mt-1 font-medium text-foreground">
-                        {formatDhakaDateTime(
+                        {formatDhakaDate(
                           request.collection?.collectedAt ?? null,
                         )}
                       </dd>
