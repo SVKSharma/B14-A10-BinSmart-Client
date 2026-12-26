@@ -72,6 +72,7 @@ import {
   RequestStatusBadge,
 } from "@/components/customer/request-badges";
 import { CancelRequestDialog } from "@/components/customer/cancel-request-dialog";
+import { PayNowButton } from "@/components/customer/pay-now-button";
 
 interface CustomerRequestDetailViewProps {
   requestId: string;
@@ -120,13 +121,13 @@ function paymentHint(request: CustomerRequestDetail): string {
     case "UNPAID":
       return "No payment is due yet. The final fee is confirmed after collection is verified.";
     case "PENDING":
-      return "A payment is being processed. You'll be notified once it is confirmed.";
+      return "A payment checkout is in progress. Click Pay Now to resume the same secure checkout; status updates only after server verification.";
     case "PAID":
       return request.paidAt
         ? `Payment confirmed on ${formatDhakaDateTime(request.paidAt)}.`
         : "Payment confirmed by the server.";
     case "FAILED":
-      return "The last payment attempt failed. No payment was taken for that attempt.";
+      return "The last payment attempt failed or was cancelled. No payment was taken for that attempt — you can try again with Pay Now.";
     default:
       return "Payment status is updated by the server.";
   }
@@ -720,6 +721,8 @@ export function CustomerRequestDetailView({
                         : "Confirmed from the actual collected weight; it matches the initial estimate."}
                 </p>
               </div>
+
+              <PayNowButton request={request} />
 
               <div className="flex items-start gap-2.5">
                 <span

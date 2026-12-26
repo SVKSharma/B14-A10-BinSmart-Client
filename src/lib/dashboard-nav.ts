@@ -76,7 +76,7 @@ const CUSTOMER_NAV: RoleNavConfig = {
       label: "Payments",
       description: "Pay for approved collections and review history",
       icon: WalletIcon,
-      live: false,
+      live: true,
       activeMatch: ["/dashboard/payments"],
     },
     {
