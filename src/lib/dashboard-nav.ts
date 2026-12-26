@@ -122,7 +122,7 @@ const OPERATOR_NAV: RoleNavConfig = {
       label: "Recycling",
       description: "Record recycling outcomes for collected items",
       icon: RecycleIcon,
-      live: false,
+      live: true,
       activeMatch: ["/operator/recycling"],
     },
     {

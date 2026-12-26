@@ -599,6 +599,25 @@ export function OperatorRequestDetailView({
             {feeConfirmable ? (
               <ConfirmFinalFeeDialog request={request} />
             ) : null}
+            {request.status === "PAID" ||
+            request.status === "COMPLETED" ? (
+              <Link
+                href={`/operator/recycling/${request.id}`}
+                data-slot="operator-request-recycling-link"
+                className={cn(
+                  buttonVariants({
+                    variant: request.status === "COMPLETED" ? "outline" : "default",
+                    size: "sm",
+                  }),
+                  "h-10",
+                )}
+              >
+                <RecycleIcon aria-hidden="true" />
+                {request.status === "COMPLETED"
+                  ? "Recycling record"
+                  : "Record recycling"}
+              </Link>
+            ) : null}
           </>
         }
       />

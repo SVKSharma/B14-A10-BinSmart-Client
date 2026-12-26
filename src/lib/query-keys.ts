@@ -74,6 +74,13 @@ export const queryKeys = {
       ["operator", "requests", "list", compactFilters(filters)] as const,
     detail: (id: string) => ["operator", "requests", "detail", id] as const,
   },
+  operatorRecycling: {
+    all: () => ["operator", "recycling"] as const,
+    list: (filters: object) =>
+      ["operator", "recycling", "list", compactFilters(filters)] as const,
+    detail: (id: string) => ["operator", "recycling", "detail", id] as const,
+    centers: () => ["operator", "recycling", "centers"] as const,
+  },
 } as const;
 
 /** Drops empty/undefined filter values so equivalent queries share a cache key. */
