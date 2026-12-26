@@ -114,7 +114,7 @@ const OPERATOR_NAV: RoleNavConfig = {
       label: "Assigned requests",
       description: "Requests assigned to you by admin",
       icon: ClipboardListIcon,
-      live: false,
+      live: true,
       activeMatch: ["/operator/requests"],
     },
     {

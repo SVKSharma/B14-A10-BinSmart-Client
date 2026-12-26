@@ -90,6 +90,13 @@ export interface AdminRequestServiceArea {
   city: string;
 }
 
+export interface AdminRequestSchedule {
+  pickupDate: string;
+  timeSlot: PickupTimeSlot;
+  scheduledAt: string;
+  updatedAt: string;
+}
+
 export interface AdminRequestOperatorSummary {
   id: string;
   name: string;
@@ -181,6 +188,7 @@ export interface AdminRequestDetail {
   finalFeePoisha: number | null;
   operator: AdminRequestOperator | null;
   assignedAt: string | null;
+  schedule: AdminRequestSchedule | null;
   collection: AdminRequestCollection | null;
   rejectionReason: string | null;
   rejectedAt: string | null;

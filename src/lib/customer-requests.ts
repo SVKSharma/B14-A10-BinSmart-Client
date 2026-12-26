@@ -186,6 +186,14 @@ export type CustomerRequestPaymentStatus =
   | "PAID"
   | "FAILED";
 
+/** Operator-confirmed pickup schedule exposed on detail responses. */
+export interface CustomerRequestSchedule {
+  pickupDate: string;
+  timeSlot: PickupTimeSlot;
+  scheduledAt: string;
+  updatedAt: string;
+}
+
 /** Mirrors the server `CustomerRequestDetailDto` returned by create/detail. */
 export interface CustomerRequestDetail {
   id: string;
@@ -204,6 +212,7 @@ export interface CustomerRequestDetail {
   estimatedFeePoisha: number;
   finalFeePoisha: number | null;
   operator: { name: string; phone: string | null; image: string | null } | null;
+  schedule: CustomerRequestSchedule | null;
   collection: {
     proofImage: CustomerRequestImage | null;
     notes: string | null;

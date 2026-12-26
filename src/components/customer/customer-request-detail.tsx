@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
   BanIcon,
+  CalendarCheckIcon,
   CalendarDaysIcon,
   ChevronLeftIcon,
   CircleAlertIcon,
@@ -731,8 +732,8 @@ export function CustomerRequestDetailView({
                 Pickup details
               </CardTitle>
               <CardDescription>
-                Shared with admin and the assigned operator. Admin confirms the
-                final schedule.
+                Shared with admin and the assigned operator. Your assigned
+                operator confirms the final schedule.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -761,6 +762,37 @@ export function CustomerRequestDetailView({
                   <span className="mt-0.5 block text-xs text-muted-foreground">
                     {pickupTimeSlotLabel(request.pickup.preferredTimeSlot)}
                   </span>
+                </DetailMetaRow>
+                <DetailMetaRow
+                  icon={<CalendarCheckIcon aria-hidden="true" />}
+                  label="Confirmed pickup schedule"
+                >
+                  {request.schedule ? (
+                    <span
+                      data-slot="request-confirmed-schedule"
+                      className="block rounded-xl border border-primary/20 bg-accent/50 px-3 py-2.5"
+                    >
+                      <span className="metric block font-display text-base font-semibold text-foreground">
+                        {formatDhakaDate(request.schedule.pickupDate)}
+                      </span>
+                      <span className="mt-0.5 block text-xs font-medium text-foreground">
+                        {pickupTimeSlotLabel(request.schedule.timeSlot)}
+                      </span>
+                      <span className="metric mt-1 block text-[11px] text-muted-foreground">
+                        Confirmed{" "}
+                        {formatDhakaDateTime(request.schedule.scheduledAt)}
+                        {request.schedule.updatedAt !==
+                        request.schedule.scheduledAt
+                          ? ` · Updated ${formatDhakaDateTime(request.schedule.updatedAt)}`
+                          : ""}
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="text-muted-foreground">
+                      Not confirmed yet. Your assigned operator confirms the
+                      final pickup date and time slot after admin approval.
+                    </span>
+                  )}
                 </DetailMetaRow>
                 <DetailMetaRow
                   icon={<InfoIcon aria-hidden="true" />}
