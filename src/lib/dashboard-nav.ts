@@ -168,7 +168,8 @@ const ADMIN_NAV: RoleNavConfig = {
       label: "Operators",
       description: "Operator accounts and assignments",
       icon: UsersRoundIcon,
-      live: false,
+      live: true,
+      activeMatch: ["/admin/operators"],
     },
     {
       href: "/admin/areas",
