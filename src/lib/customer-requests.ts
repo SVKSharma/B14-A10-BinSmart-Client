@@ -1,6 +1,9 @@
 import { z } from "zod";
-import { ApiError, apiFetchData } from "@/lib/api";
-import type { RequestStatus } from "@/lib/request-status";
+import { ApiError, apiFetch, apiFetchData } from "@/lib/api";
+import {
+  REQUEST_STATUSES,
+  type RequestStatus,
+} from "@/lib/request-status";
 
 /**
  * Client-side contract for customer pickup requests. Limits and pricing mirror
@@ -16,6 +19,24 @@ export const REQUEST_ADDRESS_MIN = 5;
 export const REQUEST_ADDRESS_MAX = 300;
 export const REQUEST_ITEM_DESCRIPTION_MAX = 1000;
 export const REQUEST_INSTRUCTIONS_MAX = 1000;
+export const REQUEST_CANCEL_REASON_MAX = 500;
+export const CUSTOMER_REQUEST_PAGE_LIMIT = 10;
+export const CUSTOMER_REQUEST_SEARCH_MAX = 100;
+export const CUSTOMER_REQUEST_SORT_FIELDS = [
+  "createdAt",
+  "preferredDate",
+] as const;
+
+/** Customer cancellation is allowed only before collection starts. */
+export const CANCELLABLE_REQUEST_STATUSES: readonly RequestStatus[] = [
+  "REQUESTED",
+  "APPROVED",
+  "SCHEDULED",
+];
+
+export function isRequestCancellable(status: string): boolean {
+  return (CANCELLABLE_REQUEST_STATUSES as readonly string[]).includes(status);
+}
 
 const OBJECT_ID_PATTERN = /^[0-9a-f]{24}$/i;
 const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -231,6 +252,235 @@ export async function createCustomerRequest(
     method: "POST",
     body: payload,
   });
+}
+
+/** Mirrors the server `CustomerRequestSummaryDto` returned by the own list. */
+export interface CustomerRequestSummary {
+  id: string;
+  requestNumber: string;
+  status: RequestStatus;
+  paymentStatus: CustomerRequestPaymentStatus;
+  estimatedFeePoisha: number;
+  finalFeePoisha: number | null;
+  itemCount: number;
+  totalEstimatedGrams: number;
+  preferredDate: string;
+  preferredTimeSlot: PickupTimeSlot;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CustomerRequestListMeta {
+  page: number;
+  limit: number;
+  total: number;
+  pages: number;
+}
+
+export interface CustomerRequestListResponse {
+  data: CustomerRequestSummary[];
+  meta: CustomerRequestListMeta;
+}
+
+export type CustomerRequestSortField =
+  (typeof CUSTOMER_REQUEST_SORT_FIELDS)[number];
+export type CustomerRequestSortOrder = "asc" | "desc";
+export type CustomerRequestStatusFilter = RequestStatus | "all";
+
+export interface CustomerRequestsQueryState {
+  page: number;
+  q: string;
+  status: CustomerRequestStatusFilter;
+  sortBy: CustomerRequestSortField;
+  sortOrder: CustomerRequestSortOrder;
+}
+
+export const DEFAULT_CUSTOMER_REQUESTS_QUERY: CustomerRequestsQueryState = {
+  page: 1,
+  q: "",
+  status: "all",
+  sortBy: "createdAt",
+  sortOrder: "desc",
+};
+
+export const CUSTOMER_REQUEST_SORT_OPTIONS = [
+  { value: "createdAt:desc", label: "Newest requests first" },
+  { value: "createdAt:asc", label: "Oldest requests first" },
+  { value: "preferredDate:asc", label: "Pickup date: soonest" },
+  { value: "preferredDate:desc", label: "Pickup date: latest" },
+] as const;
+
+export function customerRequestSortOptionValue(
+  sortBy: CustomerRequestSortField,
+  sortOrder: CustomerRequestSortOrder,
+): string {
+  return `${sortBy}:${sortOrder}`;
+}
+
+export function parseCustomerRequestSortOptionValue(
+  value: string,
+): { sortBy: CustomerRequestSortField; sortOrder: CustomerRequestSortOrder } | null {
+  const [sortBy, sortOrder] = value.split(":");
+  if (
+    !(CUSTOMER_REQUEST_SORT_FIELDS as readonly string[]).includes(sortBy ?? "") ||
+    (sortOrder !== "asc" && sortOrder !== "desc")
+  ) {
+    return null;
+  }
+  return {
+    sortBy: sortBy as CustomerRequestSortField,
+    sortOrder,
+  };
+}
+
+export function isCustomerRequestSortField(
+  value: string,
+): value is CustomerRequestSortField {
+  return (CUSTOMER_REQUEST_SORT_FIELDS as readonly string[]).includes(value);
+}
+
+/** Parses `/dashboard/requests` URL state; invalid values fall back to defaults. */
+export function parseCustomerRequestsQuery(
+  params: Pick<URLSearchParams, "get">,
+): CustomerRequestsQueryState {
+  const q = (params.get("q") ?? "")
+    .trim()
+    .slice(0, CUSTOMER_REQUEST_SEARCH_MAX);
+  const rawStatus = params.get("status");
+  const status: CustomerRequestStatusFilter = (
+    REQUEST_STATUSES as readonly string[]
+  ).includes(rawStatus ?? "")
+    ? (rawStatus as RequestStatus)
+    : "all";
+
+  const rawSortBy = params.get("sortBy");
+  const sortBy: CustomerRequestSortField = isCustomerRequestSortField(
+    rawSortBy ?? "",
+  )
+    ? (rawSortBy as CustomerRequestSortField)
+    : DEFAULT_CUSTOMER_REQUESTS_QUERY.sortBy;
+  const sortOrder: CustomerRequestSortOrder =
+    params.get("sortOrder") === "asc" ? "asc" : "desc";
+
+  const rawPage = params.get("page");
+  const parsedPage =
+    rawPage !== null && /^\d+$/.test(rawPage) ? Number(rawPage) : 1;
+  const page =
+    Number.isSafeInteger(parsedPage) && parsedPage >= 1 && parsedPage <= 10_000
+      ? parsedPage
+      : 1;
+
+  return { page, q, status, sortBy, sortOrder };
+}
+
+/** Canonical query string; defaults are omitted so the default URL stays clean. */
+export function buildCustomerRequestsQueryString(
+  state: CustomerRequestsQueryState,
+): string {
+  const params = new URLSearchParams();
+  const q = state.q.trim();
+  if (q) params.set("q", q);
+  if (state.status !== "all") params.set("status", state.status);
+  if (state.sortBy !== DEFAULT_CUSTOMER_REQUESTS_QUERY.sortBy) {
+    params.set("sortBy", state.sortBy);
+  }
+  if (state.sortOrder !== DEFAULT_CUSTOMER_REQUESTS_QUERY.sortOrder) {
+    params.set("sortOrder", state.sortOrder);
+  }
+  if (state.page > 1) params.set("page", String(state.page));
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
+
+export interface CustomerRequestListFilters {
+  page: number;
+  limit?: number;
+  q?: string;
+  status?: RequestStatus;
+  sortBy?: CustomerRequestSortField;
+  sortOrder?: CustomerRequestSortOrder;
+}
+
+export function customerRequestsQueryToFilters(
+  state: CustomerRequestsQueryState,
+): CustomerRequestListFilters {
+  return {
+    page: state.page,
+    limit: CUSTOMER_REQUEST_PAGE_LIMIT,
+    q: state.q.trim() || undefined,
+    status: state.status === "all" ? undefined : state.status,
+    sortBy: state.sortBy,
+    sortOrder: state.sortOrder,
+  };
+}
+
+export function buildCustomerRequestsApiQuery(
+  filters: CustomerRequestListFilters,
+): string {
+  const params = new URLSearchParams();
+  params.set("page", String(filters.page));
+  params.set("limit", String(filters.limit ?? CUSTOMER_REQUEST_PAGE_LIMIT));
+  const q = filters.q?.trim();
+  if (q) params.set("q", q);
+  if (filters.status) params.set("status", filters.status);
+  if (filters.sortBy) params.set("sortBy", filters.sortBy);
+  if (filters.sortOrder) params.set("sortOrder", filters.sortOrder);
+  return `?${params.toString()}`;
+}
+
+/** Own requests list from `GET /api/customer/requests`. */
+export async function fetchCustomerRequests(
+  filters: CustomerRequestListFilters,
+  signal?: AbortSignal,
+): Promise<CustomerRequestListResponse> {
+  return apiFetch<CustomerRequestListResponse>(
+    `/api/customer/requests${buildCustomerRequestsApiQuery(filters)}`,
+    { signal },
+  );
+}
+
+/** One own request from `GET /api/customer/requests/:id` (foreign → 404). */
+export async function fetchCustomerRequest(
+  id: string,
+  signal?: AbortSignal,
+): Promise<CustomerRequestDetail> {
+  return apiFetchData<CustomerRequestDetail>(
+    `/api/customer/requests/${encodeURIComponent(id)}`,
+    { signal },
+  );
+}
+
+/** Cancels an own request while cancellable. Body is strictly `{ reason }`. */
+export async function cancelCustomerRequest(
+  id: string,
+  reason: string,
+): Promise<CustomerRequestDetail> {
+  return apiFetchData<CustomerRequestDetail>(
+    `/api/customer/requests/${encodeURIComponent(id)}/cancel`,
+    {
+      method: "POST",
+      body: { reason },
+    },
+  );
+}
+
+export const customerRequestCancelFormSchema = z.object({
+  reason: z
+    .string({ error: "Cancellation reason is required." })
+    .trim()
+    .min(1, "Tell us why you're cancelling this request.")
+    .max(
+      REQUEST_CANCEL_REASON_MAX,
+      `Cancellation reason must be ${REQUEST_CANCEL_REASON_MAX} characters or fewer.`,
+    ),
+});
+
+export type CustomerRequestCancelFormValues = z.infer<
+  typeof customerRequestCancelFormSchema
+>;
+
+export function createEmptyCancelFormValues(): CustomerRequestCancelFormValues {
+  return { reason: "" };
 }
 
 const selectionSchema = z

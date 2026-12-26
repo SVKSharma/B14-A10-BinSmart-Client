@@ -1003,7 +1003,8 @@ function SubmittedStep({
           </h2>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
             Admin has been notified and will review your request. Keep the
-            request number below handy for tracking.
+            request number below handy, or open the request to follow its
+            status, collection and recycling timeline.
           </p>
           <div className="mt-4 rounded-2xl border border-primary/25 bg-accent/60 px-5 py-3">
             <p className="metric text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
@@ -1149,13 +1150,17 @@ function SubmittedStep({
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-border/70 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
           <Button type="button" variant="outline" onClick={onStartAnother}>
             Start another request
           </Button>
-          <Button render={<Link href="/dashboard" />}>
+          <Button variant="outline" render={<Link href="/dashboard" />}>
             <HomeIcon aria-hidden="true" />
             Back to dashboard
+          </Button>
+          <Button render={<Link href={`/dashboard/requests/${request.id}`} />}>
+            View request details
+            <ArrowRightIcon aria-hidden="true" />
           </Button>
         </div>
       </CardContent>

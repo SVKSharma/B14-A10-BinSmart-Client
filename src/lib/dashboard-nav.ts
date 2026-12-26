@@ -68,7 +68,7 @@ const CUSTOMER_NAV: RoleNavConfig = {
       label: "My requests",
       description: "Track every collection request",
       icon: ClipboardListIcon,
-      live: false,
+      live: true,
       activeMatch: ["/dashboard/requests"],
     },
     {
