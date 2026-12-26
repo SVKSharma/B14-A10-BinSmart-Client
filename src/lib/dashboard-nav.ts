@@ -153,7 +153,7 @@ const ADMIN_NAV: RoleNavConfig = {
       label: "Requests",
       description: "Review, approve, assign and close requests",
       icon: ClipboardListIcon,
-      live: false,
+      live: true,
       activeMatch: ["/admin/requests"],
     },
     {
