@@ -20,6 +20,8 @@ import {
   Trash2Icon,
   UserRoundIcon,
 } from "lucide-react";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { cn } from "cn";
 import { getApiErrorMessage } from "@/lib/api";
 import { ACCENT_STYLES, getRoleNavConfig } from "@/lib/dashboard-nav";
@@ -106,6 +108,55 @@ const KEEP_IN_MIND: ReadonlyArray<{
   },
 ];
 
+const MARKDOWN_COMPONENTS: Components = {
+  a: ({ children, ...props }) => (
+    <a {...props} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  ),
+  table: ({ children, ...props }) => (
+    <div className="my-2 max-w-full overflow-x-auto">
+      <table {...props}>{children}</table>
+    </div>
+  ),
+};
+
+const MARKDOWN_CLASS =
+  "min-w-0 text-sm leading-relaxed break-words [overflow-wrap:anywhere] " +
+  "[&>*:first-child]:mt-0 [&>*:last-child]:mb-0 " +
+  "[&_p]:my-1.5 [&_p]:leading-relaxed " +
+  "[&_h1]:mt-3 [&_h1]:mb-1.5 [&_h1]:text-base [&_h1]:font-semibold [&_h1]:tracking-tight " +
+  "[&_h2]:mt-3 [&_h2]:mb-1.5 [&_h2]:text-[0.95rem] [&_h2]:font-semibold " +
+  "[&_h3]:mt-2.5 [&_h3]:mb-1 [&_h3]:text-sm [&_h3]:font-semibold " +
+  "[&_h4]:mt-2 [&_h4]:mb-1 [&_h4]:text-sm [&_h4]:font-semibold " +
+  "[&_ul]:my-1.5 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5 " +
+  "[&_ol]:my-1.5 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 " +
+  "[&_li]:pl-0.5 [&_li>p]:my-0.5 [&_li>ul]:my-1 [&_li>ol]:my-1 " +
+  "[&_strong]:font-semibold [&_em]:italic " +
+  "[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 " +
+  "[&_blockquote]:my-2 [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground " +
+  "[&_pre]:my-2 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-background/70 [&_pre]:p-3 [&_pre]:text-xs [&_pre]:ring-1 [&_pre]:ring-foreground/10 " +
+  "[&_code]:rounded [&_code]:bg-background/70 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.85em] " +
+  "[&_pre_code]:bg-transparent [&_pre_code]:p-0 " +
+  "[&_hr]:my-3 [&_hr]:border-border " +
+  "[&_table]:my-0 [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs " +
+  "[&_th]:border [&_th]:border-border [&_th]:bg-background/60 [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_th]:font-medium " +
+  "[&_td]:border [&_td]:border-border [&_td]:px-2 [&_td]:py-1 [&_td]:align-top";
+
+/** Renders assistant replies (CommonMark + GFM) safely as formatted JSX. */
+function AssistantMarkdown({ content }: { content: string }) {
+  return (
+    <div className={MARKDOWN_CLASS} data-slot="assistant-markdown">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={MARKDOWN_COMPONENTS}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
 function AssistantAvatar() {
   return (
     <span
@@ -154,7 +205,11 @@ function MessageBubble({
         <span className="sr-only">
           {isUser ? "You" : "Bin Smart recycling assistant"} said:{" "}
         </span>
-        <p className="whitespace-pre-wrap">{content}</p>
+        {isUser ? (
+          <p className="whitespace-pre-wrap">{content}</p>
+        ) : (
+          <AssistantMarkdown content={content} />
+        )}
         {pending ? (
           <span className="mt-1 flex items-center gap-1.5 text-[11px] opacity-80">
             <Spinner className="size-3" label="Sending your message" />
