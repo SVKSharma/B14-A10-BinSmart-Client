@@ -84,7 +84,8 @@ const CUSTOMER_NAV: RoleNavConfig = {
       label: "Recycling assistant",
       description: "Ask how to sort and recycle waste",
       icon: SparklesIcon,
-      live: false,
+      live: true,
+      activeMatch: ["/dashboard/assistant"],
     },
     {
       href: "/dashboard/profile",
