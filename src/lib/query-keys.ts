@@ -65,6 +65,9 @@ export const queryKeys = {
       ["customer", "payments", "list", compactFilters(filters)] as const,
     detail: (id: string) => ["customer", "payments", "detail", id] as const,
   },
+  adminDashboard: {
+    all: () => ["admin", "dashboard"] as const,
+  },
   adminRequests: {
     all: () => ["admin", "requests"] as const,
     list: (filters: object) =>

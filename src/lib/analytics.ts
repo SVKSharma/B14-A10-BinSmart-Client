@@ -83,6 +83,85 @@ export async function fetchOperatorDashboard(
   return apiFetchData<OperatorDashboard>("/api/operator/dashboard", { signal });
 }
 
+export interface DashboardMonthlyRevenuePoint {
+  /** Dhaka calendar month `YYYY-MM`. */
+  month: string;
+  amountPoisha: number;
+  paymentCount: number;
+}
+
+export interface DashboardMonthlyWastePoint {
+  /** Dhaka calendar month `YYYY-MM`. */
+  month: string;
+  collectedRequests: number;
+  collectedGrams: number;
+  recyclableGrams: number;
+  nonRecyclableGrams: number;
+}
+
+export interface DashboardRecyclingBreakdown {
+  processedGrams: number;
+  recyclableGrams: number;
+  nonRecyclableGrams: number;
+  awaitingProcessingGrams: number;
+}
+
+export interface AdminAreaWiseRow {
+  serviceAreaId: string;
+  name: string;
+  city: string;
+  requestCount: number;
+  collectedRequests: number;
+  collectedGrams: number;
+  revenuePoisha: number;
+}
+
+export interface AdminCenterPerformanceRow {
+  /** Null belongs to the explicit "Unassigned" bucket. */
+  centerId: string | null;
+  name: string;
+  address: string | null;
+  processedItemCount: number;
+  processedRequestCount: number;
+  processedGrams: number;
+  recyclableGrams: number;
+  nonRecyclableGrams: number;
+  /** Recyclable share of processed grams, 0–1 (0 when nothing is processed). */
+  recyclableRate: number;
+}
+
+/** Mirrors `AdminDashboardDto` returned by `GET /api/admin/dashboard`. */
+export interface AdminDashboard {
+  generatedAt: string;
+  cards: {
+    totalCustomers: number;
+    totalOperators: number;
+    activeOperators: number;
+    totalRequests: number;
+    pendingRequests: number;
+    scheduledPickups: number;
+    completedRequests: number;
+    totalWasteCollectedGrams: number;
+    totalRecycledGrams: number;
+    totalRevenuePoisha: number;
+  };
+  recyclingBreakdown: DashboardRecyclingBreakdown;
+  statusDistribution: DashboardStatusCount[];
+  monthlyRequests: DashboardMonthlyCountPoint[];
+  monthlyRevenue: DashboardMonthlyRevenuePoint[];
+  monthlyWaste: DashboardMonthlyWastePoint[];
+  categoryDistribution: DashboardCategoryDistributionRow[];
+  areaWise: AdminAreaWiseRow[];
+  centerPerformance: AdminCenterPerformanceRow[];
+}
+
+/** Admin overview from `GET /api/admin/dashboard` (platform-wide records). */
+export async function fetchAdminDashboard(
+  signal?: AbortSignal,
+): Promise<AdminDashboard> {
+  return apiFetchData<AdminDashboard>("/api/admin/dashboard", { signal });
+}
+
 const DASHBOARD_MONTH_NAMES = [
   "Jan",
   "Feb",
