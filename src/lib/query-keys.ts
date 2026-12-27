@@ -50,6 +50,9 @@ export const queryKeys = {
   publicCatalog: {
     pickup: () => ["public", "pickup-catalog"] as const,
   },
+  customerDashboard: {
+    all: () => ["customer", "dashboard"] as const,
+  },
   customerRequests: {
     all: () => ["customer", "requests"] as const,
     list: (filters: object) =>
