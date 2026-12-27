@@ -20,6 +20,7 @@ import {
 import { PageHeader } from "@/components/dashboard/page-header";
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { CustomerDashboardOverview } from "@/components/dashboard/customer-dashboard-overview";
+import { OperatorDashboardOverview } from "@/components/dashboard/operator-dashboard-overview";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -39,22 +40,7 @@ interface RoleOverviewCopy {
   emptyDescription: string;
 }
 
-const ROLE_OVERVIEW: Record<"operator" | "admin", RoleOverviewCopy> = {
-  operator: {
-    title: "Your collection route starts here.",
-    description:
-      "See what admin has assigned to you, log collected weights and record recycling outcomes. This overview fills with live data as soon as requests are scheduled for you.",
-    upcomingTitle: "Field tools on the way",
-    upcoming: [
-      "Review requests assigned to you by admin",
-      "Log arrival, collected weight and proof of collection",
-      "Record where each load was sent for recycling",
-      "Review completed collections and recycling history",
-    ],
-    emptyTitle: "No assignments yet",
-    emptyDescription:
-      "Requests scheduled to you by admin will appear here once collection assignments ship.",
-  },
+const ROLE_OVERVIEW: Record<"admin", RoleOverviewCopy> = {
   admin: {
     title: "City operations at a glance.",
     description:
@@ -73,16 +59,17 @@ const ROLE_OVERVIEW: Record<"operator" | "admin", RoleOverviewCopy> = {
 };
 
 /**
- * Role overview dispatcher. Customers get the live Section 25 dashboard;
- * operators and admins keep this honest placeholder until Sections 26 and 27
- * ship their live KPI and chart dashboards.
+ * Role overview dispatcher. Customers get the live Section 25 dashboard and
+ * operators the live Section 26 dashboard; admins keep this honest placeholder
+ * until Section 27 ships its live KPI and chart dashboard.
  */
 export function DashboardOverview({ role }: { role: UserRole }) {
   if (role === "customer") return <CustomerDashboardOverview />;
+  if (role === "operator") return <OperatorDashboardOverview />;
   return <WorkspacePlaceholder role={role} />;
 }
 
-function WorkspacePlaceholder({ role }: { role: "operator" | "admin" }) {
+function WorkspacePlaceholder({ role }: { role: "admin" }) {
   const { user } = useAuth();
 
   if (!user) return null;

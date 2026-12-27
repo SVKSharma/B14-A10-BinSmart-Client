@@ -71,6 +71,9 @@ export const queryKeys = {
       ["admin", "requests", "list", compactFilters(filters)] as const,
     detail: (id: string) => ["admin", "requests", "detail", id] as const,
   },
+  operatorDashboard: {
+    all: () => ["operator", "dashboard"] as const,
+  },
   operatorRequests: {
     all: () => ["operator", "requests"] as const,
     list: (filters: object) =>
