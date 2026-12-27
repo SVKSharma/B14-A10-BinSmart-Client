@@ -1,12 +1,14 @@
 "use client";
 
-import { inferAdditionalFields } from "better-auth/client/plugins";
+import { inferAdditionalFields, jwtClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
 /**
  * Relative to the app origin: Next rewrites `/api/auth/*` to Express, so the
  * session cookie and OAuth state stay first-party. Never pass an API host that
- * would leak the Express origin into the browser bundle.
+ * would leak the Express origin into the browser bundle. `jwtClient()` matches
+ * the server's Better Auth JWT plugin (`/api/auth/token` + `/api/auth/jwks`);
+ * business APIs receive the JWT as `Authorization: Bearer` via `apiFetch`.
  *
  * Registered fields mirror the server's Better Auth `user.additionalFields`
  * so sign-up accepts `phone`; role/disabled/password flags stay non-input.
@@ -14,6 +16,7 @@ import { createAuthClient } from "better-auth/react";
 export const authClient = createAuthClient({
   basePath: "/api/auth",
   plugins: [
+    jwtClient(),
     inferAdditionalFields({
       user: {
         phone: { type: "string", required: false, input: true },

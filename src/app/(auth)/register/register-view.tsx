@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRightIcon, LeafIcon, ShieldCheckIcon, WalletIcon } from "lucide-react";
 import { useAuth } from "@/providers/auth-provider";
 import { authClient, normalizeAuthError } from "@/lib/auth-client";
+import { clearAuthToken } from "@/lib/auth-token";
 import {
   fieldForAuthErrorCode,
   getAuthErrorMessage,
@@ -113,6 +114,7 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
 
     // Sign-up auto signs in (email/password). Resolve authoritative flags
     // from `/api/me` rather than assuming where a new customer lands.
+    clearAuthToken();
     const me = await refresh();
     if (me) {
       router.replace(resolvePostAuthDestination(me, nextParam));

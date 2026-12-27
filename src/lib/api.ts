@@ -1,3 +1,9 @@
+import {
+  AuthTokenError,
+  clearAuthToken,
+  getAuthToken,
+} from "@/lib/auth-token";
+
 export interface ApiErrorField {
   path: string;
   message: string;
@@ -41,6 +47,8 @@ export interface ApiFetchOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
   /** Set false for the session probe so a 401 doesn't re-broadcast itself. */
   notifyOnAuthError?: boolean;
+  /** Skip the Bearer token and auth retry (cookie-only endpoints). */
+  skipAuth?: boolean;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -106,16 +114,30 @@ function isSessionInvalidStatus(status: number, code: string): boolean {
   return status === 401 || (status === 403 && code === "ACCOUNT_DISABLED");
 }
 
+function tokenErrorToApiError(error: AuthTokenError): ApiError {
+  return error.kind === "network"
+    ? new ApiError(0, "NETWORK_ERROR", error.message)
+    : new ApiError(503, "SERVICE_UNAVAILABLE", error.message);
+}
+
 /**
- * Fetch wrapper for Bin Smart application APIs (`/api/me*` and later business
- * routes). Always same-origin so the first-party session cookie is sent.
- * `GET /api/auth/*` and auth mutations go through the Better Auth client.
+ * Fetch wrapper for Bin Smart application APIs (`/api/me*` and business
+ * routes). Always same-origin, attaches `Authorization: Bearer <jwt>` from the
+ * in-memory token manager (cookie-authenticated auth endpoints stay on the
+ * Better Auth client). A 401 with a token refreshes the token once and retries
+ * the same request before broadcasting session-invalid.
  */
 export async function apiFetch<T>(
   path: string,
   options: ApiFetchOptions = {},
 ): Promise<T> {
-  const { body, headers, notifyOnAuthError = true, ...rest } = options;
+  const {
+    body,
+    headers,
+    notifyOnAuthError = true,
+    skipAuth = false,
+    ...rest
+  } = options;
   const finalHeaders = new Headers(headers);
   if (!finalHeaders.has("Accept")) finalHeaders.set("Accept", "application/json");
 
@@ -138,21 +160,49 @@ export async function apiFetch<T>(
   }
 
   let response: Response;
-  try {
-    response = await fetch(path, {
-      ...rest,
-      headers: finalHeaders,
-      body: requestBody,
-      credentials: "same-origin",
-      cache: "no-store",
-    });
-  } catch (error) {
-    if (error instanceof DOMException && error.name === "AbortError") throw error;
-    throw new ApiError(
-      0,
-      "NETWORK_ERROR",
-      "We couldn't reach the server. Check your connection and try again.",
-    );
+  let tokenRetried = false;
+  for (;;) {
+    const requestHeaders = new Headers(finalHeaders);
+    let usedToken = false;
+    if (!skipAuth) {
+      let token: string | null;
+      try {
+        token = await getAuthToken({ forceRefresh: tokenRetried });
+      } catch (error) {
+        if (error instanceof AuthTokenError) throw tokenErrorToApiError(error);
+        throw error;
+      }
+      if (token) {
+        requestHeaders.set("Authorization", `Bearer ${token}`);
+        usedToken = true;
+      }
+    }
+
+    try {
+      response = await fetch(path, {
+        ...rest,
+        headers: requestHeaders,
+        body: requestBody,
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") throw error;
+      throw new ApiError(
+        0,
+        "NETWORK_ERROR",
+        "We couldn't reach the server. Check your connection and try again.",
+      );
+    }
+
+    // Expired/rotated token: clear memory, fetch a fresh JWT once and replay.
+    // A 401 is rejected before any route handler runs, so the retry is safe.
+    if (response.status === 401 && usedToken && !tokenRetried) {
+      tokenRetried = true;
+      clearAuthToken();
+      continue;
+    }
+    break;
   }
 
   if (response.status === 204) return undefined as T;
@@ -176,11 +226,11 @@ export async function apiFetch<T>(
 
   if (!response.ok) {
     const apiError = toApiError(response.status, payload);
-    if (
-      notifyOnAuthError &&
-      isSessionInvalidStatus(response.status, apiError.code)
-    ) {
-      dispatchSessionInvalid({ code: apiError.code, status: response.status });
+    if (isSessionInvalidStatus(response.status, apiError.code)) {
+      clearAuthToken();
+      if (notifyOnAuthError) {
+        dispatchSessionInvalid({ code: apiError.code, status: response.status });
+      }
     }
     throw apiError;
   }

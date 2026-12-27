@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRightIcon, KeyRoundIcon, LogOutIcon } from "lucide-react";
 import { useAuth } from "@/providers/auth-provider";
 import { ApiError, apiFetchData, getApiErrorMessage } from "@/lib/api";
+import { clearAuthToken } from "@/lib/auth-token";
 import { toFriendlyApiError } from "@/lib/auth-error-messages";
 import {
   getSafeNextPath,
@@ -88,6 +89,9 @@ function ChangePasswordForm({ nextParam }: { nextParam: string | null }) {
     // Re-read `/api/me` so the guard sees the authoritative new state, and use
     // the mutation response as a fallback if that follow-up read fails.
     reset();
+    // The password change rotated the Better Auth session cookie, so the old
+    // JWT is bound to a revoked session: clear it before the next API call.
+    clearAuthToken();
     const me = await refresh();
     router.replace(resolvePostAuthDestination(me ?? updated, nextParam));
     router.refresh();

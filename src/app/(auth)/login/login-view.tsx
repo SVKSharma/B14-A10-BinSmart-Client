@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRightIcon } from "lucide-react";
 import { useAuth } from "@/providers/auth-provider";
 import { authClient, normalizeAuthError } from "@/lib/auth-client";
+import { clearAuthToken } from "@/lib/auth-token";
 import {
   getAuthErrorMessage,
   getOAuthErrorMessage,
@@ -75,8 +76,9 @@ function LoginForm({ nextParam }: { nextParam: string | null }) {
       return;
     }
 
-    // Session cookie is now set. Re-read `/api/me` for the authoritative role,
-    // forced-password and onboarding flags before choosing a destination.
+    // Session cookie is now set (new session): drop any previous in-memory
+    // JWT, then re-read `/api/me` for the authoritative role flags.
+    clearAuthToken();
     const me = await refresh();
     if (me) {
       router.replace(resolvePostAuthDestination(me, nextParam));

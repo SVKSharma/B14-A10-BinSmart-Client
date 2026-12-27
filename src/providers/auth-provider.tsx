@@ -14,6 +14,7 @@ import {
   apiFetchData,
   getApiErrorMessage,
 } from "@/lib/api";
+import { clearAuthToken } from "@/lib/auth-token";
 import { authClient, normalizeAuthError } from "@/lib/auth-client";
 import type { MeUser } from "@/lib/auth-types";
 
@@ -27,7 +28,7 @@ interface AuthContextValue {
   refresh: () => Promise<MeUser | null>;
   /** Retry after a load failure: shows the loading skeleton first. */
   retry: () => Promise<MeUser | null>;
-  /** Clears the server session cookie, then local auth state. */
+  /** Revokes the server session, clears the in-memory JWT and local auth state. */
   signOut: () => Promise<void>;
   /** Applies an authoritative `/api/me` payload returned by a profile mutation. */
   setUser: (user: MeUser | null) => void;
@@ -121,6 +122,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         ).message,
       );
     }
+    clearAuthToken();
     requestId.current += 1;
     setUserState(null);
     setStatus("unauthenticated");
@@ -161,6 +163,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // guard reacts immediately instead of waiting for the next `/api/me` poll.
   useEffect(() => {
     function handleSessionInvalid() {
+      clearAuthToken();
       requestId.current += 1;
       setUserState(null);
       setStatus("unauthenticated");
