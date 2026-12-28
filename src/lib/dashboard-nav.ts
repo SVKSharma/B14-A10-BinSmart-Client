@@ -314,8 +314,9 @@ export const ACCENT_STYLES: Record<
   }
 > = {
   signal: {
-    activeNav: "bg-signal text-signal-foreground hover:bg-signal",
-    activeIcon: "text-signal-foreground",
+    activeNav:
+      "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
+    activeIcon: "text-sidebar-primary-foreground",
     avatarRing: "ring-signal",
     chip: "bg-signal text-signal-foreground",
     headerWash: "from-signal/35",
@@ -323,8 +324,9 @@ export const ACCENT_STYLES: Record<
     railMarker: "bg-signal",
   },
   clay: {
-    activeNav: "bg-clay text-clay-foreground hover:bg-clay",
-    activeIcon: "text-clay-foreground",
+    activeNav:
+      "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
+    activeIcon: "text-sidebar-primary-foreground",
     avatarRing: "ring-clay",
     chip: "bg-clay text-clay-foreground",
     headerWash: "from-clay/30",
@@ -332,8 +334,9 @@ export const ACCENT_STYLES: Record<
     railMarker: "bg-clay",
   },
   sky: {
-    activeNav: "bg-sky text-sky-foreground hover:bg-sky",
-    activeIcon: "text-sky-foreground",
+    activeNav:
+      "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
+    activeIcon: "text-sidebar-primary-foreground",
     avatarRing: "ring-sky",
     chip: "bg-sky text-sky-foreground",
     headerWash: "from-sky/30",
