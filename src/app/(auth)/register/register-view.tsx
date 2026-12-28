@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRightIcon, HouseIcon, LeafIcon, ShieldCheckIcon, TruckIcon, WalletIcon } from "lucide-react";
+import { ArrowRightIcon, LeafIcon, ShieldCheckIcon, WalletIcon } from "lucide-react";
 import { useAuth } from "@/providers/auth-provider";
 import { authClient, normalizeAuthError } from "@/lib/auth-client";
 import { clearAuthToken } from "@/lib/auth-token";
@@ -21,7 +21,6 @@ import {
 } from "@/lib/auth-routes";
 import { startGoogleSignIn } from "@/lib/google-sign-in";
 import {
-  ACCOUNT_TYPE_OPTIONS,
   normalizePhone,
   registerSchema,
   type RegisterValues,
@@ -51,21 +50,6 @@ const BENEFITS = [
   },
 ] as const;
 
-const OPERATOR_BENEFITS = [
-  {
-    icon: TruckIcon,
-    text: "See only the pickup requests an admin assigns to you.",
-  },
-  {
-    icon: ShieldCheckIcon,
-    text: "Record collected weights and confirm the final fee.",
-  },
-  {
-    icon: WalletIcon,
-    text: "Log recycling after payment and complete processed requests.",
-  },
-] as const;
-
 function RegisterForm({ nextParam }: { nextParam: string | null }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -80,12 +64,10 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
     handleSubmit,
     setError,
     clearErrors,
-    control,
     formState: { errors, isSubmitting },
   } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      accountType: "customer",
       name: "",
       email: "",
       phone: "",
@@ -94,7 +76,6 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
     },
     mode: "onTouched",
   });
-  const accountType = useWatch({ control, name: "accountType" });
 
   async function onSubmit(values: RegisterValues) {
     setFormError(null);
@@ -105,7 +86,6 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
         email: values.email.trim().toLowerCase(),
         phone: normalizePhone(values.phone) ?? values.phone.trim(),
         password: values.password,
-        accountType: values.accountType,
       });
     } catch (caught) {
       const normalized = normalizeAuthError(
@@ -147,12 +127,6 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
   async function onGoogleClick() {
     setFormError(null);
     clearErrors();
-    if (accountType !== "customer") {
-      setFormError(
-        "Google sign-up creates customer accounts. Use your email to register as an operator, or choose Customer.",
-      );
-      return;
-    }
     setGoogleLoading(true);
     const { error } = await startGoogleSignIn(nextParam);
     if (error) {
@@ -162,14 +136,13 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
   }
 
   const busy = isSubmitting || googleLoading;
-  const googleDisabled = busy || accountType !== "customer";
   const loginHref = withNextParam("/login", nextParam);
 
   return (
     <AuthCard
       eyebrow="Join the loop"
-      title="Create your Bin Smart account."
-      description="Choose how you'll use Bin Smart, then add your details. Customers request pickups; operators collect and record recycling."
+      title="Create your customer account."
+      description="Start with your details — you'll add a pickup window only when you're ready to send waste out."
       footer={
         <p>
           Already have an account?{" "}
@@ -187,13 +160,10 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
 
         <GoogleButton
           loading={googleLoading}
-          disabled={googleDisabled}
+          disabled={busy}
           onClick={() => void onGoogleClick()}
           label="Sign up with Google"
         />
-        <p className="text-center text-xs leading-relaxed text-muted-foreground">
-          Google sign-up creates a customer account.
-        </p>
 
         <div className="flex items-center gap-3">
           <Separator className="flex-1" />
@@ -207,57 +177,6 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
           className="space-y-5"
           aria-busy={isSubmitting || undefined}
         >
-          <fieldset
-            className="space-y-2"
-            aria-describedby={errors.accountType ? "register-account-type-error" : undefined}
-          >
-            <legend className="text-sm font-medium leading-none">
-              Account type
-              <span className="text-destructive" aria-hidden="true">
-                {" "}*
-              </span>
-            </legend>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {ACCOUNT_TYPE_OPTIONS.map((option) => {
-                const Icon = option.value === "customer" ? HouseIcon : TruckIcon;
-                return (
-                  <label key={option.value} className="block cursor-pointer">
-                    <input
-                      type="radio"
-                      value={option.value}
-                      {...register("accountType")}
-                      aria-describedby={
-                        errors.accountType ? "register-account-type-error" : undefined
-                      }
-                      disabled={busy}
-                      className="peer sr-only"
-                    />
-                    <span className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-3 transition-colors peer-checked:border-primary peer-checked:bg-primary/5 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
-                      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
-                      <span className="min-w-0 space-y-0.5">
-                        <span className="block text-sm font-medium text-foreground">
-                          {option.label}
-                        </span>
-                        <span className="block text-xs leading-relaxed text-muted-foreground">
-                          {option.description}
-                        </span>
-                      </span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-            {errors.accountType?.message ? (
-              <p
-                id="register-account-type-error"
-                role="alert"
-                className="text-sm leading-snug text-destructive"
-              >
-                {errors.accountType.message}
-              </p>
-            ) : null}
-          </fieldset>
-
           <FormField id="register-name" label="Full name" error={errors.name?.message} required>
             <Input
               {...register("name")}
@@ -335,7 +254,7 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
           </div>
 
           <ul className="space-y-2 rounded-xl bg-muted/60 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
-            {(accountType === "operator" ? OPERATOR_BENEFITS : BENEFITS).map((benefit) => (
+            {BENEFITS.map((benefit) => (
               <li key={benefit.text} className="flex items-start gap-2">
                 <benefit.icon aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-primary" />
                 <span>{benefit.text}</span>
@@ -358,8 +277,7 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
 
           <p className="text-xs leading-relaxed text-muted-foreground">
             Customer accounts are for households and businesses. Operator accounts
-            are for collectors who manage assigned pickups and recycling. Admin
-            accounts are provisioned separately.
+            are created by Bin Smart — don&apos;t sign up here for staff access.
           </p>
         </form>
       </div>

@@ -6,7 +6,7 @@ import { RegisterView } from "./register-view";
 export const metadata: Metadata = {
   title: "Create account",
   description:
-    "Create a Bin Smart customer or operator account to request waste pickups or manage collections and recycling.",
+    "Create a Bin Smart customer account to request waste pickups and follow every recycling handover.",
 };
 
 export default function RegisterPage() {
