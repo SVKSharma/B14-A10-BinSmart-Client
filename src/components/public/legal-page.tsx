@@ -70,7 +70,7 @@ export function LegalPage({
                     >
                       <span
                         aria-hidden="true"
-                        className="metric mt-0.5 text-[11px] text-primary/80"
+                        className="metric mt-0.5 text-[11px] text-primary"
                       >
                         {String(index + 1).padStart(2, "0")}
                       </span>

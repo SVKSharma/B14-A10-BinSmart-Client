@@ -420,7 +420,7 @@ export function RecyclingAssistant() {
         }
       />
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] xl:items-start">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] xl:items-start">
         <section
           aria-label="Chat with the Bin Smart recycling assistant"
           className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10"

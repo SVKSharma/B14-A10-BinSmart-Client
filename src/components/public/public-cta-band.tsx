@@ -56,7 +56,7 @@ export function PublicCtaBand({
               >
                 {title}
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#F6F2E8]/75 sm:text-base">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#F6F2E8]/85 sm:text-base">
                 {description}
               </p>
             </div>

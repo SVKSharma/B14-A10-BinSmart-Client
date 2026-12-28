@@ -107,7 +107,7 @@ export function HomeWhyChooseUs() {
                       >
                         <Icon className="size-5" />
                       </span>
-                      <span className="metric text-[11px] font-medium tracking-[0.18em] text-muted-foreground/70">
+                      <span className="metric text-[11px] font-medium tracking-[0.18em] text-muted-foreground">
                         {benefit.number}
                       </span>
                     </div>

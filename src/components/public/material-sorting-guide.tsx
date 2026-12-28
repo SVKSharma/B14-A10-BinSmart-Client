@@ -302,7 +302,7 @@ export function MaterialSortingGuide({
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="metric text-[10px] font-medium tracking-[0.18em] text-[#10231B]/55 uppercase">
+                  <p className="metric text-[10px] font-medium tracking-[0.18em] text-[#10231B]/70 uppercase">
                     This belongs with
                   </p>
                   <h3 className="mt-1 font-display text-2xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-3xl">
@@ -365,7 +365,7 @@ export function MaterialSortingGuide({
                 </div>
 
                 <div>
-                  <p className="metric text-[10px] font-semibold tracking-[0.16em] text-[#10231B]/55 uppercase">
+                  <p className="metric text-[10px] font-semibold tracking-[0.16em] text-[#10231B]/70 uppercase">
                     Accepted examples
                   </p>
                   <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -379,7 +379,7 @@ export function MaterialSortingGuide({
                     ))}
                     {selectedCategory.acceptedExamples.length >
                     shownExamples.length ? (
-                      <li className="rounded-full px-2 py-1 text-xs text-[#10231B]/55">
+                      <li className="rounded-full px-2 py-1 text-xs text-[#10231B]/70">
                         +
                         {selectedCategory.acceptedExamples.length -
                           shownExamples.length}{" "}
@@ -391,7 +391,7 @@ export function MaterialSortingGuide({
               </div>
             </div>
 
-            <p className="relative mt-6 border-t border-[#10231B]/10 pt-4 text-xs leading-relaxed text-[#10231B]/55">
+            <p className="relative mt-6 border-t border-[#10231B]/10 pt-4 text-xs leading-relaxed text-[#10231B]/70">
               General guidance only — the collector&apos;s final check at
               handover decides what is accepted.
             </p>

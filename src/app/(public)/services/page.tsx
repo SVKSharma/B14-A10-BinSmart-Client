@@ -72,7 +72,7 @@ function ServicesHeroCard() {
         </h2>
 
         <div className="relative mt-6 rounded-[1.75rem] bg-[#F6F2E8] p-4 text-[#10231B] shadow-lg ring-1 ring-[#10231B]/10 sm:p-5">
-          <p className="metric text-[10px] font-semibold tracking-[0.16em] text-[#10231B]/55 uppercase">
+          <p className="metric text-[10px] font-semibold tracking-[0.16em] text-[#10231B]/70 uppercase">
             What you can expect
           </p>
           <ul className="mt-3 space-y-3">
@@ -174,7 +174,7 @@ export default function ServicesPage() {
                         >
                           <Icon className="size-5" />
                         </span>
-                        <span className="metric text-[11px] font-medium tracking-[0.18em] text-muted-foreground/70">
+                        <span className="metric text-[11px] font-medium tracking-[0.18em] text-muted-foreground">
                           {promise.number}
                         </span>
                       </div>

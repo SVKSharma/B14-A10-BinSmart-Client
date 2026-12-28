@@ -33,6 +33,12 @@ const STEPS = [
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-svh bg-background lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+      <a
+        href="#auth-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background focus:outline-none"
+      >
+        Skip to main content
+      </a>
       <aside className="relative isolate hidden overflow-hidden bg-[#10231B] text-[#F6F2E8] lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-11">
         <svg
           aria-hidden="true"
@@ -84,7 +90,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
                 next stop.
               </span>
             </h2>
-            <p className="text-base leading-relaxed text-[#F6F2E8]/75">
+            <p className="text-base leading-relaxed text-[#F6F2E8]/85">
               Track recyclable waste from your doorstep to the centre that gives
               it a second life — with verified weights and payments at every
               handover.
@@ -110,7 +116,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </ol>
         </div>
 
-        <p className="metric text-[11px] tracking-[0.14em] text-[#F6F2E8]/45 uppercase">
+        <p className="metric text-[11px] tracking-[0.14em] text-[#F6F2E8]/65 uppercase">
           Smart Waste Collection &amp; Recycling
         </p>
       </aside>
@@ -139,7 +145,11 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="flex flex-1 items-center justify-center px-4 pt-4 pb-12 sm:px-8">
+        <main
+          id="auth-main"
+          tabIndex={-1}
+          className="flex flex-1 items-center justify-center px-4 pt-4 pb-12 outline-none sm:px-8"
+        >
           <div className="w-full max-w-md">{children}</div>
         </main>
 

@@ -139,7 +139,7 @@ export function PublicFooter() {
               ))}
             </div>
 
-            <p className="metric mt-7 inline-flex items-center gap-2 text-[11px] tracking-[0.14em] text-[#F6F2E8]/45 uppercase">
+            <p className="metric mt-7 inline-flex items-center gap-2 text-[11px] tracking-[0.14em] text-[#F6F2E8]/60 uppercase">
               <RecycleIcon aria-hidden="true" className="size-4 text-[#C9F26B]" />
               Circular City Field Notes
             </p>
@@ -198,7 +198,7 @@ export function PublicFooter() {
                   <span>{PUBLIC_CONTACT.location}</span>
                 </li>
               </ul>
-              <p className="mt-5 text-xs leading-relaxed text-[#F6F2E8]/45">
+              <p className="mt-5 text-xs leading-relaxed text-[#F6F2E8]/60">
                 Pickup updates and request details live inside your signed-in
                 dashboard.
               </p>

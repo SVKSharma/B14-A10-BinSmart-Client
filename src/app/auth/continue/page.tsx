@@ -11,8 +11,22 @@ export const metadata: Metadata = {
 
 export default function AuthContinuePage() {
   return (
-    <Suspense fallback={<AuthLoadingCard message="Finishing sign-in…" />}>
-      <ContinueView />
-    </Suspense>
+    <>
+      <a
+        href="#continue-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background focus:outline-none"
+      >
+        Skip to main content
+      </a>
+      <main
+        id="continue-main"
+        tabIndex={-1}
+        className="flex min-h-svh w-full flex-col outline-none"
+      >
+        <Suspense fallback={<AuthLoadingCard message="Finishing sign-in…" />}>
+          <ContinueView />
+        </Suspense>
+      </main>
+    </>
   );
 }

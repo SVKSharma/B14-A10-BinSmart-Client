@@ -40,6 +40,7 @@ export function StatCard({
   return (
     <div
       data-slot="stat-card"
+      aria-busy={loading || undefined}
       className={cn(
         "flex flex-col gap-3 rounded-2xl bg-card p-4 ring-1 ring-foreground/10",
         className,

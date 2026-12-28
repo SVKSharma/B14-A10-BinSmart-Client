@@ -77,8 +77,6 @@ export function DataTable<T>({
   refreshing = false,
   className,
 }: DataTableProps<T>) {
-  const showBody = !loading || rows.length > 0;
-
   function handleSort(column: DataTableColumn<T>) {
     if (!column.sortable || !onSortChange) return;
     const nextOrder: SortOrder =
@@ -95,6 +93,12 @@ export function DataTable<T>({
         className,
       )}
     >
+      {loading ? (
+        <span role="status" className="sr-only">
+          Loading {caption.toLowerCase()}…
+        </span>
+      ) : null}
+
       {/* Desktop / tablet table */}
       <div
         className={cn(
@@ -161,7 +165,6 @@ export function DataTable<T>({
                     {columns.map((column) => (
                       <td key={column.id} className="px-4 py-3.5">
                         <Skeleton className="h-4 w-full max-w-36" />
-                        <span className="sr-only">Loading row {rowIndex + 1}</span>
                       </td>
                     ))}
                   </tr>
@@ -205,7 +208,6 @@ export function DataTable<T>({
                 <Skeleton className="h-4 w-2/3" />
                 <Skeleton className="h-3 w-1/2" />
                 <Skeleton className="h-3 w-1/3" />
-                <span className="sr-only">Loading row {index + 1}</span>
               </div>
             ))
           : rows.map((row) => (
@@ -238,7 +240,7 @@ export function DataTable<T>({
             ))}
       </div>
 
-      {!showBody && !empty ? (
+      {!loading && rows.length === 0 && !empty ? (
         <div className="rounded-xl border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
           No records yet.
         </div>

@@ -200,7 +200,7 @@ function ProfileEditorContent({ user }: { user: MeUser }) {
         description="Update your contact details and profile photo so pickup coordination always reaches the right person."
       />
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <Card>
           <CardHeader>
             <CardTitle className="font-display text-xl font-semibold tracking-[-0.025em]">

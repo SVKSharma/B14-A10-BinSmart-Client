@@ -181,7 +181,7 @@ const SECTIONS: readonly LegalSectionItem[] = [
           Questions about privacy can be sent to the contact channels shown on
           this page.
         </p>
-        <p className="text-xs text-muted-foreground/80">
+        <p className="text-xs text-muted-foreground">
           Contact details shown on this site are placeholder channels for the
           current build until official operations accounts are published.
         </p>

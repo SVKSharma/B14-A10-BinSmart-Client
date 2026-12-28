@@ -189,13 +189,13 @@ function DetailLoading({ header }: { header: ReactNode }) {
       {header}
       <div role="status" aria-label="Loading request details" className="space-y-4">
         <Skeleton className="h-24 w-full rounded-2xl" />
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:items-start">
-          <div className="space-y-4 xl:col-start-2 xl:row-start-1">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:items-start">
+          <div className="min-w-0 space-y-4 xl:col-start-2 xl:row-start-1">
             <Skeleton className="h-44 w-full rounded-2xl" />
             <Skeleton className="h-52 w-full rounded-2xl" />
             <Skeleton className="h-56 w-full rounded-2xl" />
           </div>
-          <div className="space-y-4 xl:col-start-1 xl:row-start-1">
+          <div className="min-w-0 space-y-4 xl:col-start-1 xl:row-start-1">
             <Skeleton className="h-72 w-full rounded-2xl" />
             <Skeleton className="h-48 w-full rounded-2xl" />
             <Skeleton className="h-44 w-full rounded-2xl" />
@@ -681,9 +681,9 @@ export function AdminRequestDetailView({
         </Card>
       ) : null}
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:items-start">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:items-start">
         {/* Summary column: rendered first on mobile, right column on xl. */}
-        <div className="space-y-4 xl:col-start-2 xl:row-start-1">
+        <div className="min-w-0 space-y-4 xl:col-start-2 xl:row-start-1">
           <Card size="sm" data-slot="admin-request-customer">
             <CardHeader>
               <CardTitle className="font-display text-lg font-semibold">
@@ -1017,7 +1017,7 @@ export function AdminRequestDetailView({
         </div>
 
         {/* Main column: items, collection and recycling. */}
-        <div className="space-y-4 xl:col-start-1 xl:row-start-1">
+        <div className="min-w-0 space-y-4 xl:col-start-1 xl:row-start-1">
           <Card size="sm" data-slot="admin-request-items">
             <CardHeader>
               <div className="flex flex-wrap items-start justify-between gap-2">

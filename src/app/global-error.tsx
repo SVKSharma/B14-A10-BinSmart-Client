@@ -37,6 +37,13 @@ export default function GlobalError({
             className="pointer-events-none absolute -bottom-48 -left-32 -z-10 size-[420px] rounded-full bg-primary/10 blur-3xl"
           />
 
+          <a
+            href="#global-error-main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background focus:outline-none"
+          >
+            Skip to main content
+          </a>
+
           <header className="px-5 py-5 sm:px-8">
             <Link
               href="/"
@@ -48,7 +55,11 @@ export default function GlobalError({
             </Link>
           </header>
 
-          <main className="flex flex-1 items-center px-5 pb-16 sm:px-8">
+          <main
+            id="global-error-main"
+            tabIndex={-1}
+            className="flex flex-1 items-center px-5 pb-16 outline-none sm:px-8"
+          >
             <div className="mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
               <div className="max-w-xl">
                 <p className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase ring-1 ring-foreground/10">

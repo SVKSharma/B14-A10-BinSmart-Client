@@ -43,7 +43,7 @@ function CategoryCard({
             <span className="text-[#C9F26B]">
               {formatTakaFromPoisha(category.pricePerKgPoisha)}
             </span>
-            <span className="text-[#F6F2E8]/70">/ kg</span>
+            <span className="text-[#F6F2E8]/85">/ kg</span>
           </span>
           <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#F6F2E8]/95 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#10231B] uppercase">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-[#155E43]" />
@@ -72,7 +72,7 @@ function CategoryCard({
             </Link>
             <ArrowUpRightIcon
               aria-hidden="true"
-              className="size-4 shrink-0 text-muted-foreground/60"
+              className="size-4 shrink-0 text-muted-foreground"
             />
           </div>
         </div>

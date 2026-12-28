@@ -176,7 +176,7 @@ export function PayNowButton({ request }: PayNowButtonProps) {
             <Link
               href="/dashboard/payments"
               className={cn(
-                "mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-primary underline underline-offset-4 outline-none hover:text-primary/80 focus-visible:ring-2 focus-visible:ring-ring",
+                "mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-primary underline underline-offset-4 outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring",
               )}
             >
               View payment history

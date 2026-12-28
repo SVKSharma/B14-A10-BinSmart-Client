@@ -97,7 +97,7 @@ export function HomeRecyclingAwareness() {
                 <span className="text-[#C9F26B]">before the truck</span>{" "}
                 arrives.
               </h2>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-[#F6F2E8]/75 sm:text-lg">
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-[#F6F2E8]/85 sm:text-lg">
                 The cleanest load is the one sorted at the source. A few
                 minutes at the kitchen bin can keep a whole bag of material in
                 circulation instead of sending it to landfill.
@@ -158,7 +158,7 @@ export function HomeRecyclingAwareness() {
                       <h3 className="mt-5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#F6F2E8]">
                         {note.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#F6F2E8]/70">
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#F6F2E8]/85">
                         {note.description}
                       </p>
                     </article>
@@ -179,7 +179,7 @@ export function HomeRecyclingAwareness() {
                         What happens to the bag you leave out
                       </h3>
                     </div>
-                    <p className="metric shrink-0 text-[11px] tracking-[0.12em] text-[#F6F2E8]/50 uppercase">
+                    <p className="metric shrink-0 text-[11px] tracking-[0.12em] text-[#F6F2E8]/80 uppercase">
                       The loop, in four moves
                     </p>
                   </div>
@@ -196,14 +196,14 @@ export function HomeRecyclingAwareness() {
                             >
                               <Icon className="size-4" />
                             </span>
-                            <span className="metric text-[11px] tracking-[0.16em] text-[#F6F2E8]/45 uppercase">
+                            <span className="metric text-[11px] tracking-[0.16em] text-[#F6F2E8]/80 uppercase">
                               0{index + 1}
                             </span>
                           </div>
                           <p className="mt-3 text-sm font-semibold text-[#F6F2E8]">
                             {step.label}
                           </p>
-                          <p className="mt-1 text-xs leading-relaxed text-[#F6F2E8]/60">
+                          <p className="mt-1 text-xs leading-relaxed text-[#F6F2E8]/80">
                             {step.detail}
                           </p>
                         </li>

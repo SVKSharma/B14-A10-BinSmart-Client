@@ -34,6 +34,7 @@ export function ChartFrame({
   return (
     <section
       data-slot="chart-frame"
+      aria-busy={loading || undefined}
       className={cn(
         "flex flex-col gap-4 rounded-2xl bg-card p-4 ring-1 ring-foreground/10 sm:p-5",
         className,
@@ -51,11 +52,19 @@ export function ChartFrame({
         {headerExtra ? <div className="shrink-0">{headerExtra}</div> : null}
       </header>
       {loading ? (
-        <div className={cn("flex items-end gap-2 px-2 pb-2", heightClassName)} aria-hidden="true">
-          {[45, 70, 35, 85, 60, 78, 50].map((h, index) => (
-            <Skeleton key={index} className="flex-1 rounded-t-lg" style={{ height: `${h}%` }} />
-          ))}
-        </div>
+        <>
+          <div
+            className={cn("flex items-end gap-2 px-2 pb-2", heightClassName)}
+            aria-hidden="true"
+          >
+            {[45, 70, 35, 85, 60, 78, 50].map((h, index) => (
+              <Skeleton key={index} className="flex-1 rounded-t-lg" style={{ height: `${h}%` }} />
+            ))}
+          </div>
+          <span role="status" className="sr-only">
+            Loading {title}…
+          </span>
+        </>
       ) : empty ? (
         <div
           className={cn(

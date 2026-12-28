@@ -1149,7 +1149,7 @@ function EditableRecyclingItem({
                   type="button"
                   onClick={onRetryCenters}
                   disabled={centersFetching}
-                  className="rounded-sm font-medium underline underline-offset-4 outline-none hover:text-destructive/80 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                  className="rounded-sm font-medium underline underline-offset-4 outline-none hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
                 >
                   {centersFetching ? "Retrying…" : "Try again"}
                 </button>

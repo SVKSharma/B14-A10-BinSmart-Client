@@ -138,7 +138,7 @@ function AboutHeroArt() {
           />
           <span className="truncate">From doorstep to next use</span>
         </span>
-        <span className="metric shrink-0 text-[10px] tracking-[0.16em] text-[#10231B]/60 uppercase">
+        <span className="metric shrink-0 text-[10px] tracking-[0.16em] text-[#10231B]/70 uppercase">
           Field note 02
         </span>
       </div>
@@ -234,7 +234,7 @@ export default function AboutPage() {
                           >
                             <Icon className="size-5" />
                           </span>
-                          <span className="metric text-[11px] font-medium tracking-[0.18em] text-muted-foreground/70">
+                          <span className="metric text-[11px] font-medium tracking-[0.18em] text-muted-foreground">
                             {principle.number}
                           </span>
                         </div>

@@ -26,7 +26,7 @@ export function PageHeader({
     <div
       data-slot="page-header"
       className={cn(
-        "flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between",
+        "flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between",
         className,
       )}
     >
@@ -46,7 +46,7 @@ export function PageHeader({
         ) : null}
       </div>
       {actions ? (
-        <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>
+        <div className="flex flex-wrap items-center gap-2 xl:shrink-0">{actions}</div>
       ) : null}
     </div>
   );

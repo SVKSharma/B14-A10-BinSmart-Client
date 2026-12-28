@@ -120,7 +120,7 @@ export function HomeHero() {
                   />
                   <span className="truncate">Doorstep to second life</span>
                 </span>
-                <span className="metric shrink-0 text-[10px] tracking-[0.16em] text-[#10231B]/60 uppercase">
+                <span className="metric shrink-0 text-[10px] tracking-[0.16em] text-[#10231B]/70 uppercase">
                   Field note 01
                 </span>
               </div>
