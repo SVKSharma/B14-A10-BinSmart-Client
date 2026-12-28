@@ -83,8 +83,26 @@ export const loginSchema = z.object({
     .max(PASSWORD_MAX_LENGTH, "Password is too long."),
 });
 
+export const ACCOUNT_TYPE_OPTIONS = [
+  {
+    value: "customer",
+    label: "Customer",
+    description: "Request waste pickups, pay after weight confirmation and track recycling.",
+  },
+  {
+    value: "operator",
+    label: "Operator",
+    description: "Collect assigned pickups, record weights and log recycling.",
+  },
+] as const;
+
+export const accountTypeSchema = z.enum(["customer", "operator"], {
+  error: "Choose customer or operator.",
+});
+
 export const registerSchema = z
   .object({
+    accountType: accountTypeSchema,
     name: nameSchema,
     email: emailSchema,
     phone: phoneSchema,

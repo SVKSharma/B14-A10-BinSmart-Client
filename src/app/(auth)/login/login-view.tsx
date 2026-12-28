@@ -114,7 +114,7 @@ function LoginForm({ nextParam }: { nextParam: string | null }) {
             href={registerHref}
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
-            Create a customer account
+            Create an account
           </Link>
         </p>
       }

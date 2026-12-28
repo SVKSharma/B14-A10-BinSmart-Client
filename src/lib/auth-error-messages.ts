@@ -11,6 +11,7 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
   INVALID_EMAIL: "Enter a valid email address.",
   PHONE_REQUIRED: PHONE_REQUIRED_MESSAGE,
   INVALID_PHONE: PHONE_INVALID_MESSAGE,
+  INVALID_ACCOUNT_TYPE: "Choose either a customer or operator account.",
   INVALID_NAME: "Full name is required.",
   PASSWORD_TOO_SHORT: "Password must be at least 8 characters.",
   PASSWORD_TOO_LONG: "Password must be 128 characters or fewer.",
@@ -85,6 +86,8 @@ export function toFriendlyApiError(
 /** Known Better Auth signup codes mapped to the form field they belong to. */
 export function fieldForAuthErrorCode(code: string | undefined): string | null {
   switch (code) {
+    case "INVALID_ACCOUNT_TYPE":
+      return "accountType";
     case "INVALID_NAME":
       return "name";
     case "INVALID_EMAIL":

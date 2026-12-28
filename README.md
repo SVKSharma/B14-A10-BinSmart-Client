@@ -7,7 +7,7 @@ Next.js 16 (App Router, React 19, Tailwind CSS 4, Base UI/shadcn) frontend for *
 - The browser talks to the Next.js origin only. `next.config.ts` rewrites `/api/:path*` to the Express server at `API_URL`, so Better Auth session cookies and Google OAuth callbacks stay first-party.
 - Express is the single security boundary: it enforces authentication, roles, ownership and payment rules on every request. Client guards only route people to the right screen; they never replace server checks.
 - Public pages are server-rendered at request time from public Express endpoints (`GET /api/public/categories` and `GET /api/public/areas`) using the server-only `API_URL`. Dynamic catalog sections stream inside Suspense boundaries against a prerendered shell, so active data is never cached into static markup. Private pages (dashboards, profile, requests) are client-rendered after authentication.
-- Better Auth runs on Express at `/api/auth/*`. The client uses `better-auth/react` with a relative `basePath` (`/api/auth`), `jwtClient()` and `inferAdditionalFields` for `phone`, `role` and `mustChangePassword`. Auth routes (`/login`, `/register`, `/change-password` etc.) keep using the first-party session cookie.
+- Better Auth runs on Express at `/api/auth/*`. The client uses `better-auth/react` with a relative `basePath` (`/api/auth`), `jwtClient()` and `inferAdditionalFields` for `phone`, `accountType`, `role` and `mustChangePassword`. Auth routes (`/login`, `/register`, `/change-password` etc.) keep using the first-party session cookie.
 - Business APIs (`/api/me*`, `/api/ai/*`, `/api/notifications*`, `/api/uploads*`, `/api/admin/*`, `/api/customer/*`, `/api/operator/*`) authenticate with `Authorization: Bearer <access JWT>`. `src/lib/auth-token.ts` keeps the 15-minute token **only in module memory** (never localStorage/sessionStorage), fetches it from `GET /api/auth/token` with the session cookie (single-flight, refreshes 30 s before `exp`), and clears it on logout, session-invalid and password change. `apiFetch` attaches the Bearer header, retries the request once after a 401 by force-refreshing the token, and clears memory + broadcasts `SESSION_INVALID_EVENT` if the retry still fails (or on `403 ACCOUNT_DISABLED`).
 - Identity comes exclusively from `GET /api/me` (the server re-reads DB role, disabled status, `mustChangePassword` and onboarding flags on each request). `AuthProvider` exposes `status`, `user`, `refresh`, `retry`, `signOut` and `setUser`, clears the in-memory token in `signOut`, and reacts to `binsmart:session-invalid` events broadcast by `apiFetch` on 401 or disabled-account 403.
 - `AuthGate` drives redirects with one precedence: forced password change → customer phone onboarding → unauthenticated → wrong role → safe `next`. `getSafeNextPath` only accepts same-origin absolute paths and rejects external/protocol-relative URLs, backslash tricks, encoded separators/control characters, `/api/*` and auth-only routes.
@@ -37,7 +37,7 @@ Google OAuth is configured on the Express server; its authorized redirect URI us
 | Route | Access | Purpose |
 |---|---|---|
 | `/login` | Guest only | Email/password + Google sign-in, OAuth error messages, safe `next` preservation. |
-| `/register` | Guest only | Customer sign-up (name, email, phone, password) + Google signup; auto signs in. No role selector. |
+| `/register` | Guest only | Customer or operator sign-up (account type selector, name, email, phone, password) + Google signup (customer only); auto signs in. Admin is not selectable. |
 | `/complete-profile` | Customer needing phone onboarding | Google users add a mobile number before customer features unlock. |
 | `/change-password` | Signed in (forced flow for temporary passwords) | Wraps `POST /api/me/change-password`; rotates the session cookie and clears `mustChangePassword`. |
 | `/auth/continue` | OAuth landing | Resolves `/api/me` then routes to password change, phone onboarding or the role landing. |
@@ -55,7 +55,7 @@ Google OAuth is configured on the Express server; its authorized redirect URI us
 | `/access-denied` | Public | 403 state with a button to the signed-in user's own dashboard. |
 | `not-found` / `error` / `global-error` | — | Custom 404 and 500 boundaries. |
 
-Admin accounts are promoted manually in Atlas (`role: "admin"`). Operator accounts are created by an Admin in a later section with a temporary password and forced first-login change.
+Admin accounts are promoted manually in Atlas (`role: "admin"`) and are never offered on the public register form. Operators can self-register by choosing the Operator account type on `/register`; admins can also create operators with a temporary password and forced first-login change.
 
 ## Public shell & Home (Section 10)
 

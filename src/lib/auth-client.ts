@@ -11,7 +11,8 @@ import { createAuthClient } from "better-auth/react";
  * business APIs receive the JWT as `Authorization: Bearer` via `apiFetch`.
  *
  * Registered fields mirror the server's Better Auth `user.additionalFields`
- * so sign-up accepts `phone`; role/disabled/password flags stay non-input.
+ * so sign-up accepts `phone` and the safe `accountType` selector; role,
+ * disabled and password flags stay non-input.
  */
 export const authClient = createAuthClient({
   basePath: "/api/auth",
@@ -20,6 +21,7 @@ export const authClient = createAuthClient({
     inferAdditionalFields({
       user: {
         phone: { type: "string", required: false, input: true },
+        accountType: { type: "string", required: false, input: true },
         role: { type: "string", required: false, input: false },
         mustChangePassword: {
           type: "boolean",
