@@ -4,7 +4,7 @@ Next.js 16 (App Router, React 19, Tailwind CSS 4, Base UI/shadcn) frontend for *
 
 ## Architecture
 
-- The browser talks to the Next.js origin only. `next.config.ts` rewrites `/api/:path*` to the Express server at `API_URL`, so Better Auth session cookies and Google OAuth callbacks stay first-party.
+- The browser talks to the Next.js origin only. `src/app/api/[...path]/route.ts` proxies `/api/*` to the Express server at `API_URL` at request time, so Better Auth session cookies and Google OAuth callbacks stay first-party. `API_URL` is read at runtime, not build time, so the app builds without it and the backend origin can be changed without rebuilding.
 - Express is the single security boundary: it enforces authentication, roles, ownership and payment rules on every request. Client guards only route people to the right screen; they never replace server checks.
 - Public pages are server-rendered at request time from public Express endpoints (`GET /api/public/categories` and `GET /api/public/areas`) using the server-only `API_URL`. Dynamic catalog sections stream inside Suspense boundaries against a prerendered shell, so active data is never cached into static markup. Private pages (dashboards, profile, requests) are client-rendered after authentication.
 - Better Auth runs on Express at `/api/auth/*`. The client uses `better-auth/react` with a relative `basePath` (`/api/auth`), `jwtClient()` and `inferAdditionalFields` for `phone`, `role` and `mustChangePassword`. Auth routes (`/login`, `/register`, `/change-password` etc.) keep using the first-party session cookie.
@@ -27,7 +27,7 @@ Copy `.env.example` to `.env.local` and adjust values. `.env.local` is gitignore
 
 | Variable | Purpose |
 |---|---|
-| `API_URL` | Server-only Express origin used by the `/api/*` rewrite (e.g. `http://localhost:4000`). Required at build and runtime. |
+| `API_URL` | Server-only Express origin used by the request-time `/api/*` proxy and public server fetches (e.g. `http://localhost:4000`). Required at runtime; not required at build. |
 | `NEXT_PUBLIC_APP_URL` | Public app origin used for metadata (e.g. `http://localhost:3000`). |
 
 Google OAuth is configured on the Express server; its authorized redirect URI uses the app origin: `<app-origin>/api/auth/callback/google`. The callback lands on `/auth/continue`, which resolves `/api/me` before choosing a destination.

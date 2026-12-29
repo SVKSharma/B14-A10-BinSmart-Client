@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { connection } from "next/server";
+import { getApiOrigin } from "@/lib/api-origin";
 import {
   PUBLIC_AREA_ERROR,
   PUBLIC_CATEGORY_ERROR,
@@ -9,18 +10,6 @@ import {
 } from "@/lib/public-types";
 
 const REQUEST_TIMEOUT_MS = 5_000;
-
-function getApiOrigin(): string | null {
-  const raw = process.env.API_URL;
-  if (!raw) return null;
-  try {
-    const url = new URL(raw);
-    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-    return url.origin;
-  } catch {
-    return null;
-  }
-}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
