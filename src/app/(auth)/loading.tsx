@@ -1,5 +1,9 @@
-import { RouteLoading } from "@/components/errors/route-loading";
+import { AuthCardSkeleton, SkeletonRegion } from "@/components/skeletons/primitives";
 
 export default function AuthLoading() {
-  return <RouteLoading label="Loading…" variant="compact" />;
+  return (
+    <SkeletonRegion label="Loading…">
+      <AuthCardSkeleton variant="login" />
+    </SkeletonRegion>
+  );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AuthLoadingCard } from "@/components/auth/auth-gate";
+import { AuthContinuePageSkeleton } from "@/components/skeletons/pages";
 import { ContinueView } from "./continue-view";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function AuthContinuePage() {
         tabIndex={-1}
         className="flex min-h-svh w-full flex-col outline-none"
       >
-        <Suspense fallback={<AuthLoadingCard message="Finishing sign-in…" />}>
+        <Suspense fallback={<AuthContinuePageSkeleton />}>
           <ContinueView />
         </Suspense>
       </main>

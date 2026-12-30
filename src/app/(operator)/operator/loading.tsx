@@ -1,5 +1,5 @@
-import { RouteLoading } from "@/components/errors/route-loading";
+import { OperatorDashboardPageSkeleton } from "@/components/skeletons/pages";
 
 export default function OperatorLoading() {
-  return <RouteLoading label="Loading your workspace…" />;
+  return <OperatorDashboardPageSkeleton />;
 }

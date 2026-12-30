@@ -1,5 +1,5 @@
-import { RouteLoading } from "@/components/errors/route-loading";
+import { CustomerDashboardPageSkeleton } from "@/components/skeletons/pages";
 
 export default function CustomerDashboardLoading() {
-  return <RouteLoading label="Loading your dashboard…" />;
+  return <CustomerDashboardPageSkeleton />;
 }

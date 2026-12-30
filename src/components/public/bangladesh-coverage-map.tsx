@@ -821,7 +821,6 @@ export function BangladeshCoverageMap({
     });
   }, [focusDivision, query]);
 
-  const activePhase = PHASES[phase];
 
   const mapProps = {
     selectedId,
@@ -945,14 +944,19 @@ export function BangladeshCoverageMap({
                 {/* Left editorial rail */}
                 <div className="col-span-4 flex flex-col justify-between rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#0F251D]/70 p-7">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <NetworkIcon
-                        aria-hidden="true"
-                        className="size-4 text-[#C9F26B]"
-                      />
-                      <p className="metric text-[11px] tracking-[0.18em] text-[#C9F26B] uppercase">
-                        Coverage overview
-                      </p>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <NetworkIcon
+                          aria-hidden="true"
+                          className="size-4 text-[#C9F26B]"
+                        />
+                        <p className="metric text-[11px] tracking-[0.18em] text-[#C9F26B] uppercase">
+                          Coverage overview
+                        </p>
+                      </div>
+                      <span className="metric rounded-full border border-[#F6F2E8]/12 px-2.5 py-1 text-[10px] tracking-[0.14em] text-[#F6F2E8]/65">
+                        {String(phase + 1).padStart(2, "0")} / 03
+                      </span>
                     </div>
                     <ol className="mt-7 space-y-6">
                       {PHASES.map((item, index) => {
@@ -1070,27 +1074,8 @@ export function BangladeshCoverageMap({
                     <MapCanvas animate breathing={inView} {...mapProps} />
                   </motion.div>
 
-                  <div className="pointer-events-none absolute top-5 left-5 z-10 rounded-2xl border border-[#F6F2E8]/15 bg-[#0B1B15]/82 px-4 py-2.5 backdrop-blur-sm">
-                    <p className="metric text-[10px] tracking-[0.16em] text-[#F6F2E8]/75 uppercase">
-                      {activePhase.title}
-                    </p>
-                    <p className="metric mt-1 text-[10px] tracking-[0.08em] text-[#C9F26B]">
-                      8 divisions · 64 districts · {liveDistrictCount} active now
-                    </p>
-                  </div>
-
-                  <div className="pointer-events-none absolute bottom-5 left-5 z-10 hidden max-w-[calc(100%-2.5rem)] rounded-2xl border border-[#F6F2E8]/12 bg-[#0B1B15]/82 px-4 py-2.5 backdrop-blur-sm xl:block">
+                  <div className="pointer-events-none absolute bottom-5 left-5 z-10 hidden max-w-[calc(100%-2.5rem)] rounded-2xl border border-[#F6F2E8]/12 bg-[#0B1B15]/82 px-4 py-2.5 backdrop-blur-sm lg:block">
                     <NetworkLegend liveDistrictCount={liveDistrictCount} />
-                  </div>
-
-                  <div className="pointer-events-none absolute right-5 bottom-5 z-10 flex items-center gap-2 rounded-full border border-[#F6F2E8]/15 bg-[#0B1B15]/85 px-4 py-2 backdrop-blur-sm">
-                    <span className="metric text-[10px] tracking-[0.14em] text-[#C9F26B] uppercase">
-                      {String(phase + 1).padStart(2, "0")} / 03
-                    </span>
-                    <span className="h-3 w-px bg-[#F6F2E8]/20" aria-hidden="true" />
-                    <span className="text-[11px] text-[#F6F2E8]/70">
-                      Scroll to explore
-                    </span>
                   </div>
                   </div>
 

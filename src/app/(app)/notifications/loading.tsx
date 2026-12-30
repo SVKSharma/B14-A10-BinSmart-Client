@@ -1,5 +1,5 @@
-import { RouteLoading } from "@/components/errors/route-loading";
+import { NotificationsPageSkeleton } from "@/components/skeletons/pages";
 
 export default function NotificationsLoading() {
-  return <RouteLoading label="Loading notifications…" />;
+  return <NotificationsPageSkeleton />;
 }

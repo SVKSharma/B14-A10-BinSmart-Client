@@ -12,6 +12,11 @@ import {
 } from "@/lib/auth-routes";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  AppShellSkeleton,
+  AuthCardSkeleton,
+  SkeletonRegion,
+} from "@/components/skeletons/primitives";
 
 type GateMode = "roles" | "guest" | "change-password" | "complete-profile";
 
@@ -141,18 +146,45 @@ function AuthGateInner({ mode, roles, nextParam, children }: GateInnerProps) {
     if (redirectTo) router.replace(redirectTo);
   }, [redirectTo, router]);
 
-  if (status === "loading") return <AuthLoadingCard />;
+  if (status === "loading") return <GateLoading mode={mode} />;
   if (status === "error") return <GateError />;
   if (redirectTo) {
-    return <AuthLoadingCard message="Redirecting…" />;
+    return <GateLoading mode={mode} message="Redirecting…" />;
   }
   if (status === "unauthenticated" && mode !== "guest") {
-    return <AuthLoadingCard message="Redirecting to sign in…" />;
+    return <GateLoading mode={mode} message="Redirecting to sign in…" />;
   }
   if (status === "authenticated" && mode === "guest") {
-    return <AuthLoadingCard message="Redirecting…" />;
+    return <GateLoading mode={mode} message="Redirecting…" />;
   }
   return <>{children}</>;
+}
+
+/**
+ * Shell-aware gate placeholder: private workspaces resolve into a sidebar +
+ * topbar skeleton, auth screens into a card matching the form they gate.
+ */
+function GateLoading({
+  mode,
+  message,
+}: {
+  mode: GateMode;
+  message?: string;
+}) {
+  if (mode === "roles") return <AppShellSkeleton />;
+  const variant =
+    mode === "change-password"
+      ? "change-password"
+      : mode === "complete-profile"
+        ? "complete-profile"
+        : "login";
+  return (
+    <SkeletonRegion label={message ?? "Checking your session…"}>
+      <div className="min-h-[50svh]">
+        <AuthCardSkeleton variant={variant} />
+      </div>
+    </SkeletonRegion>
+  );
 }
 
 interface AuthGateProps {
@@ -169,7 +201,7 @@ interface AuthGateProps {
  */
 export function AuthGate({ mode, roles, nextParam, children }: AuthGateProps) {
   return (
-    <Suspense fallback={<AuthLoadingCard />}>
+    <Suspense fallback={<GateLoading mode={mode} />}>
       <AuthGateInner mode={mode} roles={roles} nextParam={nextParam}>
         {children}
       </AuthGateInner>

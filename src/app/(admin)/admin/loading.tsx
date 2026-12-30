@@ -1,5 +1,5 @@
-import { RouteLoading } from "@/components/errors/route-loading";
+import { AdminDashboardPageSkeleton } from "@/components/skeletons/pages";
 
 export default function AdminLoading() {
-  return <RouteLoading label="Loading the admin workspace…" />;
+  return <AdminDashboardPageSkeleton />;
 }

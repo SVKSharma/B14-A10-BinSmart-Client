@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AuthLoadingCard } from "@/components/auth/auth-gate";
+import { RegisterPageSkeleton } from "@/components/skeletons/pages";
 import { RegisterView } from "./register-view";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={<AuthLoadingCard />}>
+    <Suspense fallback={<RegisterPageSkeleton />}>
       <RegisterView />
     </Suspense>
   );

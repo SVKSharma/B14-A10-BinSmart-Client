@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AuthLoadingCard } from "@/components/auth/auth-gate";
+import { LoginPageSkeleton } from "@/components/skeletons/pages";
 import { LoginView } from "./login-view";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<AuthLoadingCard />}>
+    <Suspense fallback={<LoginPageSkeleton />}>
       <LoginView />
     </Suspense>
   );
