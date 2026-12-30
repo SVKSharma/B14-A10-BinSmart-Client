@@ -5,6 +5,11 @@ import {
   type ApiErrorField,
 } from "@/lib/api";
 import {
+  AuthTokenError,
+  clearAuthToken,
+  getAuthToken,
+} from "@/lib/auth-token";
+import {
   prepareImageForUpload,
   type PreparedImage,
 } from "@/lib/image-compression";
@@ -112,33 +117,42 @@ function normalizeXhrError(status: number, payload: unknown): ApiError {
   return apiError;
 }
 
-/**
- * Sends one prepared image as multipart form data (`image` + `purpose`) to
- * Express through the same-origin `/api/uploads` route.
- *
- * Uses XMLHttpRequest rather than fetch so the UI can show real upload
- * progress. Errors are normalized to `ApiError` exactly like `apiFetch`, and
- * 401 / disabled-account 403 responses broadcast the session-invalid event.
- */
-export function sendPreparedImage(
-  prepared: PreparedImage,
-  options: UploadImageOptions,
-): Promise<UploadedImage> {
-  return new Promise<UploadedImage>((resolve, reject) => {
-    const { signal, notifyOnAuthError = true } = options;
+function tokenErrorToApiError(error: AuthTokenError): ApiError {
+  return error.kind === "network"
+    ? new ApiError(0, "NETWORK_ERROR", error.message)
+    : new ApiError(503, "SERVICE_UNAVAILABLE", error.message);
+}
 
+function abortError(): DOMException {
+  return new DOMException("The upload was aborted.", "AbortError");
+}
+
+interface XhrUploadResult {
+  status: number;
+  text: string;
+}
+
+function postPreparedImage(
+  prepared: PreparedImage,
+  purpose: UploadPurpose,
+  token: string | null,
+  options: UploadImageOptions,
+): Promise<XhrUploadResult> {
+  return new Promise<XhrUploadResult>((resolve, reject) => {
+    const { signal } = options;
     if (signal?.aborted) {
-      reject(new DOMException("The upload was aborted.", "AbortError"));
+      reject(abortError());
       return;
     }
 
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/uploads");
     xhr.setRequestHeader("Accept", "application/json");
+    if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.responseType = "text";
 
     const form = new FormData();
-    form.append("purpose", options.purpose);
+    form.append("purpose", purpose);
     form.append(
       "image",
       new File([prepared.blob], prepared.filename, { type: prepared.mime }),
@@ -174,51 +188,98 @@ export function sendPreparedImage(
 
     xhr.onabort = () => {
       cleanup();
-      reject(new DOMException("The upload was aborted.", "AbortError"));
+      reject(abortError());
     };
 
     xhr.onload = () => {
       cleanup();
-      const status = xhr.status;
-      const text = typeof xhr.response === "string" ? xhr.response : "";
-      let payload: unknown;
-      if (text) {
-        try {
-          payload = JSON.parse(text);
-        } catch {
-          payload = undefined;
-        }
-      }
-
-      if (status >= 200 && status < 300) {
-        const upload = parseUploadDto(payload);
-        if (!upload) {
-          reject(
-            new ApiError(
-              502,
-              "INVALID_RESPONSE",
-              "The server returned an unexpected response. Please try again.",
-            ),
-          );
-          return;
-        }
-        options.onProgress?.(100);
-        resolve(upload);
-        return;
-      }
-
-      const apiError = normalizeXhrError(status, payload);
-      if (
-        notifyOnAuthError &&
-        (status === 401 || (status === 403 && apiError.code === "ACCOUNT_DISABLED"))
-      ) {
-        dispatchSessionInvalid({ code: apiError.code, status });
-      }
-      reject(apiError);
+      resolve({
+        status: xhr.status,
+        text: typeof xhr.response === "string" ? xhr.response : "",
+      });
     };
 
     xhr.send(form);
   });
+}
+
+/**
+ * Sends one prepared image as multipart form data (`image` + `purpose`) to
+ * Express through the same-origin `/api/uploads` route.
+ *
+ * Uses XMLHttpRequest rather than fetch so the UI can show real upload
+ * progress. The business endpoint requires the short-lived Bearer JWT (session
+ * cookies are not accepted there), so the upload fetches/caches it through the
+ * same token manager as `apiFetch` and replays once after a rotated-token 401.
+ * Errors are normalized to `ApiError` exactly like `apiFetch`, and a final
+ * 401 / disabled-account 403 broadcasts the session-invalid event.
+ */
+export async function sendPreparedImage(
+  prepared: PreparedImage,
+  options: UploadImageOptions,
+): Promise<UploadedImage> {
+  const { signal, notifyOnAuthError = true } = options;
+  if (signal?.aborted) throw abortError();
+
+  let tokenRetried = false;
+  for (;;) {
+    let token: string | null;
+    try {
+      token = await getAuthToken({ forceRefresh: tokenRetried });
+    } catch (error) {
+      if (error instanceof AuthTokenError) throw tokenErrorToApiError(error);
+      throw error;
+    }
+    if (signal?.aborted) throw abortError();
+
+    const usedToken = Boolean(token);
+    const { status, text } = await postPreparedImage(
+      prepared,
+      options.purpose,
+      token,
+      options,
+    );
+
+    let payload: unknown;
+    if (text) {
+      try {
+        payload = JSON.parse(text);
+      } catch {
+        payload = undefined;
+      }
+    }
+
+    if (status >= 200 && status < 300) {
+      const upload = parseUploadDto(payload);
+      if (!upload) {
+        throw new ApiError(
+          502,
+          "INVALID_RESPONSE",
+          "The server returned an unexpected response. Please try again.",
+        );
+      }
+      options.onProgress?.(100);
+      return upload;
+    }
+
+    // Expired/rotated token: discard the cached JWT, fetch a fresh one and
+    // replay the upload once before treating the session as invalid.
+    if (status === 401 && usedToken && !tokenRetried) {
+      tokenRetried = true;
+      clearAuthToken();
+      options.onProgress?.(0);
+      continue;
+    }
+
+    const apiError = normalizeXhrError(status, payload);
+    if (
+      notifyOnAuthError &&
+      (status === 401 || (status === 403 && apiError.code === "ACCOUNT_DISABLED"))
+    ) {
+      dispatchSessionInvalid({ code: apiError.code, status });
+    }
+    throw apiError;
+  }
 }
 
 /**
