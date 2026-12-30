@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist_Mono, Instrument_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { GreenCursor } from "@/components/fx/green-cursor";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           {children}
           <Toaster position="top-right" closeButton />
+          <GreenCursor />
         </Providers>
       </body>
     </html>

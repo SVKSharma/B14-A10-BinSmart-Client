@@ -2161,6 +2161,7 @@ html[data-green-cursor="true"] * {
   top: 0;
   left: 0;
   display: block;
+  transition: opacity 0.14s ease;
   will-change: transform;
 }
 
@@ -2232,12 +2233,12 @@ html[data-green-cursor="true"] * {
   box-shadow: 0 0 14px 1px var(--gc-glow);
 }
 
-.green-cursor[data-pressed="true"] .green-cursor__ring {
+.green-cursor:not([data-mode="text"])[data-pressed="true"] .green-cursor__ring {
   scale: 0.78;
 }
 
-.green-cursor[data-pressed="true"] .green-cursor__arrow,
-.green-cursor[data-pressed="true"] .green-cursor__hand {
+.green-cursor:not([data-mode="text"])[data-pressed="true"] .green-cursor__arrow,
+.green-cursor:not([data-mode="text"])[data-pressed="true"] .green-cursor__hand {
   scale: 0.9;
 }
 

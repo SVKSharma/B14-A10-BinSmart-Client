@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
   ArrowLeftIcon,
   LockKeyholeIcon,
@@ -15,7 +15,6 @@ import { BrandMark } from "@/components/brand/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
-import { GreenCursor } from "@/components/fx/green-cursor";
 import { SignalField } from "@/components/fx/signal-field";
 
 const STEPS = [
@@ -42,13 +41,11 @@ const STEPS = [
  * field folds into a compact cover strip so the form stays immediately usable.
  */
 export function AuthShell({ children }: { children: ReactNode }) {
-  const rootRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const wide = pathname.startsWith("/register");
 
   return (
     <div
-      ref={rootRef}
       data-auth-shell=""
       className="auth-shell relative min-h-svh bg-background lg:grid lg:h-svh lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:overflow-hidden"
     >
@@ -218,8 +215,6 @@ export function AuthShell({ children }: { children: ReactNode }) {
           practices.
         </footer>
       </div>
-
-      <GreenCursor rootRef={rootRef} />
     </div>
   );
 }

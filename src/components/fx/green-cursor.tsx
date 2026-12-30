@@ -1,35 +1,26 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
-
-interface GreenCursorProps {
-  rootRef?: RefObject<HTMLElement | null>;
-  rootSelector?: string;
-}
+import { useEffect, useRef } from "react";
 
 /**
- * Signature green cursor for reactive grid surfaces (auth gateway + public
- * hero). It keeps a familiar pointer arrow, adds a soft orbital ring, and
- * swaps to a pointing hand over every link, button and clickable control.
- * Fine-pointer only; touch and reduced-motion users keep native cursors.
+ * Site-wide signature cursor for fine-pointer devices: a classic green
+ * pointer with a soft orbital ring that becomes a pointing hand over links,
+ * buttons and clickable controls, and a caret beam inside text fields.
+ * Touch and reduced-motion users keep their native cursors.
  */
-export function GreenCursor({ rootRef, rootSelector }: GreenCursorProps) {
+export function GreenCursor() {
   const layerRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLSpanElement>(null);
   const glyphRef = useRef<HTMLSpanElement>(null);
   const rippleRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const root =
-      rootRef?.current ??
-      (rootSelector ? document.querySelector<HTMLElement>(rootSelector) : null);
     const layer = layerRef.current;
     const ring = ringRef.current;
     const glyph = glyphRef.current;
     const ripple = rippleRef.current;
-    if (!root || !layer || !ring || !glyph || !ripple) return;
+    if (!layer || !ring || !glyph || !ripple) return;
 
-    const rootEl: HTMLElement = root;
     const layerEl: HTMLDivElement = layer;
     const ringEl: HTMLSpanElement = ring;
     const glyphEl: HTMLSpanElement = glyph;
@@ -47,6 +38,7 @@ export function GreenCursor({ rootRef, rootSelector }: GreenCursorProps) {
     let ringY = 0;
     let glyphX = 0;
     let glyphY = 0;
+    let lastTarget: EventTarget | null = null;
 
     function setNativeHidden(next: boolean) {
       if (next) {
@@ -84,10 +76,6 @@ export function GreenCursor({ rootRef, rootSelector }: GreenCursorProps) {
       if (layerEl.dataset.surface !== next) layerEl.dataset.surface = next;
     }
 
-    function isInside(target: EventTarget | null) {
-      return target instanceof Node && rootEl.contains(target);
-    }
-
     function resolveMode(target: EventTarget | null): string {
       if (!(target instanceof Element)) return "default";
       if (target.closest("[data-cursor='eye']")) return "eye";
@@ -115,18 +103,38 @@ export function GreenCursor({ rootRef, rootSelector }: GreenCursorProps) {
 
     function resolveSurface(target: EventTarget | null): string {
       if (!(target instanceof Element)) return "theme";
-      return target.closest("[data-cursor-surface='dark'], .auth-field")
+      const explicit = target.closest("[data-cursor-surface]");
+      if (explicit) {
+        return explicit.getAttribute("data-cursor-surface") === "dark"
+          ? "dark"
+          : "theme";
+      }
+      if (target.closest(".auth-field")) return "dark";
+
+      // Walk up to the nearest opaque background so the cursor keeps strong
+      // contrast on dark cards inside the light theme and vice versa.
+      let node: Element | null = target;
+      while (node && node !== document.documentElement) {
+        const color = getComputedStyle(node).backgroundColor;
+        const match = color.match(/^rgba?\(([^)]+)\)$/);
+        if (match) {
+          const [r, g, b, alpha = 1] = match[1]
+            .split(/[\s,/]+/)
+            .map(Number);
+          if (alpha > 0.55) {
+            const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            return luminance < 110 ? "dark" : "theme";
+          }
+        }
+        node = node.parentElement;
+      }
+      return document.documentElement.classList.contains("dark")
         ? "dark"
         : "theme";
     }
 
     function onPointerMove(event: PointerEvent) {
       if (!enabled || event.pointerType === "touch") return;
-      if (!isInside(event.target)) {
-        setVisible(false);
-        setNativeHidden(false);
-        return;
-      }
       setNativeHidden(true);
       targetX = event.clientX;
       targetY = event.clientY;
@@ -135,14 +143,23 @@ export function GreenCursor({ rootRef, rootSelector }: GreenCursorProps) {
         ringY = glyphY = targetY;
         paint();
         setVisible(true);
+        lastTarget = event.target;
+        setMode(resolveMode(event.target));
+        setSurface(resolveSurface(event.target));
+        return;
       }
-      setMode(resolveMode(event.target));
-      setSurface(resolveSurface(event.target));
+      if (event.target !== lastTarget) {
+        lastTarget = event.target;
+        setMode(resolveMode(event.target));
+        setSurface(resolveSurface(event.target));
+      }
     }
 
     function onPointerDown(event: PointerEvent) {
       if (!enabled || event.pointerType === "touch") return;
-      if (!isInside(event.target)) return;
+      // Text fields already have the caret beam and the browser's own caret
+      // feedback — spawning a ripple here would flash a second cursor.
+      if (layerEl.dataset.mode === "text") return;
       layerEl.dataset.pressed = "true";
       rippleEl.style.left = `${event.clientX}px`;
       rippleEl.style.top = `${event.clientY}px`;
@@ -158,7 +175,6 @@ export function GreenCursor({ rootRef, rootSelector }: GreenCursorProps) {
 
     function onPointerLeave() {
       setVisible(false);
-      setNativeHidden(false);
       delete layerEl.dataset.pressed;
     }
 
@@ -200,7 +216,7 @@ export function GreenCursor({ rootRef, rootSelector }: GreenCursorProps) {
       fineQuery.removeEventListener("change", syncEnabled);
       motionQuery.removeEventListener("change", syncEnabled);
     };
-  }, [rootRef, rootSelector]);
+  }, []);
 
   return (
     <div

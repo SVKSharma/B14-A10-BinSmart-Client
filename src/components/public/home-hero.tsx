@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
-import { GreenCursor } from "@/components/fx/green-cursor";
 import { SignalField } from "@/components/fx/signal-field";
 import { HeroCollectionLoop } from "@/components/public/hero-collection-loop";
 import { PickupCtaButton } from "@/components/public/pickup-cta-button";
@@ -218,8 +217,6 @@ export function HomeHero() {
           </div>
         </div>
       </div>
-
-      <GreenCursor rootSelector="[data-home-hero]" />
     </section>
   );
 }
