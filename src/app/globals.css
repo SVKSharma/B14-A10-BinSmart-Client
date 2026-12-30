@@ -488,6 +488,28 @@
   animation: turn-slow 26s linear infinite;
 }
 
+/* Coverage map: glowing bloom beneath the extruded 3D slab. */
+@keyframes coverage-map-bloom {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.015);
+  }
+}
+
+.coverage-map-bloom {
+  filter: blur(18px);
+  opacity: 0.62;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coverage-map-bloom 5.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 /* Coverage network: node halos breathing outward. */
 @keyframes coverage-halo {
   0% {
@@ -612,6 +634,95 @@
 
 .animate-cta-glow {
   animation: cta-glow 7s ease-in-out infinite;
+}
+
+/* Closing CTA collection scene: rolling truck, cleared trail and clean sprouts. */
+@keyframes closing-road-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.closing-road-dash {
+  animation: closing-road-dash 1.6s linear infinite;
+}
+
+@keyframes closing-wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.closing-truck-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: closing-wheel-spin 0.9s linear infinite;
+}
+
+@keyframes closing-truck-bob {
+  0%,
+  100% {
+    transform: translateY(0.6px);
+  }
+  50% {
+    transform: translateY(-1.4px);
+  }
+}
+
+.closing-truck-bob {
+  animation: closing-truck-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes closing-headlight {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.24;
+  }
+}
+
+.closing-headlight {
+  animation: closing-headlight 2.2s ease-in-out infinite;
+}
+
+@keyframes closing-lamp-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.closing-lamp-glow {
+  animation: closing-lamp-glow 3.6s ease-in-out infinite;
+}
+
+@keyframes closing-mote {
+  0%,
+  100% {
+    transform: translateY(3px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-7px);
+    opacity: 0.75;
+  }
+}
+
+.closing-mote {
+  animation: closing-mote 6s ease-in-out infinite;
+}
+
+.closing-mote-delayed {
+  animation-delay: -2s;
+}
+
+.closing-mote-late {
+  animation-delay: -4s;
 }
 
 /* Native FAQ accordion details. */
@@ -1452,6 +1563,7 @@
   .coverage-orbit,
   .coverage-packet,
   .coverage-edge-breathe,
+  .coverage-map-bloom,
   .animate-live-ping,
   .animate-float-soft,
   .animate-float-soft-delayed,
@@ -1486,8 +1598,18 @@
   .how-card-float,
   .how-card-glow,
   .why-wheel-ambient,
-  .why-wheel-glow {
+  .why-wheel-glow,
+  .closing-road-dash,
+  .closing-truck-wheel,
+  .closing-truck-bob,
+  .closing-headlight,
+  .closing-lamp-glow,
+  .closing-mote {
     animation: none !important;
+  }
+
+  .closing-truck-wheel {
+    transform: none;
   }
 
   .premium-card--scroll::after {
@@ -1497,6 +1619,11 @@
 
   .coverage-halo {
     opacity: 0;
+  }
+
+  .coverage-map-bloom {
+    opacity: 0.62;
+    transform: none;
   }
 
   .deck-card {

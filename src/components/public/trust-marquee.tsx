@@ -63,13 +63,18 @@ function AreaChip({ area }: { area: PublicArea }) {
 function TrustTiles({
   areas,
   duplicate = false,
+  wrap = false,
 }: {
   areas: PublicArea[];
   duplicate?: boolean;
+  wrap?: boolean;
 }) {
   return (
     <div
-      className="flex shrink-0 items-center py-1"
+      className={cn(
+        "flex items-center py-1",
+        wrap ? "flex-wrap justify-center gap-y-2 px-5" : "shrink-0",
+      )}
       aria-hidden={duplicate ? "true" : undefined}
     >
       {PUBLIC_TRUSTED_BY.map((partner) => (
@@ -89,13 +94,7 @@ export function TrustMarquee({ areas }: { areas: PublicArea[] }) {
   const reduceMotion = useReducedMotion();
 
   if (reduceMotion) {
-    return (
-      <div className="flex flex-wrap items-center justify-center gap-y-2">
-        <div className="contents">
-          <TrustTiles areas={areas} />
-        </div>
-      </div>
-    );
+    return <TrustTiles areas={areas} wrap />;
   }
 
   return (

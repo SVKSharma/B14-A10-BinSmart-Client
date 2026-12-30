@@ -259,8 +259,8 @@ function MapCanvas({
     >
       <defs>
         <radialGradient id={glowId} cx="50%" cy="55%" r="55%">
-          <stop offset="0%" stopColor="#C9F26B" stopOpacity="0.16" />
-          <stop offset="55%" stopColor="#72C7D9" stopOpacity="0.06" />
+          <stop offset="0%" stopColor="#C9F26B" stopOpacity="0.24" />
+          <stop offset="50%" stopColor="#72C7D9" stopOpacity="0.1" />
           <stop offset="100%" stopColor="#0B1B15" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={`${glowId}-live`} x1="0" y1="0" x2="1" y2="1">
@@ -282,14 +282,23 @@ function MapCanvas({
           <feDropShadow
             dx="0"
             dy="0"
-            stdDeviation="4.5"
+            stdDeviation="5.5"
             floodColor="#C9F26B"
-            floodOpacity="0.45"
+            floodOpacity="0.62"
           />
         </filter>
       </defs>
 
-      <ellipse cx="360" cy="380" rx="320" ry="330" fill={`url(#${glowId})`} />
+      <ellipse cx="360" cy="380" rx="335" ry="340" fill={`url(#${glowId})`} />
+      <ellipse
+        cx="360"
+        cy="430"
+        rx="250"
+        ry="180"
+        fill="#72C7D9"
+        opacity="0.07"
+        style={{ filter: "blur(34px)" }}
+      />
 
       {/* Orbit rings anchored on the capital for a live-network feel */}
       <g aria-hidden="true" pointerEvents="none">
@@ -309,20 +318,61 @@ function MapCanvas({
         ))}
       </g>
 
-      {/* Extruded slab: dark base, mid layer, then top surfaces */}
-      <g transform="translate(0 20)" fill="#06110D" opacity="0.95">
+      {/* Soft bloom beneath the extruded slab — makes the map float in light */}
+      <g
+        aria-hidden="true"
+        pointerEvents="none"
+        transform="translate(0 28)"
+      >
+        <g className="coverage-map-bloom">
+          {PROJECTED_DISTRICTS.map((district) => (
+            <path
+              key={`bloom-${district.id}`}
+              d={district.d}
+              fill="#C9F26B"
+            />
+          ))}
+        </g>
+      </g>
+
+      {/* Extruded slab: dark base, glowing edge, mid layer, then top surfaces */}
+      <g transform="translate(0 24)" fill="#06110D" opacity="0.96">
         {PROJECTED_DISTRICTS.map((district) => (
           <path key={`base-${district.id}`} d={district.d} />
         ))}
       </g>
-      <g transform="translate(0 10)" fill="#0D241B">
+      <g
+        transform="translate(0 22)"
+        fill="none"
+        stroke="#72C7D9"
+        strokeOpacity="0.16"
+        strokeWidth="1"
+        aria-hidden="true"
+      >
+        {PROJECTED_DISTRICTS.map((district) => (
+          <path key={`edge-${district.id}`} d={district.d} />
+        ))}
+      </g>
+      <g transform="translate(0 12)" fill="#0D241B">
         {PROJECTED_DISTRICTS.map((district) => (
           <path key={`mid-${district.id}`} d={district.d} />
         ))}
       </g>
+      <g
+        transform="translate(0 11)"
+        fill="none"
+        stroke="#C9F26B"
+        strokeOpacity="0.22"
+        strokeWidth="0.9"
+        aria-hidden="true"
+      >
+        {PROJECTED_DISTRICTS.map((district) => (
+          <path key={`rim-${district.id}`} d={district.d} />
+        ))}
+      </g>
 
-      {/* Top surfaces */}
-      <g style={{ filter: "drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55))" }}>
+      {/* Top surfaces — lime rim glow + deep cast shadow for a 3D lift */}
+      <g style={{ filter: "drop-shadow(0 0 12px rgba(201, 242, 107, 0.4)) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.62))" }}>
         {PROJECTED_DISTRICTS.map((district) => {
           const isLive = liveByDistrict.has(district.id);
           const isHub = HUB_DISTRICT_IDS.has(district.id);

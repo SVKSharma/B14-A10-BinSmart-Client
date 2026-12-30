@@ -3,6 +3,7 @@
 import Marquee from "react-fast-marquee";
 import { useReducedMotion } from "motion/react";
 import { RadioIcon, RecycleIcon } from "lucide-react";
+import { cn } from "cn";
 import { formatTakaFromPoisha } from "@/lib/format";
 import type { PublicArea, PublicCategory } from "@/lib/public-types";
 
@@ -40,9 +41,22 @@ function buildItems(
   return items;
 }
 
-function SignalRow({ items }: { items: SignalItem[] }) {
+function SignalRow({
+  items,
+  wrap = false,
+}: {
+  items: SignalItem[];
+  wrap?: boolean;
+}) {
   return (
-    <div className="flex shrink-0 items-center">
+    <div
+      className={cn(
+        "flex items-center",
+        wrap
+          ? "flex-wrap justify-center gap-y-2 px-5 py-0.5"
+          : "shrink-0",
+      )}
+    >
       {items.map((item) => (
         <span
           key={item.key}
@@ -95,9 +109,7 @@ export function SignalMarquee({
       </div>
 
       {reduceMotion ? (
-        <div className="flex flex-wrap items-center justify-center gap-y-2 px-5 py-0.5">
-          <SignalRow items={items} />
-        </div>
+        <SignalRow items={items} wrap />
       ) : (
         <div aria-hidden="true">
           <Marquee
