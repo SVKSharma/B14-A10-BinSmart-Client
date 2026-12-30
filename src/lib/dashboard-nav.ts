@@ -308,7 +308,6 @@ export const ACCENT_STYLES: Record<
     activeIcon: string;
     avatarRing: string;
     chip: string;
-    headerWash: string;
     eyebrow: string;
     railMarker: string;
   }
@@ -321,7 +320,6 @@ export const ACCENT_STYLES: Record<
     activeIcon: "text-sidebar-primary-foreground",
     avatarRing: "ring-primary/70",
     chip: "bg-primary/15 text-primary ring-1 ring-primary/25",
-    headerWash: "from-primary/40",
     eyebrow: "bg-primary/15 text-primary ring-1 ring-primary/25",
     railMarker: "bg-primary",
   },
@@ -331,7 +329,6 @@ export const ACCENT_STYLES: Record<
     activeIcon: "text-sidebar-primary-foreground",
     avatarRing: "ring-primary/70",
     chip: "bg-primary/15 text-primary ring-1 ring-primary/25",
-    headerWash: "from-primary/40",
     eyebrow: "bg-primary/15 text-primary ring-1 ring-primary/25",
     railMarker: "bg-primary",
   },
@@ -341,7 +338,6 @@ export const ACCENT_STYLES: Record<
     activeIcon: "text-sidebar-primary-foreground",
     avatarRing: "ring-primary/70",
     chip: "bg-primary/15 text-primary ring-1 ring-primary/25",
-    headerWash: "from-primary/40",
     eyebrow: "bg-primary/15 text-primary ring-1 ring-primary/25",
     railMarker: "bg-primary",
   },

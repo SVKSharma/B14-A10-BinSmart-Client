@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { RadioIcon } from "lucide-react";
 import { SignalMarquee } from "@/components/public/signal-marquee";
+import { PublicAutoRefresh } from "@/components/public/retry-button";
 import { getPublicAreas, getPublicCategories } from "@/lib/public-api";
 
 function SignalMarqueeSkeleton() {
@@ -40,7 +41,8 @@ async function SignalMarqueeContent() {
 
   if (!categoriesResult.ok || categoriesResult.data.length === 0) {
     return (
-      <div className="bg-[#10231B] px-5 py-3.5 text-center text-xs tracking-[0.14em] text-[#F6F2E8]/80 uppercase sm:px-8">
+      <div className="bg-[#10231B] px-5 py-3.5 text-center text-xs font-medium tracking-[0.14em] text-[#F6F2E8]/80 uppercase sm:px-8">
+        <PublicAutoRefresh />
         <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <span className="size-1.5 rounded-full bg-[#C9F26B]" aria-hidden="true" />
           Live catalog unavailable right now —

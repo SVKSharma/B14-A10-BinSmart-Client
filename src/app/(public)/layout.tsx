@@ -3,6 +3,13 @@ import { PublicFooter } from "@/components/public/public-footer";
 import { PublicHeader } from "@/components/public/public-header";
 
 /**
+ * Public sections fetch the live catalog during the request (8s timeout, one
+ * retry), so allow enough execution time for a cold API to recover instead of
+ * having the platform terminate the stream mid-section.
+ */
+export const maxDuration = 30;
+
+/**
  * Shared shell for public pages: skip link, role-aware sticky header and the
  * ink footer (with active category links streamed at request time). Public
  * pages sit inside route group `(public)`; auth and dashboard areas keep their

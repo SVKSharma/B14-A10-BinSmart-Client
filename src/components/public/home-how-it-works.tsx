@@ -844,7 +844,7 @@ function MobileRoute() {
                         {step.title}
                       </h3>
                     </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground sm:col-start-1 sm:row-start-2">
+                    <p className="text-sm leading-relaxed font-medium text-muted-foreground sm:col-start-1 sm:row-start-2">
                       {step.description}
                     </p>
                     <motion.div
@@ -864,7 +864,7 @@ function MobileRoute() {
           );
         })}
         <li className="pl-14 sm:pl-[3.75rem]">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-card/60 px-4 py-3.5 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-card/60 px-4 py-3.5 text-sm font-medium text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0 text-primary" />
               Every step updates your request timeline automatically.
@@ -1051,7 +1051,7 @@ export function HomeHowItWorks() {
                             </h3>
                             <p
                               className={cn(
-                                "mt-1 text-xs leading-relaxed",
+                                "mt-1 text-xs leading-relaxed font-medium",
                                 active
                                   ? "text-muted-foreground"
                                   : "text-muted-foreground/80",
@@ -1075,7 +1075,7 @@ export function HomeHowItWorks() {
 
       <div className="mx-auto mt-8 w-full max-w-7xl px-5 sm:px-8">
         <div className="premium-card premium-card--scroll flex flex-col gap-4 rounded-[2rem] bg-card p-5 ring-1 ring-foreground/10 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <p className="flex max-w-2xl items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+          <p className="flex max-w-2xl items-start gap-2 text-xs leading-relaxed font-medium text-muted-foreground">
             <span
               aria-hidden="true"
               className="mt-1.5 size-1.5 shrink-0 rounded-full bg-clay"
@@ -1127,7 +1127,7 @@ function TimelineSteps({ className }: { className?: string }) {
               <h3 className="font-display text-xl leading-[1.1] font-semibold tracking-[-0.03em] text-balance">
                 {step.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2.5 text-sm leading-relaxed font-medium text-muted-foreground">
                 {step.description}
               </p>
             </div>
@@ -1135,7 +1135,7 @@ function TimelineSteps({ className }: { className?: string }) {
         </li>
       ))}
       <li className="md:col-span-2">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-card/60 px-5 py-4 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-card/60 px-5 py-4 text-sm font-medium text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             <ArrowRightIcon aria-hidden="true" className="size-4 text-primary" />
             Every step updates your request timeline automatically.

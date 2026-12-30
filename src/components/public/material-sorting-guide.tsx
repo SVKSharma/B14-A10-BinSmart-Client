@@ -216,7 +216,7 @@ function GuideEmptyState() {
       <h3 className="font-display text-xl font-semibold tracking-[-0.025em]">
         No sorting notes for the active categories yet
       </h3>
-      <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-1.5 max-w-xl text-sm leading-relaxed font-medium text-muted-foreground">
         Sorting notes follow the materials open for collection. They&apos;ll
         appear here as soon as a category is active.
       </p>
@@ -424,7 +424,7 @@ function DeckCard({
               </div>
 
               <p
-                className="mt-4 hidden text-sm leading-relaxed sm:block"
+                className="mt-4 hidden text-sm leading-relaxed font-medium sm:block"
                 style={{ color: theme.subtle }}
               >
                 {category.description}
@@ -446,7 +446,7 @@ function DeckCard({
                   {item.prep.map((step, stepIndex) => (
                     <li
                       key={step}
-                      className="flex gap-2 text-[11px] leading-snug sm:gap-2.5 sm:text-sm"
+                      className="flex gap-2 text-[11px] leading-snug font-medium sm:gap-2.5 sm:text-sm"
                     >
                       <span
                         aria-hidden="true"
@@ -479,7 +479,7 @@ function DeckCard({
                     />
                     Keep out
                   </p>
-                  <p className="text-[11px] leading-snug sm:mt-1.5 sm:text-sm sm:leading-relaxed">
+                  <p className="text-[11px] leading-snug font-medium sm:mt-1.5 sm:text-sm sm:leading-relaxed">
                     {item.keepOut}
                   </p>
                 </div>
@@ -526,7 +526,7 @@ function DeckCard({
           </div>
 
           <div
-            className="mt-5 hidden flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs sm:flex"
+            className="mt-5 hidden flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs font-medium sm:flex"
             style={{ borderColor: theme.border, color: theme.subtle }}
           >
             <p>
@@ -642,7 +642,7 @@ export function MaterialSortingGuide({
           <h3 className="mt-1.5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-3xl">
             Sorting notes for {availableItems.length} everyday items.
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-1.5 text-sm leading-relaxed font-medium text-muted-foreground">
             Scroll through the cards one by one, or jump straight to the item
             you need.
           </p>
@@ -709,7 +709,7 @@ export function MaterialSortingGuide({
         })}
       </div>
 
-      <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground sm:mt-6">
+      <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed font-medium text-muted-foreground sm:mt-6">
         <span
           aria-hidden="true"
           className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary"

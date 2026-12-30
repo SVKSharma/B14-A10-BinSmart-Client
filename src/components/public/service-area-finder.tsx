@@ -92,7 +92,7 @@ function AreaEmptyState() {
       <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.025em]">
         No pickup areas are active right now
       </h3>
-      <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-2 max-w-md text-sm leading-relaxed font-medium text-muted-foreground">
         Pickup areas appear here as soon as operations opens them. Please check
         back shortly.
       </p>
@@ -365,7 +365,7 @@ export function ServiceAreaFinder({ areas }: { areas: PublicArea[] }) {
         <p
           role="status"
           aria-live="polite"
-          className="text-sm text-muted-foreground"
+          className="text-sm font-medium text-muted-foreground"
         >
           {hasFilters
             ? `Showing ${filtered.length} of ${areas.length} active pickup areas`
@@ -416,12 +416,12 @@ export function ServiceAreaFinder({ areas }: { areas: PublicArea[] }) {
                       ? ` · ${area.city}`
                       : ""}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed font-medium text-muted-foreground">
                     {area.description}
                   </p>
 
                   <div className="mt-auto pt-5">
-                    <div className="flex items-center gap-2 border-t border-border/70 pt-4 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-2 border-t border-border/70 pt-4 text-xs font-medium text-muted-foreground">
                       <TruckIcon
                         aria-hidden="true"
                         className="size-4 shrink-0 text-primary"
@@ -450,7 +450,7 @@ export function ServiceAreaFinder({ areas }: { areas: PublicArea[] }) {
                 Show {Math.min(PAGE_SIZE, remaining)} more areas
                 <ChevronDownIcon aria-hidden="true" />
               </Button>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 Showing {visible.length} of {filtered.length} matching areas
               </p>
             </div>
@@ -468,7 +468,7 @@ export function ServiceAreaFinder({ areas }: { areas: PublicArea[] }) {
             <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.025em]">
               No active area matches that search
             </h3>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-2 max-w-md text-sm leading-relaxed font-medium text-muted-foreground">
               Try another district, upazila or spelling, or clear the filters
               to see every pickup area.
             </p>

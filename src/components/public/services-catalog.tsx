@@ -70,7 +70,7 @@ function ServiceCard({
             </div>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-sm leading-relaxed font-medium text-muted-foreground">
             {category.description}
           </p>
 
@@ -204,7 +204,7 @@ async function ServicesCatalogContent() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <p
           role="status"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground"
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground"
         >
           <ShieldCheckIcon
             aria-hidden="true"
@@ -214,7 +214,7 @@ async function ServicesCatalogContent() {
           {result.data.length === 1 ? "service" : "services"} from the live
           catalog
         </p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           Rates and accepted materials are set by operations.
         </p>
       </div>
@@ -263,7 +263,7 @@ export function ServicesCatalogSection() {
             >
               <RecycleIcon className="size-4" />
             </span>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+            <p className="text-xs leading-relaxed font-medium text-muted-foreground">
               If a material is paused or removed from the catalog, its service
               disappears here automatically.
             </p>

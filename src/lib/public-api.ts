@@ -11,10 +11,57 @@ import {
   type PublicResult,
 } from "@/lib/public-types";
 
-const REQUEST_TIMEOUT_MS = 5_000;
+const REQUEST_TIMEOUT_MS = 8_000;
+const PUBLIC_FETCH_ATTEMPTS = 2;
+const RETRY_DELAY_MS = 350;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isRetryableStatus(status: number): boolean {
+  return status === 408 || status === 429 || status >= 500;
+}
+
+/**
+ * Request-time GET with a bounded timeout and one quick retry for transient
+ * failures. A cold serverless API or a brief network blip should recover
+ * inside the same request instead of forcing the visitor to press "Try again".
+ */
+async function fetchPublicJson(
+  origin: string,
+  path: string,
+): Promise<{ ok: true; payload: unknown } | { ok: false }> {
+  for (let attempt = 1; attempt <= PUBLIC_FETCH_ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetch(`${origin}${path}`, {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+
+      if (response.ok) {
+        return { ok: true, payload: await response.json() };
+      }
+
+      // Drain/cancel the failed body so the connection can be reused.
+      void response.body?.cancel().catch(() => {});
+      const retryable = isRetryableStatus(response.status);
+      if (!retryable || attempt === PUBLIC_FETCH_ATTEMPTS) {
+        return { ok: false };
+      }
+    } catch {
+      if (attempt === PUBLIC_FETCH_ATTEMPTS) return { ok: false };
+    }
+
+    await sleep(RETRY_DELAY_MS);
+  }
+
+  return { ok: false };
 }
 
 function isNonEmptyString(value: unknown): value is string {
@@ -66,27 +113,19 @@ async function fetchPublicList<T>(
   const origin = getApiOrigin();
   if (!origin) return { ok: false, message: errorMessage };
 
-  try {
-    const response = await fetch(`${origin}${path}`, {
-      cache: "no-store",
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-    if (!response.ok) return { ok: false, message: errorMessage };
+  const result = await fetchPublicJson(origin, path);
+  if (!result.ok) return { ok: false, message: errorMessage };
 
-    const payload: unknown = await response.json();
-    if (
-      !isRecord(payload) ||
-      !Array.isArray(payload.data) ||
-      !payload.data.every(isItem)
-    ) {
-      return { ok: false, message: errorMessage };
-    }
-
-    return { ok: true, data: payload.data };
-  } catch {
+  const payload = result.payload;
+  if (
+    !isRecord(payload) ||
+    !Array.isArray(payload.data) ||
+    !payload.data.every(isItem)
+  ) {
     return { ok: false, message: errorMessage };
   }
+
+  return { ok: true, data: payload.data };
 }
 
 export const getPublicCategories = cache(
@@ -136,22 +175,14 @@ export const getPublicImpact = cache(
     const origin = getApiOrigin();
     if (!origin) return { ok: false, message: PUBLIC_IMPACT_ERROR };
 
-    try {
-      const response = await fetch(`${origin}/api/public/impact`, {
-        cache: "no-store",
-        headers: { Accept: "application/json" },
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
-      if (!response.ok) return { ok: false, message: PUBLIC_IMPACT_ERROR };
+    const result = await fetchPublicJson(origin, "/api/public/impact");
+    if (!result.ok) return { ok: false, message: PUBLIC_IMPACT_ERROR };
 
-      const payload: unknown = await response.json();
-      if (!isRecord(payload) || !isPublicImpact(payload.data)) {
-        return { ok: false, message: PUBLIC_IMPACT_ERROR };
-      }
-
-      return { ok: true, data: payload.data };
-    } catch {
+    const payload = result.payload;
+    if (!isRecord(payload) || !isPublicImpact(payload.data)) {
       return { ok: false, message: PUBLIC_IMPACT_ERROR };
     }
+
+    return { ok: true, data: payload.data };
   },
 );

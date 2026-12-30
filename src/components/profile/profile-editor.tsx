@@ -28,6 +28,7 @@ import {
 import type { UploadedImage } from "@/lib/uploads";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { FormAlert } from "@/components/auth/form-alert";
+import { GoogleIcon } from "@/components/auth/google-icon";
 import { ImageUploader } from "@/components/uploads/image-uploader";
 import { Button } from "@/components/ui/button";
 import {
@@ -342,6 +343,23 @@ function ProfileEditorContent({ user }: { user: MeUser }) {
             </div>
 
             <div className="rounded-xl bg-muted/60 px-3.5 py-3">
+              <p className="text-xs text-muted-foreground">Sign-in method</p>
+              <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-foreground">
+                {user.hasPassword ? (
+                  <>
+                    <KeyRoundIcon aria-hidden="true" className="size-3.5" />
+                    Email and password
+                  </>
+                ) : (
+                  <>
+                    <GoogleIcon aria-hidden="true" className="size-3.5" />
+                    Google
+                  </>
+                )}
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-muted/60 px-3.5 py-3">
               <p className="text-xs text-muted-foreground">Account status</p>
               <div className="mt-1.5">
                 <StatusBadge
@@ -357,20 +375,34 @@ function ProfileEditorContent({ user }: { user: MeUser }) {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2.5 border-t border-border/70 pt-4">
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                Need a new password? Change it from the secure password page.
-              </p>
-              <Button
-                variant="outline"
-                className="w-full"
-                nativeButton={false}
-                render={<Link href="/change-password" />}
-              >
-                <KeyRoundIcon aria-hidden="true" />
-                Change password
-              </Button>
-            </div>
+            {user.hasPassword ? (
+              <div className="flex flex-col gap-2.5 border-t border-border/70 pt-4">
+                <p className="text-xs leading-relaxed font-medium text-muted-foreground">
+                  Need a new password? Change it from the secure password page.
+                </p>
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  nativeButton={false}
+                  render={<Link href="/change-password" />}
+                >
+                  <KeyRoundIcon aria-hidden="true" />
+                  Change password
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-start gap-2.5 border-t border-border/70 pt-4">
+                <GoogleIcon
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0"
+                />
+                <p className="text-xs leading-relaxed font-medium text-muted-foreground">
+                  You sign in with Google, so this account doesn&apos;t have a
+                  Bin Smart password. Manage your password from your Google
+                  Account.
+                </p>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

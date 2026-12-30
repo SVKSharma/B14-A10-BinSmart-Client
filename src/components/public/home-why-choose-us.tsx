@@ -98,7 +98,7 @@ function BenefitCard({
       <h3 className="mt-5 font-display text-[1.3rem] leading-[1.1] font-semibold tracking-[-0.03em] text-balance sm:mt-6 sm:text-[1.4rem]">
         {benefit.title}
       </h3>
-      <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-muted-foreground sm:mt-3 sm:text-sm">
+      <p className="mt-2.5 text-[0.8125rem] leading-relaxed font-medium text-muted-foreground sm:mt-3 sm:text-sm">
         {benefit.description}
       </p>
     </article>

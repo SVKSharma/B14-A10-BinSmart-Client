@@ -112,7 +112,7 @@ export function HomeRecyclingAwareness() {
                 <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
                   Three habits that make a difference
                 </p>
-                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#F6F2E8]/80">
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed font-medium text-[#F6F2E8]/80">
                   <li className="flex items-start gap-3">
                     <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#C9F26B]" />
                     Rinse food containers so paper and plastic stay clean.
@@ -167,7 +167,7 @@ export function HomeRecyclingAwareness() {
                         <h3 className="mt-4 font-display text-xl leading-[1.1] font-semibold tracking-[-0.03em] text-[#F6F2E8]">
                           {note.title}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#F6F2E8]/80">
+                        <p className="mt-2 text-sm leading-relaxed font-medium text-[#F6F2E8]/80">
                           {note.description}
                         </p>
                       </article>
@@ -217,7 +217,7 @@ export function HomeRecyclingAwareness() {
                           <p className="mt-3 text-sm font-semibold text-[#F6F2E8]">
                             {step.label}
                           </p>
-                          <p className="mt-1 text-xs leading-relaxed text-[#F6F2E8]/80">
+                          <p className="mt-1 text-xs leading-relaxed font-medium text-[#F6F2E8]/80">
                             {step.detail}
                           </p>
                         </li>

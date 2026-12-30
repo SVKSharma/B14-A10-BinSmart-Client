@@ -22,6 +22,8 @@ export interface MeUser {
   image: string | null;
   onboardingComplete: boolean;
   mustChangePassword: boolean;
+  /** False for Google-only accounts, which have no Bin Smart password. */
+  hasPassword: boolean;
 }
 
 export function isUserRole(value: unknown): value is UserRole {

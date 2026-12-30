@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { BangladeshCoverageMap } from "@/components/public/bangladesh-coverage-map";
+import { PublicAutoRefresh } from "@/components/public/retry-button";
 import { getPublicAreas } from "@/lib/public-api";
 
 function CoverageSkeleton() {
@@ -35,10 +36,13 @@ function CoverageSkeleton() {
 async function CoverageContent() {
   const result = await getPublicAreas();
   return (
-    <BangladeshCoverageMap
-      areas={result.ok ? result.data : []}
-      areasOk={result.ok}
-    />
+    <>
+      {!result.ok ? <PublicAutoRefresh /> : null}
+      <BangladeshCoverageMap
+        areas={result.ok ? result.data : []}
+        areasOk={result.ok}
+      />
+    </>
   );
 }
 

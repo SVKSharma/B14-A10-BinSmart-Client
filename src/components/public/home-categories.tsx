@@ -55,7 +55,7 @@ function CategoryCard({
           <h3 className="font-display text-2xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance">
             {category.name}
           </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2.5 text-sm leading-relaxed font-medium text-muted-foreground">
             {category.description}
           </p>
 
@@ -134,7 +134,7 @@ async function HomeCategoriesContent() {
           <h3 className="font-display text-xl font-semibold tracking-[-0.025em]">
             No categories are open for collection yet
           </h3>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-1 text-sm leading-relaxed font-medium text-muted-foreground">
             Active materials will appear here as soon as operations publishes
             them. In the meantime, explore our services.
           </p>
@@ -192,7 +192,7 @@ export function HomeCategoriesSection() {
               Browse all categories
               <ArrowUpRightIcon aria-hidden="true" />
             </Link>
-            <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
               <ShieldCheckIcon aria-hidden="true" className="size-3.5 text-primary" />
               Showing active categories only
             </p>

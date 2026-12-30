@@ -77,7 +77,7 @@ export function HomeClosingCta() {
               </Link>
             </div>
 
-            <ul className="relative mt-9 flex flex-col gap-2.5 rounded-2xl border border-[#F6F2E8]/10 bg-[#10231B]/75 px-4 py-4 text-sm text-[#F6F2E8]/75 backdrop-blur-sm sm:flex-row sm:flex-wrap sm:gap-x-7 sm:px-5">
+            <ul className="relative mt-9 flex flex-col gap-2.5 rounded-2xl border border-[#F6F2E8]/10 bg-[#10231B]/75 px-4 py-4 text-sm font-medium text-[#F6F2E8]/75 backdrop-blur-sm sm:flex-row sm:flex-wrap sm:gap-x-7 sm:px-5">
               {CLOSING_PROMISES.map((promise) => (
                 <li key={promise} className="flex items-center gap-2">
                   <span

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { HandshakeIcon } from "lucide-react";
 import { TrustMarquee } from "@/components/public/trust-marquee";
+import { PublicAutoRefresh } from "@/components/public/retry-button";
 import { SHOWCASE_DISCLOSURE } from "@/lib/public-content";
 import { getPublicAreas } from "@/lib/public-api";
 
@@ -31,7 +32,12 @@ function TrustSkeleton() {
 
 async function TrustContent() {
   const result = await getPublicAreas();
-  return <TrustMarquee areas={result.ok ? result.data : []} />;
+  return (
+    <>
+      {!result.ok ? <PublicAutoRefresh /> : null}
+      <TrustMarquee areas={result.ok ? result.data : []} />
+    </>
+  );
 }
 
 /** Section 11: showcase partner network mixed with live neighbourhoods. */
@@ -59,7 +65,7 @@ export function HomeTrustSection() {
               together to keep valuable materials in use.
             </p>
           </div>
-          <p className="premium-card inline-flex max-w-xs shrink-0 items-start gap-2.5 rounded-2xl bg-card p-3.5 text-xs leading-relaxed text-muted-foreground ring-1 ring-foreground/10">
+          <p className="premium-card inline-flex max-w-xs shrink-0 items-start gap-2.5 rounded-2xl bg-card p-3.5 text-xs leading-relaxed font-medium text-muted-foreground ring-1 ring-foreground/10">
             <HandshakeIcon
               aria-hidden="true"
               className="mt-0.5 size-4 shrink-0 text-primary"

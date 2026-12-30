@@ -34,7 +34,7 @@ function PartnerCard({ partner }: { partner: ShowcasePartner }) {
         <span className="block text-sm font-semibold whitespace-nowrap text-foreground">
           {partner.name}
         </span>
-        <span className="block text-[11px] whitespace-nowrap text-muted-foreground">
+        <span className="block text-[11px] font-medium whitespace-nowrap text-muted-foreground">
           {partner.role}
         </span>
       </span>

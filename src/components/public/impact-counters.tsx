@@ -72,7 +72,7 @@ export function ImpactCounters({
             Every kilogram here was{" "}
             <span className="marker-highlight">actually weighed.</span>
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed font-medium text-muted-foreground sm:text-base">
             These totals come straight from completed requests and recycling
             records — from our first collection in {foundingYear} to today.
           </p>
@@ -122,7 +122,7 @@ export function ImpactCounters({
               >
                 <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#C9F26B] to-[#72C7D9]" />
               </div>
-              <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#F6F2E8]/65">
+              <p className="mt-4 max-w-xs text-xs leading-relaxed font-medium text-[#F6F2E8]/65">
                 Verified weight recorded at the doorstep across completed
                 pickups.
               </p>
@@ -144,7 +144,7 @@ export function ImpactCounters({
                 </span>
               </dd>
               <dt className="mt-3 text-sm font-semibold">Back in circulation</dt>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 text-xs leading-relaxed font-medium text-muted-foreground">
                 Recyclable weight confirmed by recycling partners.
               </p>
             </div>
@@ -160,7 +160,7 @@ export function ImpactCounters({
                 <MetricValue value={impact.completedPickups} />
               </dd>
               <dt className="mt-3 text-sm font-semibold">Pickups completed</dt>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 text-xs leading-relaxed font-medium text-muted-foreground">
                 Requests fully completed after collection, payment and
                 recycling.
               </p>
@@ -177,13 +177,13 @@ export function ImpactCounters({
                 <MetricValue value={impact.householdsServed} />
               </dd>
               <dt className="mt-3 text-sm font-semibold">Households served</dt>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 text-xs leading-relaxed font-medium text-muted-foreground">
                 Customers with at least one completed pickup.
               </p>
             </div>
 
             <div className="premium-card flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] bg-accent/70 px-5 py-3.5 ring-1 ring-foreground/10 sm:col-span-3">
-              <p className="text-sm text-accent-foreground">
+              <p className="text-sm font-medium text-accent-foreground">
                 <span className="metric font-semibold">
                   {impact.activePickupAreas}
                 </span>{" "}

@@ -123,7 +123,7 @@ export function HomeHero() {
             <span className="hidden h-4 w-px bg-border sm:inline" aria-hidden="true" />
             <a
               href="#coverage"
-              className="inline-flex items-center gap-1.5 rounded-full text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none motion-reduce:transition-none"
+              className="inline-flex items-center gap-1.5 rounded-full font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none motion-reduce:transition-none"
             >
               <MapPinIcon aria-hidden="true" className="size-4" />
               Explore coverage
@@ -136,7 +136,7 @@ export function HomeHero() {
               return (
                 <li
                   key={cue.label}
-                  className="flex items-center gap-2.5 text-sm text-muted-foreground"
+                  className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground"
                 >
                   <span
                     aria-hidden="true"

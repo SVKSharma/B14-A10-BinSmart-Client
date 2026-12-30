@@ -364,7 +364,6 @@ export function DashboardShell({
   if (!user) return null;
 
   const config = getRoleNavConfig(role);
-  const accent = ACCENT_STYLES[config.accent];
   const landing = config.items[0]?.href ?? "/";
   const crumbs = buildBreadcrumbs(role, pathname);
 
@@ -407,14 +406,6 @@ export function DashboardShell({
             data-slot="dashboard-topbar"
             className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-border/70 bg-background/85 px-3 backdrop-blur-md sm:gap-3 sm:px-5 lg:px-8"
           >
-            <span
-              aria-hidden="true"
-              className={cn(
-                "pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r via-transparent to-transparent",
-                accent.headerWash,
-              )}
-            />
-
             <Dialog.Trigger
               data-slot="mobile-nav-trigger"
               className={cn(

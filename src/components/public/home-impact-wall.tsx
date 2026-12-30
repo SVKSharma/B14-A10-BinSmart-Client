@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRightIcon, GaugeIcon } from "lucide-react";
 import { ImpactCounters } from "@/components/public/impact-counters";
+import { PublicRetryButton } from "@/components/public/retry-button";
 import { PUBLIC_FOUNDING_YEAR } from "@/lib/public-content";
 import { getPublicImpact } from "@/lib/public-api";
 
@@ -49,20 +50,23 @@ async function ImpactWallContent() {
             <p className="font-display text-xl leading-tight font-semibold tracking-[-0.025em]">
               Live impact totals are refreshing
             </p>
-            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed font-medium text-muted-foreground">
               We only show figures counted from real records, so we&apos;d
               rather show nothing than a guess. Explore the live catalog in the
               meantime.
             </p>
           </div>
         </div>
-        <Link
-          href="/services"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
-        >
-          Explore services
-          <ArrowUpRightIcon aria-hidden="true" className="size-4" />
-        </Link>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <PublicRetryButton />
+          <Link
+            href="/services"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
+          >
+            Explore services
+            <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+          </Link>
+        </div>
       </div>
     );
   }

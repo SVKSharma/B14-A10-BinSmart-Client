@@ -59,7 +59,7 @@ function ReviewCard({
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{review.name}</p>
-          <p className="truncate text-xs text-muted-foreground">
+          <p className="truncate text-xs font-medium text-muted-foreground">
             {review.area} · {review.role}
           </p>
         </div>

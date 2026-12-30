@@ -6,6 +6,7 @@ import {
   ArrowUpRightIcon,
   Building2Icon,
   CheckCircle2Icon,
+  ChevronDownIcon,
   CircleDotIcon,
   Clock3Icon,
   MapPinnedIcon,
@@ -632,10 +633,14 @@ function DistrictOverlay({
   districtId,
   liveAreas,
   variant = "overlay",
+  expanded = false,
+  onToggleExpanded,
 }: {
   districtId: string | null;
   liveAreas: Map<string, PublicArea[]>;
   variant?: "overlay" | "inline" | "dock";
+  expanded?: boolean;
+  onToggleExpanded?: () => void;
 }) {
   if (!districtId) return null;
   const info = BANGLADESH_DISTRICTS.find((item) => item.id === districtId);
@@ -643,96 +648,164 @@ function DistrictOverlay({
   const areas = liveAreas.get(districtId) ?? [];
   const live = areas.length > 0;
   const isOverlay = variant === "overlay";
+  const expandable = live && areas.length > 2 && Boolean(onToggleExpanded);
+  const expandedAreas = expandable && expanded;
+  const drawerId = `coverage-areas-${info.id}-${variant}`;
+  const toggleButton = (hideLabel: string) => (
+    <button
+      type="button"
+      onClick={onToggleExpanded}
+      aria-expanded={expandedAreas}
+      aria-controls={drawerId}
+      className="inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-full border border-[#C9F26B]/30 bg-[#C9F26B]/8 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-[#C9F26B] transition-colors hover:border-[#C9F26B]/60 hover:bg-[#C9F26B]/15 focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none"
+    >
+      {expandedAreas ? hideLabel : `+${areas.length - 2} more`}
+      <ChevronDownIcon
+        aria-hidden="true"
+        className={cn(
+          "size-3 transition-transform duration-200",
+          expandedAreas && "rotate-180",
+        )}
+      />
+    </button>
+  );
 
   if (variant === "dock") {
-    const shown = areas.slice(0, 4);
+    // The dock lives in a fixed-height slot. Keep every line single-row with
+    // truncation/overflow clipping so hovering between districts of different
+    // name lengths never resizes the map canvas above it. Expanding is an
+    // explicit toggle that opens a drawer above the dock, so the map panel
+    // keeps the exact same size in both states.
+    const shown = areas.slice(0, 2);
     return (
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-[1.75rem] border border-[#F6F2E8]/10 bg-[#0F251D]/75 px-5 py-3.5 text-[#F6F2E8]">
-        <div className="min-w-[7.5rem]">
-          <p className="metric text-[10px] tracking-[0.16em] text-[#C9F26B] uppercase">
-            {info.division} division
-          </p>
-          <div className="mt-0.5 flex items-center gap-2">
-            <p className="font-display text-lg leading-tight font-semibold tracking-[-0.02em]">
-              {info.name}
+      <>
+        <div className="flex h-full items-center gap-5 rounded-[1.75rem] border border-[#F6F2E8]/10 bg-[#0F251D]/75 px-5 text-[#F6F2E8]">
+          <div className="w-[13rem] shrink-0">
+            <p className="metric truncate text-[10px] tracking-[0.16em] text-[#C9F26B] uppercase">
+              {info.division} division
             </p>
-            <StatusPill live={live} />
+            <div className="mt-0.5 flex min-w-0 items-center gap-2">
+              <p className="truncate font-display text-lg leading-tight font-semibold tracking-[-0.02em]">
+                {info.name}
+              </p>
+              <span className="shrink-0">
+                <StatusPill live={live} />
+              </span>
+            </div>
           </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs leading-relaxed font-medium text-[#F6F2E8]/70">
+              {live
+                ? `${areas.length} pickup ${areas.length === 1 ? "area" : "areas"} accepting requests.`
+                : "No active pickup area in this district yet."}
+            </p>
+            <div className="mt-1.5 flex h-6 flex-nowrap items-center gap-1.5 overflow-hidden">
+              {shown.map((area) => (
+                <span
+                  key={area.id}
+                  className="shrink-0 rounded-full bg-[#C9F26B]/15 px-2.5 py-1 text-[11px] whitespace-nowrap text-[#C9F26B]"
+                >
+                  {area.name}
+                </span>
+              ))}
+              {expandable ? (
+                toggleButton("Hide areas")
+              ) : !live ? (
+                <span className="text-[11px] whitespace-nowrap text-[#F6F2E8]/40">
+                  Connected · next in network
+                </span>
+              ) : null}
+            </div>
+          </div>
+          <p className="metric shrink-0 text-right text-[10px] leading-snug tracking-wide text-[#F6F2E8]/45 uppercase">
+            {info.upazilas.length}
+            <br />
+            upazilas
+          </p>
         </div>
-        <p className="max-w-[12rem] text-xs leading-relaxed text-[#F6F2E8]/70">
-          {live
-            ? `${areas.length} pickup ${areas.length === 1 ? "area" : "areas"} accepting requests.`
-            : "No active pickup area in this district yet."}
-        </p>
-        {areas.length > 0 ? (
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-            {shown.map((area) => (
-              <span
-                key={area.id}
-                className="rounded-full bg-[#C9F26B]/15 px-2.5 py-1 text-[11px] text-[#C9F26B]"
+
+        {expandedAreas ? (
+          <div
+            id={drawerId}
+            className="absolute inset-x-0 bottom-full z-20 mb-3 rounded-[1.75rem] border border-[#F6F2E8]/12 bg-[#0F251D] p-5 text-[#F6F2E8] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-[#C9F26B]/10"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <p className="metric text-[10px] tracking-[0.16em] text-[#C9F26B] uppercase">
+                All {areas.length} pickup areas · {info.name}
+              </p>
+              <button
+                type="button"
+                onClick={onToggleExpanded}
+                aria-expanded={expandedAreas}
+                aria-controls={drawerId}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold text-[#F6F2E8]/65 transition-colors hover:text-[#C9F26B] focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:outline-none"
               >
-                {area.name}
-              </span>
-            ))}
-            {areas.length > shown.length ? (
-              <span className="px-1 text-[11px] text-[#F6F2E8]/60">
-                +{areas.length - shown.length} more
-              </span>
-            ) : null}
+                Show less
+              </button>
+            </div>
+            <ul className="mt-3 flex max-h-[9rem] flex-wrap gap-1.5 overflow-y-auto pr-1">
+              {areas.map((area) => (
+                <li
+                  key={area.id}
+                  className="rounded-full bg-[#C9F26B]/15 px-2.5 py-1 text-[11px] text-[#C9F26B]"
+                >
+                  {area.name}
+                </li>
+              ))}
+            </ul>
           </div>
-        ) : (
-          <div className="flex-1" />
-        )}
-        <p className="metric ml-auto shrink-0 text-[10px] tracking-wide text-[#F6F2E8]/45 uppercase">
-          {info.upazilas.length} upazilas
-        </p>
-      </div>
+        ) : null}
+      </>
     );
   }
 
   return (
     <div
       className={cn(
-        "rounded-2xl border border-[#F6F2E8]/15 text-[#F6F2E8]",
+        "flex h-full flex-col overflow-hidden rounded-2xl border border-[#F6F2E8]/15 text-[#F6F2E8]",
         isOverlay
           ? "pointer-events-none absolute top-4 right-4 z-10 w-[min(17rem,calc(100%-2rem))] bg-[#0B1B15]/92 p-4 shadow-[0_20px_45px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md"
           : "bg-[#0F251D] p-4",
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="metric text-[10px] tracking-[0.16em] text-[#C9F26B] uppercase">
+        <div className="min-w-0">
+          <p className="metric truncate text-[10px] tracking-[0.16em] text-[#C9F26B] uppercase">
             {info.division} division
           </p>
-          <p className="mt-1 font-display text-xl leading-tight font-semibold tracking-[-0.02em]">
+          <p className="mt-1 truncate font-display text-xl leading-tight font-semibold tracking-[-0.02em]">
             {info.name}
           </p>
         </div>
-        <StatusPill live={live} />
+        <span className="shrink-0">
+          <StatusPill live={live} />
+        </span>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-[#F6F2E8]/70">
+      <p className="mt-2 line-clamp-2 text-xs leading-relaxed font-medium text-[#F6F2E8]/70">
         {live
           ? `${areas.length} active pickup ${areas.length === 1 ? "area" : "areas"} accepting requests.`
           : "No active pickup area in this district yet."}
       </p>
-      {areas.length > 0 ? (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {areas.slice(0, isOverlay ? 5 : 8).map((area) => (
-            <span
-              key={area.id}
-              className="rounded-full bg-[#C9F26B]/15 px-2.5 py-1 text-[11px] text-[#C9F26B]"
-            >
-              {area.name}
-            </span>
-          ))}
-          {areas.length > (isOverlay ? 5 : 8) ? (
-            <span className="px-1 text-[11px] text-[#F6F2E8]/60">
-              +{areas.length - (isOverlay ? 5 : 8)} more
-            </span>
-          ) : null}
-        </div>
-      ) : null}
-      <p className="metric mt-3 border-t border-[#F6F2E8]/10 pt-2.5 text-[10px] tracking-wide text-[#F6F2E8]/45 uppercase">
+      <div
+        id={isOverlay ? undefined : drawerId}
+        className={cn(
+          "mt-2.5 flex gap-1.5",
+          expandedAreas
+            ? "min-h-0 flex-1 flex-wrap content-start overflow-y-auto pr-1"
+            : "h-7 flex-nowrap items-center overflow-hidden",
+        )}
+      >
+        {(expandedAreas ? areas : areas.slice(0, 2)).map((area) => (
+          <span
+            key={area.id}
+            className="shrink-0 rounded-full bg-[#C9F26B]/15 px-2.5 py-1 text-[11px] whitespace-nowrap text-[#C9F26B]"
+          >
+            {area.name}
+          </span>
+        ))}
+        {expandable ? toggleButton("Show less") : null}
+      </div>
+      <p className="metric mt-auto border-t border-[#F6F2E8]/10 pt-2.5 text-[10px] tracking-wide text-[#F6F2E8]/45 uppercase">
         {info.upazilas.length} upazilas ·{" "}
         {isOverlay ? "Select to view details" : "Choose a district to switch"}
       </p>
@@ -805,6 +878,7 @@ export function BangladeshCoverageMap({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [focusDivision, setFocusDivision] = useState<string>("all");
   const [query, setQuery] = useState("");
+  const [expandedForId, setExpandedForId] = useState<string | null>(null);
 
   const liveByDistrict = useMemo(() => buildLiveAreas(areas), [areas]);
   const liveDistrictCount = liveByDistrict.size;
@@ -847,6 +921,13 @@ export function BangladeshCoverageMap({
     [24, -4, 0, -4],
   );
   const activeId = hoveredId ?? selectedId;
+  const areasExpanded = Boolean(activeId) && expandedForId === activeId;
+  // Hovering or selecting a different district collapses any open drawer so the
+  // dock stays at its fixed height while moving across the map.
+  const handleHover = (id: string | null) => {
+    setHoveredId(id);
+    setExpandedForId(null);
+  };
 
   const selectedDistrict = useMemo(() => {
     if (!selectedId) return null;
@@ -877,12 +958,15 @@ export function BangladeshCoverageMap({
     hoveredId,
     focusDivision,
     liveByDistrict,
-    onHover: setHoveredId,
+    onHover: handleHover,
     onSelect: (id: string) => {
       setSelectedId(id);
       setHoveredId(null);
+      setExpandedForId(null);
     },
   } as const;
+  const toggleAreasExpanded = () =>
+    setExpandedForId((current) => (current === activeId ? null : activeId));
 
   return (
     <section
@@ -966,17 +1050,29 @@ export function BangladeshCoverageMap({
             <div className="mt-4 border-t border-[#F6F2E8]/10 pt-4">
               <NetworkLegend liveDistrictCount={liveDistrictCount} />
             </div>
-            {activeId ? (
-              <div className="mt-4">
+            <div
+              className={cn(
+                "mt-4 overflow-hidden transition-[height] duration-200",
+                areasExpanded ? "h-[20rem]" : "h-[12.5rem]",
+              )}
+            >
+              {activeId ? (
                 <DistrictOverlay
                   districtId={activeId}
                   liveAreas={liveByDistrict}
                   variant="inline"
+                  expanded={areasExpanded}
+                  onToggleExpanded={toggleAreasExpanded}
                 />
-              </div>
-            ) : null}
+              ) : (
+                <p className="flex h-full items-center justify-center rounded-2xl border border-dashed border-[#F6F2E8]/15 px-4 text-center text-xs leading-relaxed font-medium text-[#F6F2E8]/60">
+                  Hover or select a district on the map to preview its pickup
+                  coverage here.
+                </p>
+              )}
+            </div>
           </div>
-          <p className="mt-3 text-center text-xs text-[#F6F2E8]/50">
+          <p className="mt-3 text-center text-xs font-medium text-[#F6F2E8]/50">
             Map is stylised and not to scale. Active pickup areas come from the
             current service-area catalog.
           </p>
@@ -1048,7 +1144,7 @@ export function BangladeshCoverageMap({
                                 {item.title}
                               </h3>
                               {active ? (
-                                <p className="mt-2 text-sm leading-relaxed text-[#F6F2E8]/70">
+                                <p className="mt-2 text-sm leading-relaxed font-medium text-[#F6F2E8]/70">
                                   {item.description}
                                 </p>
                               ) : null}
@@ -1102,7 +1198,7 @@ export function BangladeshCoverageMap({
                         </button>
                       ) : null}
                     </div>
-                    <p className="text-xs leading-relaxed text-[#F6F2E8]/55">
+                    <p className="text-xs leading-relaxed font-medium text-[#F6F2E8]/55">
                       {areasOk
                         ? "Lime outlines mark districts with active pickup areas in the live catalog. Select a district to inspect it."
                         : "Live service areas are unavailable right now — showing the national network only."}
@@ -1129,13 +1225,22 @@ export function BangladeshCoverageMap({
                   </div>
                   </div>
 
-                  {activeId ? (
-                    <DistrictOverlay
-                      districtId={activeId}
-                      liveAreas={liveByDistrict}
-                      variant="dock"
-                    />
-                  ) : null}
+                  <div className="relative h-[5.5rem] shrink-0">
+                    {activeId ? (
+                      <DistrictOverlay
+                        districtId={activeId}
+                        liveAreas={liveByDistrict}
+                        variant="dock"
+                        expanded={areasExpanded}
+                        onToggleExpanded={toggleAreasExpanded}
+                      />
+                    ) : (
+                      <div className="flex h-full items-center rounded-[1.75rem] border border-[#F6F2E8]/10 bg-[#0F251D]/75 px-5 text-xs leading-relaxed font-medium text-[#F6F2E8]/60">
+                        Hover or select a district on the map to preview its
+                        pickup coverage here.
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1150,22 +1255,29 @@ export function BangladeshCoverageMap({
               <div className="mt-3 border-t border-[#F6F2E8]/10 px-1 pt-3">
                 <NetworkLegend liveDistrictCount={liveDistrictCount} />
               </div>
-              <div className="mt-3 px-0.5">
+              <div
+                className={cn(
+                  "mt-3 overflow-hidden px-0.5 transition-[height] duration-200",
+                  areasExpanded ? "h-[20rem]" : "h-[12.5rem]",
+                )}
+              >
                 {activeId ? (
                   <DistrictOverlay
                     districtId={activeId}
                     liveAreas={liveByDistrict}
                     variant="inline"
+                    expanded={areasExpanded}
+                    onToggleExpanded={toggleAreasExpanded}
                   />
                 ) : (
-                  <p className="rounded-2xl border border-dashed border-[#F6F2E8]/15 px-4 py-3 text-xs leading-relaxed text-[#F6F2E8]/60">
+                  <p className="flex h-full items-center justify-center rounded-2xl border border-dashed border-[#F6F2E8]/15 px-4 text-center text-xs leading-relaxed font-medium text-[#F6F2E8]/60">
                     Tap any highlighted district on the map or pick one from
                     the explorer below to see its live pickup areas.
                   </p>
                 )}
               </div>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-[#F6F2E8]/50">
+            <p className="mt-3 text-xs leading-relaxed font-medium text-[#F6F2E8]/50">
               Map is stylised and not to scale. Active pickup areas come from
               the current service-area catalog.
             </p>
@@ -1184,7 +1296,7 @@ export function BangladeshCoverageMap({
               <h3 className="mt-2 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-3xl">
                 Find your district, city or upazila.
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#F6F2E8]/65">
+              <p className="mt-2 text-sm leading-relaxed font-medium text-[#F6F2E8]/65">
                 Search all {BANGLADESH_DISTRICTS.length} districts and{" "}
                 {BANGLADESH_TOTAL_UPAZILAS} upazilas. Active pickup areas are
                 highlighted on the map and listed for every district.
@@ -1269,7 +1381,7 @@ export function BangladeshCoverageMap({
                 <p
                   role="status"
                   aria-live="polite"
-                  className="text-xs text-[#F6F2E8]/60"
+                  className="text-xs font-medium text-[#F6F2E8]/60"
                 >
                   Showing {filteredDistricts.length} of{" "}
                   {BANGLADESH_DISTRICTS.length} districts
@@ -1289,7 +1401,10 @@ export function BangladeshCoverageMap({
                       <li key={district.id}>
                         <button
                           type="button"
-                          onClick={() => setSelectedId(district.id)}
+                          onClick={() => {
+                            setSelectedId(district.id);
+                            setExpandedForId(null);
+                          }}
                           aria-pressed={selected}
                           data-coverage-district-button={district.id}
                           className={cn(
@@ -1303,7 +1418,7 @@ export function BangladeshCoverageMap({
                             <span className="block truncate text-sm font-medium text-[#F6F2E8]">
                               {district.name}
                             </span>
-                            <span className="mt-0.5 block text-[11px] text-[#F6F2E8]/50">
+                            <span className="mt-0.5 block text-[11px] font-medium text-[#F6F2E8]/50">
                               {district.division} division
                             </span>
                           </span>
@@ -1338,7 +1453,7 @@ export function BangladeshCoverageMap({
                   <p className="mt-3 text-sm font-medium text-[#F6F2E8]">
                     No district or upazila matches that search
                   </p>
-                  <p className="mt-1 text-xs text-[#F6F2E8]/55">
+                  <p className="mt-1 text-xs font-medium text-[#F6F2E8]/55">
                     Try another spelling or clear the division filter.
                   </p>
                   <button
@@ -1437,7 +1552,7 @@ export function BangladeshCoverageMap({
                               />
                               {area.name}
                             </p>
-                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#F6F2E8]/60">
+                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed font-medium text-[#F6F2E8]/60">
                               {area.description}
                             </p>
                           </li>
@@ -1446,7 +1561,7 @@ export function BangladeshCoverageMap({
                     </div>
                   ) : (
                     <div className="mt-6 rounded-2xl border border-dashed border-[#F6F2E8]/15 p-4">
-                      <p className="text-sm leading-relaxed text-[#F6F2E8]/70">
+                      <p className="text-sm leading-relaxed font-medium text-[#F6F2E8]/70">
                         No active pickup area in {selectedDistrict.name} yet.
                         As soon as one opens, it will appear here and light up
                         on the map automatically.
@@ -1455,7 +1570,7 @@ export function BangladeshCoverageMap({
                   )}
 
                   {!areasOk ? (
-                    <p className="mt-4 text-xs text-[#F6F2E8]/55">
+                    <p className="mt-4 text-xs font-medium text-[#F6F2E8]/55">
                       Live pickup areas couldn&apos;t load right now, so every
                       district is shown as a network node only.
                     </p>
@@ -1477,7 +1592,7 @@ export function BangladeshCoverageMap({
                         ))}
                       </ul>
                     ) : (
-                      <p className="mt-2 text-xs text-[#F6F2E8]/50">
+                      <p className="mt-2 text-xs font-medium text-[#F6F2E8]/50">
                         Upazila list coming soon for this district.
                       </p>
                     )}
@@ -1492,7 +1607,7 @@ export function BangladeshCoverageMap({
                   <p className="mt-3 font-display text-xl font-semibold">
                     Pick a district
                   </p>
-                  <p className="mt-1 max-w-sm text-sm text-[#F6F2E8]/60">
+                  <p className="mt-1 max-w-sm text-sm font-medium text-[#F6F2E8]/60">
                     Choose a district from the list, search for an upazila, or
                     select a district on the map to see its active pickup areas.
                   </p>
@@ -1502,7 +1617,7 @@ export function BangladeshCoverageMap({
           </div>
         </div>
 
-        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed text-[#F6F2E8]/50">
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed font-medium text-[#F6F2E8]/50">
           <span>
             Map is stylised and not to scale. Active pickup areas come from the
             current service-area catalog.

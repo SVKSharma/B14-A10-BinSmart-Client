@@ -37,7 +37,7 @@ export function HomeFaq() {
               <p className="metric text-[11px] font-medium tracking-[0.18em] text-primary uppercase">
                 Still have a question?
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-sm leading-relaxed font-medium text-muted-foreground">
                 Ask about pickups, partnerships or joining the collection
                 crew. We usually reply within one working day.
               </p>
@@ -76,7 +76,7 @@ export function HomeFaq() {
                 </summary>
                 <div
                   data-faq-panel
-                  className="px-5 pb-6 text-sm leading-relaxed text-muted-foreground sm:px-6 sm:pr-14"
+                  className="px-5 pb-6 text-sm leading-relaxed font-medium text-muted-foreground sm:px-6 sm:pr-14"
                 >
                   <p>{item.answer}</p>
                 </div>

@@ -18,6 +18,7 @@ import {
 import { getPublicCategories } from "@/lib/public-api";
 import { BrandMark } from "@/components/brand/brand-logo";
 import { FooterYear } from "@/components/public/footer-year";
+import { PublicAutoRefresh } from "@/components/public/retry-button";
 import { SocialIcon } from "@/components/public/social-icon";
 
 const footerLinkClass =
@@ -47,12 +48,15 @@ async function FooterCategoryLinks() {
 
   if (!result.ok) {
     return (
-      <p className="text-sm leading-relaxed text-[#F6F2E8]/55">
-        The category list couldn&apos;t load.{" "}
-        <Link href={getCategoryHref()} className={footerLinkClass}>
-          Browse categories
-        </Link>
-      </p>
+      <>
+        <PublicAutoRefresh />
+        <p className="text-sm leading-relaxed text-[#F6F2E8]/55">
+          The category list couldn&apos;t load.{" "}
+          <Link href={getCategoryHref()} className={footerLinkClass}>
+            Browse categories
+          </Link>
+        </p>
+      </>
     );
   }
 

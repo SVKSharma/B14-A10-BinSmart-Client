@@ -24,7 +24,7 @@ export function PublicDataError({ title, message }: PublicDataErrorProps) {
           <p className="font-display text-lg leading-tight font-semibold tracking-[-0.02em] text-foreground">
             {title}
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-1 text-sm leading-relaxed font-medium text-muted-foreground">
             {message}
           </p>
         </div>

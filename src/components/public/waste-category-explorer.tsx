@@ -123,7 +123,7 @@ function CategoryCatalog({
         <p
           role="status"
           data-category-count
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground"
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground"
         >
           <ShieldCheckIcon
             aria-hidden="true"
@@ -132,7 +132,7 @@ function CategoryCatalog({
           Showing {categories.length} active waste{" "}
           {categories.length === 1 ? "category" : "categories"}
         </p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           Open a card&apos;s details to compare examples and rates.
         </p>
       </div>
@@ -191,7 +191,7 @@ function CategoryCatalog({
                 </h3>
               </div>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2.5 text-sm leading-relaxed font-medium text-muted-foreground">
                 {category.description}
               </p>
 
@@ -227,7 +227,7 @@ function CategoryCatalog({
                   {category.acceptedExamples.map((example) => (
                     <li
                       key={example}
-                      className="flex items-start gap-2 text-sm leading-snug text-foreground/85"
+                      className="flex items-start gap-2 text-sm leading-snug font-medium text-foreground/85"
                     >
                       <CheckIcon
                         aria-hidden="true"
@@ -317,7 +317,7 @@ function CategoryCatalog({
                   </span>
                 </div>
 
-                <Dialog.Description className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <Dialog.Description className="mt-5 text-sm leading-relaxed font-medium text-muted-foreground sm:text-base">
                   {selectedCategory.description}
                 </Dialog.Description>
 
@@ -332,7 +332,7 @@ function CategoryCatalog({
                         / kg
                       </span>
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    <p className="mt-2 text-xs leading-relaxed font-medium text-muted-foreground">
                       Applied to the verified weight recorded at pickup.
                     </p>
                   </div>
@@ -340,7 +340,7 @@ function CategoryCatalog({
                     <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                       How this stream is handled
                     </p>
-                    <p className="mt-2 flex items-start gap-2 text-sm leading-snug text-foreground/85">
+                    <p className="mt-2 flex items-start gap-2 text-sm leading-snug font-medium text-foreground/85">
                       <RecycleIcon
                         aria-hidden="true"
                         className="mt-0.5 size-4 shrink-0 text-primary"
@@ -355,7 +355,7 @@ function CategoryCatalog({
                   <h3 className="font-display text-lg font-semibold tracking-[-0.025em]">
                     Accepted waste examples
                   </h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-1 text-xs font-medium text-muted-foreground">
                     Examples from the live category record. Keep this stream
                     separate from other materials.
                   </p>
@@ -366,7 +366,7 @@ function CategoryCatalog({
                     {selectedCategory.acceptedExamples.map((example) => (
                       <li
                         key={example}
-                        className="flex items-start gap-2 rounded-xl bg-background/70 px-3 py-2.5 text-sm leading-snug ring-1 ring-foreground/5"
+                        className="flex items-start gap-2 rounded-xl bg-background/70 px-3 py-2.5 text-sm leading-snug font-medium ring-1 ring-foreground/5"
                       >
                         <CheckIcon
                           aria-hidden="true"
@@ -378,7 +378,7 @@ function CategoryCatalog({
                   </ul>
                 </div>
 
-                <div className="mt-5 flex items-start gap-3 rounded-2xl border border-primary/15 bg-accent/45 p-4 text-sm leading-relaxed text-muted-foreground">
+                <div className="mt-5 flex items-start gap-3 rounded-2xl border border-primary/15 bg-accent/45 p-4 text-sm leading-relaxed font-medium text-muted-foreground">
                   <ShieldCheckIcon
                     aria-hidden="true"
                     className="mt-0.5 size-4 shrink-0 text-primary"

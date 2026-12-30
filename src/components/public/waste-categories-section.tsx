@@ -80,7 +80,7 @@ export function WasteCategoriesCatalog() {
             >
               <ShieldCheckIcon className="size-4" />
             </span>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+            <p className="text-xs leading-relaxed font-medium text-muted-foreground">
               Only active categories appear here. Paused, inactive or removed
               materials stay out of the catalog and out of every request.
             </p>

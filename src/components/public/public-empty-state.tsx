@@ -29,7 +29,7 @@ export function PublicEmptyState({
       <h3 className="mt-4 max-w-lg font-display text-xl font-semibold tracking-[-0.025em] text-balance sm:text-2xl">
         {title}
       </h3>
-      <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-2 max-w-md text-sm leading-relaxed font-medium text-muted-foreground">
         {description}
       </p>
       {action ? (

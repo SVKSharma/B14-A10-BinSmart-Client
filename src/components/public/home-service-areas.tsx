@@ -98,7 +98,7 @@ export function HomeServiceAreasSection() {
                   );
                 })}
               </div>
-              <p className="relative mt-4 text-xs leading-relaxed text-muted-foreground">
+              <p className="relative mt-4 text-xs leading-relaxed font-medium text-muted-foreground">
                 Every area listed is active and accepting pickup requests.
                 Choose your area to begin a request with it already selected.
               </p>

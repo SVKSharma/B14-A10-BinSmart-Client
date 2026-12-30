@@ -15,6 +15,10 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
   PASSWORD_TOO_SHORT: "Password must be at least 8 characters.",
   PASSWORD_TOO_LONG: "Password must be 128 characters or fewer.",
   PASSWORD_CHANGE_REQUIRED: "Change your temporary password before continuing.",
+  PASSWORD_NOT_SET:
+    "This account signs in with Google, so there's no Bin Smart password to change.",
+  CREDENTIAL_ACCOUNT_NOT_FOUND:
+    "This account signs in with Google, so there's no Bin Smart password to change.",
   PROFILE_INCOMPLETE: "Complete your profile before continuing.",
   SESSION_EXPIRED: "Your session expired. Please sign in again.",
   INVALID_TOKEN: "Your session expired. Please sign in again.",

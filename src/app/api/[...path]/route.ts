@@ -71,16 +71,29 @@ async function proxy(request: Request): Promise<Response> {
   const method = request.method.toUpperCase();
   const hasBody = method !== "GET" && method !== "HEAD";
 
-  let upstream: Response;
-  try {
-    upstream = await fetch(targetUrl, {
-      method,
-      headers: buildUpstreamHeaders(request, sourceUrl),
-      body: hasBody ? await request.arrayBuffer() : undefined,
-      redirect: "manual",
-      cache: "no-store",
-    });
-  } catch {
+  const requestInit: RequestInit = {
+    method,
+    headers: buildUpstreamHeaders(request, sourceUrl),
+    body: hasBody ? await request.arrayBuffer() : undefined,
+    redirect: "manual",
+    cache: "no-store",
+  };
+  const canRetry = method === "GET" || method === "HEAD";
+
+  let upstream: Response | null = null;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      upstream = await fetch(targetUrl, requestInit);
+      break;
+    } catch {
+      if (!canRetry || attempt === 2) break;
+      // One quick retry for idempotent reads when the upstream briefly drops
+      // a connection during a cold start; mutations are never replayed.
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+  }
+
+  if (!upstream) {
     return Response.json(
       {
         error: {
