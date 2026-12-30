@@ -218,7 +218,7 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
-                placeholder="01712 345678"
+                placeholder="+880"
                 disabled={busy}
               />
             </FormField>

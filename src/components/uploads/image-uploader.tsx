@@ -333,7 +333,7 @@ export function ImageUploader({
           variant === "avatar" ? "p-3" : "p-3",
           dragActive && "border-primary bg-accent",
           inErrorState && "border-destructive/60",
-          isLocked ? "cursor-default" : "hover:border-primary/60",
+          isLocked ? "cursor-default" : "cursor-pointer hover:border-primary/60",
         )}
         onClick={(event) => {
           if (event.target === event.currentTarget) openPicker();

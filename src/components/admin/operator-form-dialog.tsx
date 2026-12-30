@@ -299,7 +299,7 @@ function CreateOperatorContent({ onClose, onSaved }: OperatorFormContentProps) {
                 type="tel"
                 inputMode="tel"
                 autoComplete="off"
-                placeholder="01712 345678"
+                placeholder="+880"
                 disabled={pending}
               />
             </FormField>
@@ -497,7 +497,7 @@ function EditOperatorContent({
                 type="tel"
                 inputMode="tel"
                 autoComplete="off"
-                placeholder="01712 345678"
+                placeholder="+880"
                 disabled={pending}
               />
             </FormField>

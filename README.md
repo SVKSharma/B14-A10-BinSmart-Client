@@ -13,7 +13,7 @@ Request a pickup in minutes, follow every step from collection to payment, and s
 **Live Site:** <a href="https://binsmart-svk.vercel.app/" target="_blank" rel="noopener noreferrer">Open Bin Smart</a>
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-Bin%20Smart-155E43?style=for-the-badge)](https://binsmart-svk.vercel.app/)
-[![Server API](https://img.shields.io/badge/Server%20API-Health%20Check-E56B4A?style=for-the-badge)](https://binsmart-server.vercel.app/api/health)
+[![Server API](https://img.shields.io/badge/Server%20API-Live%20API-E56B4A?style=for-the-badge)](https://binsmart-server.vercel.app/)
 
 </div>
 
@@ -24,7 +24,7 @@ Request a pickup in minutes, follow every step from collection to payment, and s
 | Resource | Link |
 | --- | --- |
 | 🌐 **Live website** | [binsmart-svk.vercel.app](https://binsmart-svk.vercel.app/) |
-| ⚙️ **Live API** | [binsmart-server.vercel.app/api/health](https://binsmart-server.vercel.app/api/health) |
+| ⚙️ **Live API** | [binsmart-server.vercel.app](https://binsmart-server.vercel.app/) |
 | 💻 **Client repository** | [SVKSharma/B14-A10-BinSmart-Client](https://github.com/SVKSharma/B14-A10-BinSmart-Client) |
 | 🗄️ **Server repository** | [SVKSharma/B14-A10-BinSmart-Server](https://github.com/SVKSharma/B14-A10-BinSmart-Server) |
 
