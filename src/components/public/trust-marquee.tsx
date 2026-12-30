@@ -20,7 +20,7 @@ const ACCENT_STYLES: Record<ShowcasePartner["accent"], string> = {
 
 function PartnerCard({ partner }: { partner: ShowcasePartner }) {
   return (
-    <div className="mx-2.5 inline-flex items-center gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-foreground/10">
+    <div className="premium-card mx-2.5 inline-flex items-center gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-foreground/10">
       <span
         aria-hidden="true"
         className={cn(

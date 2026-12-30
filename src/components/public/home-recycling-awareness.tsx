@@ -108,7 +108,7 @@ export function HomeRecyclingAwareness() {
             </div>
 
             <Reveal delay={0.06} className="mt-8">
-              <div className="rounded-[2rem] border border-[#F6F2E8]/15 bg-[#0F4A35] p-5 sm:p-6">
+              <div className="premium-card premium-card-dark rounded-[2rem] border border-[#F6F2E8]/15 bg-[#0F4A35] p-5 sm:p-6">
                 <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
                   Three habits that make a difference
                 </p>
@@ -149,7 +149,7 @@ export function HomeRecyclingAwareness() {
                 return (
                   <li key={note.title} className="h-full">
                     <Reveal delay={index * 0.06} className="h-full">
-                      <article className="flex h-full flex-col rounded-[2rem] border border-[#F6F2E8]/15 bg-[#0F4A35]/85 p-5 transition-colors duration-300 hover:border-[#C9F26B]/35 motion-reduce:transition-none">
+                      <article className="premium-card premium-card-dark flex h-full flex-col rounded-[2rem] border border-[#F6F2E8]/15 bg-[#0F4A35]/85 p-5 transition-colors duration-300 hover:border-[#C9F26B]/35 motion-reduce:transition-none">
                         <div className="flex items-center justify-between gap-3">
                           <span
                             aria-hidden="true"
@@ -178,7 +178,7 @@ export function HomeRecyclingAwareness() {
             </ul>
 
             <Reveal delay={0.12}>
-              <div className="rounded-[2rem] border border-[#C9F26B]/25 bg-[#10231B] p-5 sm:p-6">
+              <div className="premium-card premium-card-dark rounded-[2rem] border border-[#C9F26B]/25 bg-[#10231B] p-5 sm:p-6">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">

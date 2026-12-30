@@ -292,7 +292,7 @@ export function ServiceAreaFinder({ areas }: { areas: PublicArea[] }) {
   }
 
   return (
-    <div className="rounded-[2.5rem] bg-card p-4 text-card-foreground ring-1 ring-foreground/10 sm:p-6">
+    <div className="premium-card premium-card--scroll rounded-[2.5rem] bg-card p-4 text-card-foreground ring-1 ring-foreground/10 sm:p-6">
       <div className="rounded-[2rem] bg-muted/45 p-4 sm:p-5">
         <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
@@ -390,7 +390,7 @@ export function ServiceAreaFinder({ areas }: { areas: PublicArea[] }) {
               <li key={area.id} className="h-full">
                 <article
                   data-public-area-card={area.name}
-                  className="flex h-full flex-col rounded-[1.75rem] bg-background/65 p-5 ring-1 ring-foreground/10 transition-[box-shadow,border-color] duration-300 hover:shadow-[0_18px_40px_-32px_rgba(16,35,27,0.45)] motion-reduce:transition-none"
+                  className="premium-card premium-card--scroll flex h-full flex-col rounded-[1.75rem] bg-background/65 p-5 ring-1 ring-foreground/10 transition-[box-shadow,border-color] duration-300 motion-reduce:transition-none"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-sky/45 px-2.5 py-1 text-[11px] font-semibold text-foreground">

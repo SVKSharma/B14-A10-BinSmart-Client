@@ -165,7 +165,7 @@ function CategoryCatalog({
             key={category.id}
             data-category-card={category.slug}
             data-public-category-card={category.slug}
-            className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-card p-2.5 text-card-foreground ring-1 ring-foreground/10 transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-32px_rgba(16,35,27,0.45)] motion-reduce:transform-none motion-reduce:transition-none"
+            className="premium-card premium-card--scroll flex h-full flex-col overflow-hidden rounded-[2rem] bg-card p-2.5 text-card-foreground ring-1 ring-foreground/10 transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <div className="relative aspect-[16/9] overflow-hidden rounded-[1.55rem] bg-muted">
               <Image

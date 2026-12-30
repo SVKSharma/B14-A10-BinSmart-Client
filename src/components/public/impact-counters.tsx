@@ -49,7 +49,7 @@ export function ImpactCounters({
   return (
     <div
       data-slot="impact-wall"
-      className="relative overflow-hidden rounded-[2.5rem] bg-card p-6 text-card-foreground ring-1 ring-foreground/10 sm:p-9 lg:p-11"
+      className="premium-card relative overflow-hidden rounded-[2.5rem] bg-card p-6 text-card-foreground ring-1 ring-foreground/10 sm:p-9 lg:p-11"
     >
       <div
         aria-hidden="true"
@@ -87,7 +87,7 @@ export function ImpactCounters({
       <Reveal delay={0.05} className="relative mt-9 sm:mt-11">
         <dl className="grid gap-4 lg:grid-cols-12">
           {/* Lead metric — collected weight */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-[#10231B] p-6 text-[#F6F2E8] ring-1 ring-[#10231B] sm:p-8 lg:col-span-5 lg:min-h-72">
+          <div className="premium-card premium-card-dark relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-[#10231B] p-6 text-[#F6F2E8] ring-1 ring-[#10231B] sm:p-8 lg:col-span-5 lg:min-h-72">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-12 -bottom-14 size-48 rounded-full bg-[#C9F26B]/15 blur-2xl"
@@ -130,7 +130,7 @@ export function ImpactCounters({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
-            <div className="flex flex-col rounded-[2rem] bg-muted/45 p-5 ring-1 ring-foreground/10 sm:p-6">
+            <div className="premium-card premium-card--scroll flex flex-col rounded-[2rem] bg-muted/45 p-5 ring-1 ring-foreground/10 sm:p-6">
               <span
                 aria-hidden="true"
                 className="flex size-10 items-center justify-center rounded-xl bg-sky text-sky-foreground ring-1 ring-foreground/10"
@@ -182,7 +182,7 @@ export function ImpactCounters({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] bg-accent/70 px-5 py-3.5 ring-1 ring-foreground/10 sm:col-span-3">
+            <div className="premium-card flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] bg-accent/70 px-5 py-3.5 ring-1 ring-foreground/10 sm:col-span-3">
               <p className="text-sm text-accent-foreground">
                 <span className="metric font-semibold">
                   {impact.activePickupAreas}

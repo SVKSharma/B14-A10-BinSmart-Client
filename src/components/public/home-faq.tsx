@@ -33,7 +33,7 @@ export function HomeFaq() {
               crew — with no hidden steps.
             </p>
 
-            <div className="mt-7 rounded-[2rem] bg-card p-5 ring-1 ring-foreground/10 sm:p-6">
+            <div className="premium-card mt-7 rounded-[2rem] bg-card p-5 ring-1 ring-foreground/10 sm:p-6">
               <p className="metric text-[11px] font-medium tracking-[0.18em] text-primary uppercase">
                 Still have a question?
               </p>
@@ -60,7 +60,7 @@ export function HomeFaq() {
                 name="binsmart-home-faq"
                 open={index === 0}
                 data-faq-item={item.id}
-                className="group overflow-hidden rounded-[1.75rem] bg-card ring-1 ring-foreground/10 transition-[box-shadow,background-color] duration-300 open:ring-primary/30 open:shadow-[0_20px_45px_-34px_rgba(16,35,27,0.45)] motion-reduce:transition-none"
+                className="premium-card premium-card--scroll group overflow-hidden rounded-[1.75rem] bg-card ring-1 ring-foreground/10 transition-[box-shadow,background-color] duration-300 open:ring-primary/30 motion-reduce:transition-none"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-left outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:px-6 [&::-webkit-details-marker]:hidden">
                   <span className="font-display text-lg leading-snug font-semibold tracking-[-0.02em] text-foreground sm:text-xl">

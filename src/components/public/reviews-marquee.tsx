@@ -22,7 +22,7 @@ function ReviewCard({
   index: number;
 }) {
   return (
-    <article className="mx-3 flex w-[19rem] shrink-0 flex-col rounded-[2rem] bg-card p-6 text-card-foreground ring-1 ring-foreground/10 sm:w-[22rem]">
+    <article className="premium-card mx-3 flex w-[19rem] shrink-0 flex-col rounded-[2rem] bg-card p-6 text-card-foreground ring-1 ring-foreground/10 sm:w-[22rem]">
       <div className="flex items-start justify-between gap-3">
         <div
           className="flex items-center gap-1 text-clay"

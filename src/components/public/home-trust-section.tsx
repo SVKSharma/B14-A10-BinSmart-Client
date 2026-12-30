@@ -59,7 +59,7 @@ export function HomeTrustSection() {
               together to keep valuable materials in use.
             </p>
           </div>
-          <p className="inline-flex max-w-xs shrink-0 items-start gap-2.5 rounded-2xl bg-card p-3.5 text-xs leading-relaxed text-muted-foreground ring-1 ring-foreground/10">
+          <p className="premium-card inline-flex max-w-xs shrink-0 items-start gap-2.5 rounded-2xl bg-card p-3.5 text-xs leading-relaxed text-muted-foreground ring-1 ring-foreground/10">
             <HandshakeIcon
               aria-hidden="true"
               className="mt-0.5 size-4 shrink-0 text-primary"

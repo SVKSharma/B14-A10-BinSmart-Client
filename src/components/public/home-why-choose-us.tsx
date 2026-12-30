@@ -64,16 +64,20 @@ type Benefit = (typeof BENEFITS)[number];
 function BenefitCard({
   benefit,
   className,
+  active,
 }: {
   benefit: Benefit;
   className?: string;
+  active?: boolean;
 }) {
   const Icon = benefit.icon;
 
   return (
     <article
+      data-active={active ? "true" : undefined}
       className={cn(
-        "group flex h-full flex-col rounded-[2rem] bg-card p-5 text-card-foreground ring-1 ring-foreground/10 transition-[box-shadow,border-color] duration-300 hover:shadow-[0_24px_50px_-36px_rgba(16,35,27,0.45)] sm:p-6 lg:p-7",
+        "premium-card group flex h-full flex-col rounded-[2rem] bg-card p-5 text-card-foreground ring-1 ring-foreground/10 transition-[box-shadow,border-color] duration-300 sm:p-6 lg:p-7",
+        active && "ring-primary/45",
         className,
       )}
     >
@@ -143,7 +147,12 @@ function WheelCard({
       style={{ transform, opacity, zIndex }}
       className="absolute inset-0 will-change-transform"
     >
-      <BenefitCard benefit={benefit} />
+      <span
+        aria-hidden="true"
+        className="why-wheel-glow"
+        data-visible={active ? "true" : "false"}
+      />
+      <BenefitCard benefit={benefit} active={active} />
     </motion.li>
   );
 }
@@ -184,8 +193,9 @@ function BenefitsWheel() {
       <div className="sticky top-20 flex h-[calc(100dvh-6rem)] items-center justify-center lg:top-24 lg:h-[calc(100dvh-7.5rem)]">
         <div className="why-wheel-stage flex w-full flex-col items-center gap-4">
           <div className="relative flex h-[44rem] w-full max-w-[34rem] items-center justify-center">
+            <span aria-hidden="true" className="why-wheel-ambient" />
             <div
-              className="w-full"
+              className="relative z-10 w-full"
               style={{ perspective: `${WHEEL_PERSPECTIVE}px` }}
             >
               <ul

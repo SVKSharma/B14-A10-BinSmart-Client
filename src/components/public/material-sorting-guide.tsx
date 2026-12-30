@@ -327,7 +327,7 @@ function DeckCard({
       <motion.article
         style={{ y, scale, backgroundColor: theme.bg, color: theme.text }}
         aria-labelledby={`guide-card-title-${item.id}`}
-        className="relative overflow-hidden rounded-[2rem] p-4 shadow-[0_24px_50px_-32px_rgba(16,35,27,0.6)] ring-1 ring-black/10 sm:rounded-[2.25rem] sm:p-7 lg:rounded-[2.5rem] lg:p-8"
+        className="premium-card relative overflow-hidden rounded-[2rem] p-4 ring-1 ring-black/10 sm:rounded-[2.25rem] sm:p-7 lg:rounded-[2.5rem] lg:p-8"
       >
         <div
           aria-hidden="true"

@@ -55,7 +55,7 @@ export function HomeServiceAreasSection() {
             className="lg:col-span-7"
           />
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[2rem] bg-card p-4 text-card-foreground ring-1 ring-foreground/10 sm:p-5">
+            <div className="premium-card relative overflow-hidden rounded-[2rem] bg-card p-4 text-card-foreground ring-1 ring-foreground/10 sm:p-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-12 -right-10 size-36 rounded-full border-[18px] border-primary/8"

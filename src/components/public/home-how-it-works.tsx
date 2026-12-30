@@ -635,15 +635,15 @@ function TruckScene({
       {/* waypoint labels sit below the road and never collide with the truck */}
       <g
         fontFamily="var(--font-geist-mono), monospace"
-        fontSize="10"
-        fontWeight="500"
-        letterSpacing="0.12em"
+        fontSize="20"
+        fontWeight="700"
+        letterSpacing="0.05em"
         fill={PAPER}
-        opacity="0.72"
+        opacity="0.95"
         textAnchor="middle"
       >
         {["HOME", "APPROVE", "COLLECT", "PAY", "RECYCLE"].map((label, index) => (
-          <text key={label} x={STOP_X[index]} y="590">
+          <text key={label} x={STOP_X[index]} y="592">
             {label}
           </text>
         ))}
@@ -829,11 +829,10 @@ function MobileRoute() {
                     y: active ? -1 : 0,
                   }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  data-active={active ? "true" : "false"}
                   className={cn(
-                    "relative z-10 min-w-0 overflow-hidden rounded-[1.75rem] bg-card text-card-foreground ring-1 transition-[box-shadow,ring-color] duration-500",
-                    active
-                      ? "shadow-[0_24px_50px_-28px_rgba(16,35,27,0.58),0_0_34px_-2px_rgba(201,242,107,0.5)] ring-primary/45"
-                      : "shadow-[0_18px_40px_-34px_rgba(16,35,27,0.5)] ring-foreground/10",
+                    "premium-card relative z-10 min-w-0 overflow-hidden rounded-[1.75rem] bg-card text-card-foreground ring-1 transition-[box-shadow,ring-color] duration-500",
+                    active ? "ring-primary/45" : "ring-foreground/10",
                   )}
                 >
                   <div className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_8rem] sm:gap-x-4 sm:p-5">
@@ -982,7 +981,7 @@ export function HomeHowItWorks() {
                   </div>
 
                   <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 border-t border-[#F6F2E8]/10 bg-[#10231B]/80 px-7 py-4 backdrop-blur-xs">
-                    <p className="metric text-[10px] tracking-[0.16em] text-[#F6F2E8]/60 uppercase">
+                    <p className="metric text-[11px] font-semibold tracking-[0.14em] text-[#F6F2E8]/80 uppercase">
                       Scroll to follow the route
                     </p>
                     <div className="flex items-center gap-1.5">
@@ -1022,9 +1021,9 @@ export function HomeHowItWorks() {
                           data-how-step={step.number}
                           data-active={active ? "true" : "false"}
                           className={cn(
-                            "relative z-10 flex items-center gap-4 rounded-[1.5rem] px-5 py-4 ring-1 transition-[background-color,color,box-shadow,transform,opacity] duration-300",
+                            "premium-card relative z-10 flex items-center gap-4 rounded-[1.5rem] px-5 py-4 ring-1 transition-[background-color,color,box-shadow,transform,opacity] duration-300",
                             active
-                              ? "how-card-float bg-card text-card-foreground shadow-[0_26px_55px_-26px_rgba(16,35,27,0.6),0_0_38px_-2px_rgba(201,242,107,0.52)] ring-primary/50"
+                              ? "how-card-float bg-card text-card-foreground ring-primary/50"
                               : "bg-card/55 text-foreground opacity-70 ring-foreground/10",
                           )}
                         >
@@ -1075,7 +1074,7 @@ export function HomeHowItWorks() {
       )}
 
       <div className="mx-auto mt-8 w-full max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col gap-4 rounded-[2rem] bg-card p-5 ring-1 ring-foreground/10 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="premium-card premium-card--scroll flex flex-col gap-4 rounded-[2rem] bg-card p-5 ring-1 ring-foreground/10 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <p className="flex max-w-2xl items-start gap-2 text-xs leading-relaxed text-muted-foreground">
             <span
               aria-hidden="true"
@@ -1110,7 +1109,7 @@ function TimelineSteps({ className }: { className?: string }) {
         <li key={step.number} className="h-full">
           <article
             data-how-step={step.number}
-            className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-card p-4 text-card-foreground ring-1 ring-foreground/10 sm:p-5"
+            className="premium-card premium-card--scroll relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-card p-4 text-card-foreground ring-1 ring-foreground/10 sm:p-5"
           >
             <div className="flex items-center justify-between gap-2 px-1 pt-1 pb-3">
               <span className="metric text-[11px] font-medium tracking-[0.18em] text-primary uppercase">

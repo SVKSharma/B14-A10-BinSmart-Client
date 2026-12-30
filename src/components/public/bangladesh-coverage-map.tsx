@@ -909,7 +909,7 @@ export function BangladeshCoverageMap({
 
       {reduceMotion ? (
         <div className="relative mx-auto mt-8 w-full max-w-7xl px-5 sm:px-8">
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-4 sm:p-6">
+          <div className="premium-card premium-card-dark relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-4 sm:p-6">
             <div className="mx-auto aspect-square w-full max-w-xl">
               <MapCanvas animate={false} breathing={false} {...mapProps} />
             </div>
@@ -942,7 +942,7 @@ export function BangladeshCoverageMap({
             <div className="sticky top-24 mx-auto h-[calc(100dvh-7.5rem)] min-h-[540px] w-full max-w-7xl px-8">
               <div className="grid h-full grid-cols-12 gap-6">
                 {/* Left editorial rail */}
-                <div className="col-span-4 flex flex-col justify-between rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#0F251D]/70 p-7">
+                <div className="premium-card premium-card-dark col-span-4 flex flex-col justify-between rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#0F251D]/70 p-7">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
@@ -1093,7 +1093,7 @@ export function BangladeshCoverageMap({
 
           {/* Mobile / tablet map */}
           <div className="relative mx-auto mt-8 w-full max-w-7xl px-5 sm:px-8 lg:hidden">
-            <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-3 sm:p-5">
+            <div className="premium-card premium-card-dark relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-3 sm:p-5">
               <div className="mx-auto aspect-square w-full max-w-xl">
                 <MapCanvas animate breathing={inView} {...mapProps} />
               </div>
@@ -1125,7 +1125,7 @@ export function BangladeshCoverageMap({
 
       {/* Interactive district & upazila explorer */}
       <div className="relative mx-auto mt-8 w-full max-w-7xl px-5 sm:mt-10 sm:px-8">
-        <div className="overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#0F251D]/75">
+        <div className="premium-card premium-card-dark overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#0F251D]/75">
           <div className="flex flex-col gap-5 border-b border-[#F6F2E8]/10 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">

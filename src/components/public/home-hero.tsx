@@ -157,7 +157,7 @@ export function HomeHero() {
               aria-hidden="true"
               className="absolute -inset-2 rounded-[2.75rem] border border-dashed border-primary/30 sm:-inset-3 sm:rounded-[3rem]"
             />
-            <div className="relative overflow-hidden rounded-[2.5rem] bg-[#10231B] shadow-[0_30px_70px_-38px_rgba(16,35,27,0.7)] ring-1 ring-foreground/10">
+            <div className="premium-card premium-card-dark relative overflow-hidden rounded-[2.5rem] bg-[#10231B] ring-1 ring-foreground/10">
               <div className="relative aspect-[4/5] w-full sm:aspect-[6/5] lg:aspect-[4/5]">
                 <HeroCollectionLoop />
               </div>
