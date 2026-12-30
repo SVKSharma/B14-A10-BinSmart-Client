@@ -67,7 +67,7 @@ export function BrandLogo({
       {showWordmark ? (
         <span
           className={cn(
-            "block translate-y-[0.035em] font-display text-[1.375rem] leading-none font-semibold tracking-[-0.035em]",
+            "block translate-y-[0.035em] font-display text-[1.375rem] leading-none font-bold tracking-[-0.04em]",
             wordmarkClassName,
           )}
         >

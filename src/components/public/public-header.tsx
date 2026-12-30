@@ -103,7 +103,7 @@ function DesktopNavLink({ link }: { link: PublicNavLink }) {
       href={link.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none",
+        "relative inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-sm font-semibold tracking-[-0.01em] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none",
         active
           ? "bg-accent text-accent-foreground"
           : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -150,7 +150,7 @@ function ProfileMenu({
           role={role}
           className="size-8 ring-0 ring-offset-0"
         />
-        <span className="hidden max-w-28 truncate text-sm font-medium xl:inline">
+        <span className="hidden max-w-28 truncate text-sm font-semibold tracking-[-0.01em] xl:inline">
           {user.name}
         </span>
         <ChevronDownIcon
@@ -304,7 +304,7 @@ export function PublicHeader() {
                   data-slot="public-dashboard-link"
                   className={cn(
                     buttonVariants({ variant: "secondary", size: "default" }),
-                    "px-4",
+                    "px-4 font-semibold",
                   )}
                 >
                   <LayoutDashboardIcon aria-hidden="true" />
@@ -324,7 +324,7 @@ export function PublicHeader() {
                   href="/login"
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "default" }),
-                    "px-4",
+                    "px-4 font-semibold",
                   )}
                 >
                   <LogInIcon aria-hidden="true" />
@@ -334,7 +334,7 @@ export function PublicHeader() {
                   href="/register"
                   className={cn(
                     buttonVariants({ size: "default" }),
-                    "px-4",
+                    "px-4 font-semibold",
                   )}
                 >
                   <UserPlusIcon aria-hidden="true" />
@@ -383,7 +383,7 @@ export function PublicHeader() {
             >
               <span className="inline-flex items-center gap-2.5">
                 <BrandMark className="size-9" />
-                <span className="font-display text-[1.25rem] leading-none font-semibold tracking-[-0.035em]">
+                <span className="font-display text-[1.25rem] leading-none font-bold tracking-[-0.04em]">
                   Bin <span className="text-primary">Smart</span>
                 </span>
               </span>
@@ -415,7 +415,7 @@ export function PublicHeader() {
                     onClick={() => setMobileOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex h-12 items-center gap-3 rounded-2xl px-4 text-base font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                      "flex h-12 items-center gap-3 rounded-2xl px-4 text-base font-semibold tracking-[-0.01em] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       active
                         ? "bg-accent text-accent-foreground"
                         : "text-foreground hover:bg-muted",
@@ -490,7 +490,7 @@ export function PublicHeader() {
                       onClick={() => setMobileOpen(false)}
                       className={cn(
                         buttonVariants({ size: "default" }),
-                        "w-full justify-between",
+                        "w-full justify-between font-semibold",
                       )}
                     >
                       Dashboard
@@ -501,7 +501,7 @@ export function PublicHeader() {
                       onClick={() => setMobileOpen(false)}
                       className={cn(
                         buttonVariants({ variant: "outline", size: "default" }),
-                        "w-full justify-between",
+                        "w-full justify-between font-semibold",
                       )}
                     >
                       Profile
@@ -512,7 +512,7 @@ export function PublicHeader() {
                       onClick={() => setMobileOpen(false)}
                       className={cn(
                         buttonVariants({ variant: "outline", size: "default" }),
-                        "w-full justify-between",
+                        "w-full justify-between font-semibold",
                       )}
                     >
                       Notifications
@@ -521,7 +521,7 @@ export function PublicHeader() {
                     <Button
                       type="button"
                       variant="outline"
-                      className="w-full"
+                      className="w-full font-semibold"
                       loading={signingOut}
                       onClick={() => void handleSignOut()}
                     >
@@ -537,7 +537,7 @@ export function PublicHeader() {
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       buttonVariants({ size: "default" }),
-                      "w-full",
+                      "w-full font-semibold",
                     )}
                   >
                     <LogInIcon aria-hidden="true" />
@@ -548,7 +548,7 @@ export function PublicHeader() {
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       buttonVariants({ variant: "outline", size: "default" }),
-                      "w-full",
+                      "w-full font-semibold",
                     )}
                   >
                     <UserPlusIcon aria-hidden="true" />

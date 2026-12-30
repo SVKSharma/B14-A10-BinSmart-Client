@@ -154,9 +154,134 @@ const STEPS = [
   },
 ] as const;
 
+const GROUND_Y = 516;
+const STOP_X = [112, 254, 396, 538, 680] as const;
 const ROAD_PATH =
-  "M 60 252 C 200 240, 300 264, 430 252 S 620 242, 745 252";
-const STOP_X = [60, 232, 400, 568, 738] as const;
+  "M 94 518 C 200 502, 304 532, 426 516 S 616 502, 702 516";
+
+const FAR_BUILDINGS = [
+  { x: 4, w: 34, top: 292 },
+  { x: 44, w: 26, top: 226 },
+  { x: 76, w: 42, top: 262 },
+  { x: 124, w: 32, top: 196 },
+  { x: 162, w: 46, top: 244 },
+  { x: 214, w: 30, top: 172 },
+  { x: 250, w: 42, top: 232 },
+  { x: 298, w: 52, top: 268 },
+  { x: 356, w: 30, top: 204 },
+  { x: 392, w: 40, top: 248 },
+  { x: 438, w: 32, top: 180 },
+  { x: 476, w: 46, top: 236 },
+  { x: 528, w: 30, top: 194 },
+  { x: 564, w: 42, top: 260 },
+  { x: 612, w: 32, top: 214 },
+  { x: 650, w: 46, top: 250 },
+  { x: 702, w: 26, top: 198 },
+  { x: 734, w: 30, top: 232 },
+  { x: 770, w: 26, top: 276 },
+] as const;
+
+const MID_BUILDINGS = [
+  { x: 22, w: 44, top: 334, fill: "#1D4738" },
+  { x: 72, w: 34, top: 298, fill: "#234F3E", tank: true },
+  { x: 112, w: 46, top: 352, fill: "#1B4435", shop: true },
+  { x: 238, w: 38, top: 312, fill: "#214D3C" },
+  { x: 282, w: 56, top: 344, fill: "#1C4737", roofGarden: true },
+  { x: 348, w: 34, top: 286, fill: "#255443", antenna: true },
+  { x: 548, w: 42, top: 322, fill: "#1F4B3A" },
+  { x: 598, w: 48, top: 350, fill: "#234F3F", tank: true },
+  { x: 654, w: 34, top: 302, fill: "#1D4738", antenna: true },
+] as const;
+
+const TREES = [
+  { x: 154, scale: 1 },
+  { x: 222, scale: 0.82 },
+  { x: 512, scale: 0.9 },
+  { x: 548, scale: 0.72 },
+  { x: 786, scale: 0.86 },
+] as const;
+
+function BuildingWindows({
+  x,
+  top,
+  width,
+  height,
+  columns = 2,
+  padX = 8,
+  padTop = 12,
+  rowGap = 18,
+  cellW = 5,
+  cellH = 7,
+  fill = LIME,
+  opacity = 0.55,
+  seed = 0,
+}: {
+  x: number;
+  top: number;
+  width: number;
+  height: number;
+  columns?: number;
+  padX?: number;
+  padTop?: number;
+  rowGap?: number;
+  cellW?: number;
+  cellH?: number;
+  fill?: string;
+  opacity?: number;
+  seed?: number;
+}) {
+  const rows = Math.max(
+    1,
+    Math.min(7, Math.floor((height - padTop - 12) / rowGap)),
+  );
+  const windows: ReactNode[] = [];
+
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < columns; col++) {
+      const wx =
+        columns === 1
+          ? x + (width - cellW) / 2
+          : x + padX + col * ((width - padX * 2 - cellW) / (columns - 1));
+      const wy = top + padTop + row * rowGap;
+      const lit = (row * 3 + col * 5 + seed) % 7 === 0;
+
+      windows.push(
+        <rect
+          key={`${row}-${col}`}
+          x={wx}
+          y={wy}
+          width={cellW}
+          height={cellH}
+          rx="1"
+          fill={fill}
+          opacity={lit ? opacity : opacity * 0.55}
+          className={lit ? "track-window-blink" : undefined}
+          style={
+            lit
+              ? { animationDelay: `${((row + col + seed) % 5) * 0.65}s` }
+              : undefined
+          }
+        />,
+      );
+    }
+  }
+
+  return <>{windows}</>;
+}
+
+function Tree({ x, scale }: { x: number; scale: number }) {
+  return (
+    <g transform={`translate(${x} ${GROUND_Y}) scale(${scale})`}>
+      <g className="track-tree-sway">
+        <rect x="-2.5" y="-22" width="5" height="24" rx="2.5" fill="#2B5B47" />
+        <circle cx="0" cy="-30" r="15" fill="#1E5A41" />
+        <circle cx="-11" cy="-21" r="10" fill="#1B4D39" />
+        <circle cx="11" cy="-20" r="10" fill="#236349" />
+        <circle cx="-4" cy="-33" r="5" fill="#C9F26B" opacity="0.28" />
+      </g>
+    </g>
+  );
+}
 
 function TruckScene({
   progress,
@@ -165,59 +290,339 @@ function TruckScene({
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   activeStep: number;
 }) {
-  const truckX = useTransform(progress, [0, 1], [0, 600]);
+  const truckX = useTransform(
+    progress,
+    [0, 0.25, 0.5, 0.75, 1],
+    [57, 199, 341, 483, 625],
+  );
   const truckY = useTransform(
     progress,
     [0, 0.25, 0.5, 0.75, 1],
-    [0, -3, 2, -4, 0],
+    [0, -2.4, 1.2, -2, 0],
   );
 
   return (
     <svg
-      viewBox="0 0 800 360"
+      viewBox="0 0 800 660"
       role="img"
-      aria-label="A Bin Smart collection truck travelling along a route from a household through approval and collection to a recycling centre."
+      aria-label="A Bin Smart collection truck travelling along a route through a busy neighbourhood from a household through approval and collection to a recycling centre."
       className="h-full w-full"
     >
       <defs>
         <radialGradient id="truck-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={LIME} stopOpacity="0.35" />
+          <stop offset="0%" stopColor={LIME} stopOpacity="0.4" />
           <stop offset="100%" stopColor={LIME} stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="track-horizon" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1C4938" stopOpacity="0" />
+          <stop offset="100%" stopColor="#1C4938" stopOpacity="0.55" />
+        </linearGradient>
+        <filter id="truck-shadow" x="-25%" y="-25%" width="160%" height="170%">
+          <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#07130F" floodOpacity="0.6" />
+        </filter>
       </defs>
 
-      {/* skyline */}
-      <g opacity="0.32" fill={PAPER}>
-        <rect x="42" y="128" width="34" height="72" rx="4" />
-        <rect x="86" y="108" width="26" height="92" rx="4" />
-        <rect x="122" y="142" width="40" height="58" rx="4" />
-        <rect x="590" y="122" width="38" height="78" rx="4" />
-        <rect x="640" y="96" width="30" height="104" rx="4" />
-        <rect x="682" y="136" width="44" height="64" rx="4" />
-      </g>
-      <g opacity="0.5" fill={LIME}>
-        <rect x="52" y="142" width="5" height="6" rx="1" />
-        <rect x="64" y="142" width="5" height="6" rx="1" />
-        <rect x="94" y="124" width="5" height="6" rx="1" />
-        <rect x="104" y="140" width="5" height="6" rx="1" />
-        <rect x="602" y="138" width="5" height="6" rx="1" />
-        <rect x="650" y="112" width="5" height="6" rx="1" />
-        <rect x="662" y="130" width="5" height="6" rx="1" />
-        <rect x="696" y="150" width="5" height="6" rx="1" />
+      {/* horizon wash */}
+      <rect x="0" y="290" width="800" height="226" fill="url(#track-horizon)" />
+      <ellipse cx="420" cy="474" rx="430" ry="170" fill={LIME} opacity="0.045" />
+
+      {/* drifting clouds */}
+      <g fill={PAPER}>
+        <g transform="translate(96 110)" opacity="0.1">
+          <g className="track-cloud-drift track-cloud-slow">
+            <rect x="0" y="8" width="82" height="12" rx="6" />
+            <circle cx="22" cy="6" r="13" />
+            <circle cx="46" cy="0" r="18" />
+            <circle cx="68" cy="7" r="11" />
+          </g>
+        </g>
+        <g transform="translate(348 92)" opacity="0.08">
+          <g className="track-cloud-drift track-cloud-mid">
+            <rect x="0" y="6" width="66" height="10" rx="5" />
+            <circle cx="18" cy="5" r="11" />
+            <circle cx="38" cy="0" r="15" />
+            <circle cx="54" cy="5" r="9" />
+          </g>
+        </g>
+        <g transform="translate(592 128)" opacity="0.09">
+          <g className="track-cloud-drift track-cloud-fast">
+            <rect x="0" y="7" width="74" height="11" rx="5.5" />
+            <circle cx="19" cy="5" r="12" />
+            <circle cx="42" cy="0" r="16" />
+            <circle cx="61" cy="6" r="10" />
+          </g>
+        </g>
       </g>
 
-      {/* waypoint labels */}
-      <g fontFamily="var(--font-geist-mono), monospace" fontSize="9" fill={PAPER} opacity="0.7">
-        <text x="46" y="300">HOME</text>
-        <text x="208" y="300">APPROVE</text>
-        <text x="376" y="300">COLLECT</text>
-        <text x="548" y="300">PAY</text>
-        <text x="702" y="300">RECYCLE</text>
+      {/* birds */}
+      <g fill="none" stroke={PAPER} strokeWidth="1.6" strokeLinecap="round" opacity="0.45">
+        <g transform="translate(268 126)">
+          <g className="track-bird">
+            <path d="M0 0q4-5 8 0q4-5 8 0" />
+          </g>
+        </g>
+        <g transform="translate(486 152)">
+          <g className="track-bird track-bird-delayed">
+            <path d="M0 0q3.5-4 7 0q3.5-4 7 0" />
+          </g>
+        </g>
+        <g transform="translate(548 118)">
+          <g className="track-bird track-bird-late">
+            <path d="M0 0q3-3.4 6 0q3-3.4 6 0" />
+          </g>
+        </g>
       </g>
 
-      {/* road base + lime progress */}
-      <path d={ROAD_PATH} fill="none" stroke={PAPER} strokeOpacity="0.16" strokeWidth="26" strokeLinecap="round" />
-      <path d={ROAD_PATH} fill="none" stroke={PAPER} strokeOpacity="0.4" strokeWidth="2" strokeDasharray="4 12" strokeLinecap="round" />
+      {/* distant skyline */}
+      <g>
+        {FAR_BUILDINGS.map((building, index) => {
+          const height = GROUND_Y - building.top;
+          const columns = building.w >= 40 ? 3 : 2;
+          const fill =
+            index % 3 === 0
+              ? "#1B4235"
+              : index % 3 === 1
+                ? "#193D31"
+                : "#1D4537";
+          return (
+            <g key={building.x}>
+              <rect
+                x={building.x}
+                y={building.top}
+                width={building.w}
+                height={height}
+                rx="3"
+                fill={fill}
+              />
+              {index % 4 === 1 ? (
+                <path
+                  d={`M ${building.x + building.w / 2} ${building.top} v -16`}
+                  stroke="#2A5945"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              ) : null}
+              <BuildingWindows
+                x={building.x}
+                top={building.top}
+                width={building.w}
+                height={height}
+                columns={columns}
+                padX={7}
+                padTop={10}
+                rowGap={17}
+                cellW={4}
+                cellH={6}
+                opacity={0.36}
+                seed={index}
+              />
+            </g>
+          );
+        })}
+      </g>
+
+      {/* middle row of neighbourhood buildings */}
+      <g>
+        {MID_BUILDINGS.map((building, index) => {
+          const height = GROUND_Y + 2 - building.top;
+          return (
+            <g key={building.x}>
+              <rect
+                x={building.x}
+                y={building.top}
+                width={building.w}
+                height={height}
+                rx="3"
+                fill={building.fill}
+                stroke={PAPER}
+                strokeOpacity="0.1"
+                strokeWidth="1"
+              />
+              {"tank" in building && building.tank ? (
+                <g>
+                  <rect
+                    x={building.x + 9}
+                    y={building.top - 15}
+                    width="16"
+                    height="11"
+                    rx="3"
+                    fill={FOREST}
+                    stroke={PAPER}
+                    strokeOpacity="0.35"
+                    strokeWidth="1.2"
+                  />
+                  <path
+                    d={`M ${building.x + 12} ${building.top - 4} v 4 M ${building.x + 22} ${building.top - 4} v 4`}
+                    stroke={PAPER}
+                    strokeOpacity="0.35"
+                    strokeWidth="1.2"
+                  />
+                </g>
+              ) : null}
+              {"shop" in building && building.shop ? (
+                <g>
+                  <rect
+                    x={building.x - 3}
+                    y={building.top + 28}
+                    width={building.w + 6}
+                    height="7"
+                    rx="2"
+                    fill={LIME}
+                    opacity="0.72"
+                  />
+                  <path
+                    d={`M ${building.x + 3} ${building.top + 28} l 5 7 M ${building.x + 13} ${building.top + 28} l 5 7 M ${building.x + 23} ${building.top + 28} l 5 7`}
+                    stroke={INK}
+                    strokeOpacity="0.35"
+                    strokeWidth="1.4"
+                  />
+                </g>
+              ) : null}
+              {"roofGarden" in building && building.roofGarden ? (
+                <g>
+                  <rect
+                    x={building.x + 6}
+                    y={building.top - 5}
+                    width={building.w - 12}
+                    height="6"
+                    rx="3"
+                    fill="#2A6A4F"
+                  />
+                  <circle cx={building.x + 16} cy={building.top - 8} r="6" fill="#2F7555" />
+                  <circle cx={building.x + 30} cy={building.top - 10} r="7" fill="#28684D" />
+                  <circle cx={building.x + 44} cy={building.top - 7} r="5" fill="#2F7555" />
+                </g>
+              ) : null}
+              {"antenna" in building && building.antenna ? (
+                <g>
+                  <path
+                    d={`M ${building.x + building.w / 2} ${building.top} v -20`}
+                    stroke={PAPER}
+                    strokeOpacity="0.35"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx={building.x + building.w / 2}
+                    cy={building.top - 21}
+                    r="2.6"
+                    fill={CLAY}
+                    className="track-beacon"
+                  />
+                </g>
+              ) : null}
+              <BuildingWindows
+                x={building.x}
+                top={building.top + (("shop" in building && building.shop) ? 8 : 0)}
+                width={building.w}
+                height={height}
+                columns={building.w >= 44 ? 3 : 2}
+                padX={7}
+                padTop={12}
+                rowGap={18}
+                cellW={5}
+                cellH={7}
+                opacity={0.72}
+                seed={index + 3}
+              />
+            </g>
+          );
+        })}
+      </g>
+
+      {/* trees and street lamps */}
+      {TREES.map((tree) => (
+        <Tree key={tree.x} x={tree.x} scale={tree.scale} />
+      ))}
+      {[196, 452, 598].map((x) => (
+        <g key={x} transform={`translate(${x} ${GROUND_Y})`}>
+          <path d="M0 0v-56q0-10 10-10h6" fill="none" stroke="#2A5945" strokeWidth="2.4" strokeLinecap="round" />
+          <rect x="13" y="-69" width="10" height="5" rx="2.5" fill={LIME} opacity="0.85" />
+          <circle cx="18" cy="-66" r="12" fill={LIME} opacity="0.09" />
+        </g>
+      ))}
+
+      {/* origin house */}
+      <g transform="translate(8 438)">
+        <ellipse cx="25" cy="77" rx="30" ry="4" fill="#07130F" opacity="0.45" />
+        <path
+          d="M0 44 L24 14 L48 44 Z"
+          fill="#2E7D93"
+          stroke={PAPER}
+          strokeOpacity="0.45"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <rect
+          x="6"
+          y="44"
+          width="36"
+          height="32"
+          rx="3"
+          fill={PAPER}
+          stroke={PAPER}
+          strokeOpacity="0.35"
+          strokeWidth="1.5"
+        />
+        <rect x="21" y="56" width="9" height="20" rx="2" fill={INK} />
+        <rect x="10" y="51" width="7" height="7" rx="1" fill={LIME} />
+        <rect x="32" y="51" width="7" height="7" rx="1" fill={LIME} opacity="0.7" />
+        <rect x="1" y="10" width="7" height="16" rx="2" fill={FOREST} stroke={PAPER} strokeOpacity="0.35" strokeWidth="1.2" />
+      </g>
+
+      {/* destination recycling centre */}
+      <g transform="translate(716 436)">
+        <circle cx="29" cy="38" r="48" fill="url(#truck-glow)" />
+        <ellipse cx="29" cy="79" rx="38" ry="5" fill="#07130F" opacity="0.45" />
+        <path
+          d="M2 52 L29 14 L56 52 Z"
+          fill="#1E5A41"
+          stroke={PAPER}
+          strokeOpacity="0.42"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <rect
+          x="10"
+          y="52"
+          width="38"
+          height="26"
+          rx="3"
+          fill={PAPER}
+          stroke={PAPER}
+          strokeOpacity="0.3"
+          strokeWidth="1.5"
+        />
+        <rect x="24" y="61" width="10" height="17" rx="2" fill={INK} />
+        <rect x="14" y="57" width="7" height="7" rx="1" fill={LIME} />
+        <g transform="translate(44 13)">
+          <circle cx="0" cy="0" r="11" fill={LIME} stroke={INK} strokeWidth="2.2" />
+          <g className="track-spin-slow">
+            <path d="M-6 0a6 6 0 0 1 10-4.2" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+            <path d="M6 0a6 6 0 0 1-10 4.2" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+          </g>
+        </g>
+      </g>
+
+      {/* road base, moving dashes and lime progress */}
+      <path
+        d={ROAD_PATH}
+        fill="none"
+        stroke={PAPER}
+        strokeOpacity="0.16"
+        strokeWidth="26"
+        strokeLinecap="round"
+      />
+      <path
+        d={ROAD_PATH}
+        fill="none"
+        stroke={PAPER}
+        strokeOpacity="0.4"
+        strokeWidth="2"
+        strokeDasharray="4 12"
+        strokeLinecap="round"
+        className="track-route-dash"
+      />
       <motion.path
         d={ROAD_PATH}
         fill="none"
@@ -227,6 +632,23 @@ function TruckScene({
         style={{ pathLength: progress }}
       />
 
+      {/* waypoint labels sit below the road and never collide with the truck */}
+      <g
+        fontFamily="var(--font-geist-mono), monospace"
+        fontSize="10"
+        fontWeight="500"
+        letterSpacing="0.12em"
+        fill={PAPER}
+        opacity="0.72"
+        textAnchor="middle"
+      >
+        {["HOME", "APPROVE", "COLLECT", "PAY", "RECYCLE"].map((label, index) => (
+          <text key={label} x={STOP_X[index]} y="590">
+            {label}
+          </text>
+        ))}
+      </g>
+
       {/* stop markers */}
       {STOP_X.map((x, index) => {
         const active = index === activeStep;
@@ -234,13 +656,18 @@ function TruckScene({
         return (
           <g key={x}>
             {active ? (
-              <circle cx={x} cy={252} r="18" fill={LIME} opacity="0.16">
-                <animate attributeName="r" values="12;21;12" dur="2.6s" repeatCount="indefinite" />
-              </circle>
+              <circle
+                className="track-stop-pulse"
+                cx={x}
+                cy={GROUND_Y}
+                r="16"
+                fill={LIME}
+                opacity="0.26"
+              />
             ) : null}
             <circle
               cx={x}
-              cy={252}
+              cy={GROUND_Y}
               r={active ? 10 : 7}
               fill={passed ? LIME : INK}
               stroke={active ? PAPER : passed ? INK : PAPER}
@@ -249,7 +676,7 @@ function TruckScene({
             />
             {passed ? (
               <path
-                d={`M ${x - 3} 252 l 2.4 2.6 l 4 -5.2`}
+                d={`M ${x - 3} ${GROUND_Y} l 2.4 2.6 l 4 -5.2`}
                 fill="none"
                 stroke={INK}
                 strokeWidth="2"
@@ -261,42 +688,61 @@ function TruckScene({
         );
       })}
 
-      {/* destination recycling centre */}
-      <g transform="translate(694 186)">
-        <circle cx="26" cy="36" r="42" fill="url(#truck-glow)" />
-        <path d="M2 52 L26 14 L50 52 Z" fill={FOREST} stroke={PAPER} strokeOpacity="0.45" strokeWidth="2" strokeLinejoin="round" />
-        <path d="M20 52 V34 H32 V52" fill={LIME} stroke={INK} strokeWidth="2" />
-        <path d="M36 28c5-3 9 1 11 5" fill="none" stroke={LIME} strokeWidth="2.4" strokeLinecap="round" />
-      </g>
-
-      {/* origin house */}
-      <g transform="translate(24 190)">
-        <path d="M2 40 L24 14 L46 40 Z" fill={SKY} stroke={PAPER} strokeOpacity="0.45" strokeWidth="2" strokeLinejoin="round" />
-        <rect x="8" y="40" width="32" height="30" rx="3" fill={PAPER} stroke={PAPER} strokeOpacity="0.45" strokeWidth="2" />
-        <rect x="20" y="50" width="9" height="20" rx="2" fill={INK} />
-        <rect x="10" y="8" width="7" height="16" rx="2" fill={FOREST} stroke={PAPER} strokeOpacity="0.4" strokeWidth="1.5" />
-      </g>
-
-      {/* truck */}
+      {/* collection truck */}
       <motion.g style={{ x: truckX, y: truckY }}>
-        <g transform="translate(60 180)">
-          <ellipse cx="58" cy="78" rx="58" ry="7" fill={INK} opacity="0.55" />
-          {/* cargo bin */}
-          <rect x="2" y="18" width="70" height="46" rx="8" fill={FOREST} stroke={PAPER} strokeOpacity="0.55" strokeWidth="2.2" />
-          <rect x="16" y="6" width="26" height="20" rx="5" fill={LIME} stroke={INK} strokeWidth="2.2" />
-          <path d="M22 9v14M29 9v14M36 9v14" fill="none" stroke={INK} strokeWidth="1.5" opacity="0.45" />
-          <path d="M12 44h48" stroke={PAPER} strokeOpacity="0.25" strokeWidth="2" strokeLinecap="round" />
-          {/* cab */}
-          <path d="M74 34h19l15 16v14H74Z" fill={PAPER} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M80 39h12l9 9H80Z" fill={SKY} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
-          <circle cx="108" cy="64" r="4" fill={LIME} stroke={INK} strokeWidth="1.8" />
-          {/* wheels */}
-          <circle cx="24" cy="68" r="10" fill={INK} stroke={PAPER} strokeWidth="2.6" />
-          <circle cx="24" cy="68" r="3" fill={LIME} />
-          <circle cx="92" cy="68" r="10" fill={INK} stroke={PAPER} strokeWidth="2.6" />
-          <circle cx="92" cy="68" r="3" fill={LIME} />
-          {/* motion lines */}
-          <path d="M-6 34h-8M-4 44h-11M-2 54h-6" fill="none" stroke={LIME} strokeWidth="2.4" strokeLinecap="round" opacity="0.7" />
+        <g transform="translate(0 448)">
+          <ellipse cx="55" cy="79" rx="58" ry="7" fill={INK} opacity="0.5" />
+          <g filter="url(#truck-shadow)">
+            {/* exhaust puffs */}
+            <circle cx="-4" cy="46" r="4" fill={PAPER} opacity="0.35" className="track-puff" />
+            <circle cx="-10" cy="34" r="3" fill={LIME} opacity="0.4" className="track-puff track-puff-delayed" />
+            {/* cargo bin */}
+            <rect
+              x="2"
+              y="18"
+              width="70"
+              height="46"
+              rx="8"
+              fill={FOREST}
+              stroke={PAPER}
+              strokeOpacity="0.55"
+              strokeWidth="2.2"
+            />
+            <rect x="16" y="6" width="26" height="20" rx="5" fill={LIME} stroke={INK} strokeWidth="2.2" />
+            <path d="M22 9v14M29 9v14M36 9v14" fill="none" stroke={INK} strokeWidth="1.5" opacity="0.45" />
+            <path d="M12 44h48" stroke={PAPER} strokeOpacity="0.25" strokeWidth="2" strokeLinecap="round" />
+            {/* cab */}
+            <path
+              d="M74 34h19l15 16v14H74Z"
+              fill={PAPER}
+              stroke={INK}
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M80 39h12l9 9H80Z"
+              fill={SKY}
+              stroke={INK}
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <circle cx="108" cy="64" r="4" fill={LIME} stroke={INK} strokeWidth="1.8" />
+            {/* rolling wheels */}
+            <g className="track-wheel">
+              <circle cx="24" cy="68" r="10" fill={INK} stroke={PAPER} strokeWidth="2.6" />
+              <path d="M24 60v16M16 68h16" stroke={LIME} strokeWidth="1.8" strokeLinecap="round" opacity="0.85" />
+              <circle cx="24" cy="68" r="2.6" fill={LIME} />
+            </g>
+            <g className="track-wheel">
+              <circle cx="92" cy="68" r="10" fill={INK} stroke={PAPER} strokeWidth="2.6" />
+              <path d="M92 60v16M84 68h16" stroke={LIME} strokeWidth="1.8" strokeLinecap="round" opacity="0.85" />
+              <circle cx="92" cy="68" r="2.6" fill={LIME} />
+            </g>
+            {/* motion lines */}
+            <g className="track-speed-lines" opacity="0.7">
+              <path d="M-6 34h-8M-4 44h-11M-2 54h-6" fill="none" stroke={LIME} strokeWidth="2.4" strokeLinecap="round" />
+            </g>
+          </g>
         </g>
       </motion.g>
     </svg>
@@ -366,42 +812,55 @@ function MobileRoute() {
               >
                 {passed ? <CheckIcon className="size-4" /> : step.number}
               </motion.span>
-              <motion.article
-                animate={{
-                  y: active ? -1 : 0,
-                }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              <div
                 className={cn(
-                  "min-w-0 flex-1 overflow-hidden rounded-[1.75rem] bg-card text-card-foreground ring-1 transition-[box-shadow,ring-color] duration-500",
-                  active
-                    ? "shadow-[0_22px_45px_-30px_rgba(16,35,27,0.55)] ring-primary/35"
-                    : "shadow-[0_18px_40px_-34px_rgba(16,35,27,0.5)] ring-foreground/10",
+                  "relative min-w-0 flex-1",
+                  active && "how-card-float",
                 )}
               >
-                <div className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_8rem] sm:gap-x-4 sm:p-5">
-                  <div className="min-w-0 sm:col-start-1 sm:row-start-1">
-                    <p className="metric text-[10px] font-semibold tracking-[0.16em] text-primary uppercase">
-                      {step.eyebrow}
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="how-card-glow pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-[2.2rem]"
+                  />
+                ) : null}
+                <motion.article
+                  animate={{
+                    y: active ? -1 : 0,
+                  }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className={cn(
+                    "relative z-10 min-w-0 overflow-hidden rounded-[1.75rem] bg-card text-card-foreground ring-1 transition-[box-shadow,ring-color] duration-500",
+                    active
+                      ? "shadow-[0_24px_50px_-28px_rgba(16,35,27,0.58),0_0_34px_-2px_rgba(201,242,107,0.5)] ring-primary/45"
+                      : "shadow-[0_18px_40px_-34px_rgba(16,35,27,0.5)] ring-foreground/10",
+                  )}
+                >
+                  <div className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_8rem] sm:gap-x-4 sm:p-5">
+                    <div className="min-w-0 sm:col-start-1 sm:row-start-1">
+                      <p className="metric text-[10px] font-semibold tracking-[0.16em] text-primary uppercase">
+                        {step.eyebrow}
+                      </p>
+                      <h3 className="mt-1.5 font-display text-xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
+                        {step.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground sm:col-start-1 sm:row-start-2">
+                      {step.description}
                     </p>
-                    <h3 className="mt-1.5 font-display text-xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
-                      {step.title}
-                    </h3>
+                    <motion.div
+                      animate={{
+                        scale: active ? 1.05 : 1,
+                        rotate: active ? -1.5 : 0,
+                      }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      className="w-28 max-w-full sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:w-full sm:self-center"
+                    >
+                      {step.art}
+                    </motion.div>
                   </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground sm:col-start-1 sm:row-start-2">
-                    {step.description}
-                  </p>
-                  <motion.div
-                    animate={{
-                      scale: active ? 1.05 : 1,
-                      rotate: active ? -1.5 : 0,
-                    }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-28 max-w-full sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:w-full sm:self-center"
-                  >
-                    {step.art}
-                  </motion.div>
-                </div>
-              </motion.article>
+                </motion.article>
+              </div>
             </motion.li>
           );
         })}
@@ -442,7 +901,7 @@ export function HomeHowItWorks() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const next = Math.min(4, Math.max(0, Math.floor(latest * 5)));
+    const next = Math.min(4, Math.max(0, Math.round(latest * 4)));
     setActiveStep((current) => (current === next ? current : next));
   });
 
@@ -508,7 +967,7 @@ export function HomeHowItWorks() {
                     </span>
                   </div>
 
-                  <div className="absolute inset-x-0 top-24 bottom-20">
+                  <div className="absolute inset-x-0 top-[6rem] bottom-[4.5rem]">
                     <TruckScene
                       progress={scrollYProgress}
                       activeStep={activeStep}
@@ -517,7 +976,7 @@ export function HomeHowItWorks() {
 
                   <div
                     aria-hidden="true"
-                    className="absolute right-5 bottom-16 hidden w-36 rotate-2 sm:block xl:w-44"
+                    className="absolute top-[5.75rem] right-6 hidden w-24 rotate-2 sm:block xl:w-28"
                   >
                     {current.art}
                   </div>
@@ -549,14 +1008,23 @@ export function HomeHowItWorks() {
                   {STEPS.map((step, index) => {
                     const active = index === activeStep;
                     return (
-                      <li key={step.number}>
+                      <li
+                        key={step.number}
+                        className={cn("relative", active && "z-20")}
+                      >
+                        {active ? (
+                          <span
+                            aria-hidden="true"
+                            className="how-card-glow pointer-events-none absolute -inset-x-4 -inset-y-3 rounded-[2.2rem]"
+                          />
+                        ) : null}
                         <article
                           data-how-step={step.number}
                           data-active={active ? "true" : "false"}
                           className={cn(
-                            "flex items-center gap-4 rounded-[1.5rem] px-5 py-4 ring-1 transition-[background-color,color,box-shadow,transform,opacity] duration-300",
+                            "relative z-10 flex items-center gap-4 rounded-[1.5rem] px-5 py-4 ring-1 transition-[background-color,color,box-shadow,transform,opacity] duration-300",
                             active
-                              ? "bg-card text-card-foreground shadow-[0_22px_45px_-30px_rgba(16,35,27,0.55)] ring-primary/40"
+                              ? "how-card-float bg-card text-card-foreground shadow-[0_26px_55px_-26px_rgba(16,35,27,0.6),0_0_38px_-2px_rgba(201,242,107,0.52)] ring-primary/50"
                               : "bg-card/55 text-foreground opacity-70 ring-foreground/10",
                           )}
                         >
