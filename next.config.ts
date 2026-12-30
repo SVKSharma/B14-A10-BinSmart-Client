@@ -20,6 +20,13 @@ const nextConfig: NextConfig = {
         pathname: "/**",
         search: "",
       },
+      {
+        // Google OAuth profile avatars (e.g. lh3.googleusercontent.com).
+        protocol: "https",
+        hostname: "*.googleusercontent.com",
+        port: "",
+        pathname: "/**",
+      },
     ],
   },
   turbopack: {

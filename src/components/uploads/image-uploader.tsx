@@ -358,6 +358,7 @@ export function ImageUploader({
                   src={previewSrc}
                   alt={previewAlt ?? "Profile image preview"}
                   fill
+                  unoptimized
                   sizes="96px"
                   className="object-cover"
                 />
@@ -410,6 +411,7 @@ export function ImageUploader({
                 src={previewSrc!}
                 alt={previewAlt ?? "Selected image preview"}
                 fill
+                unoptimized
                 sizes="(max-width: 640px) 100vw, 480px"
                 className="object-cover"
               />

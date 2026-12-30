@@ -364,6 +364,7 @@ function ProfileEditorContent({ user }: { user: MeUser }) {
               <Button
                 variant="outline"
                 className="w-full"
+                nativeButton={false}
                 render={<Link href="/change-password" />}
               >
                 <KeyRoundIcon aria-hidden="true" />

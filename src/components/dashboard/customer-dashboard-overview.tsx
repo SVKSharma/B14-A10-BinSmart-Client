@@ -389,6 +389,7 @@ export function CustomerDashboardOverview() {
                   <Button
                     variant="outline"
                     size="sm"
+                    nativeButton={false}
                     render={<Link href="/dashboard/requests" />}
                     data-slot="customer-dashboard-all-requests"
                   >

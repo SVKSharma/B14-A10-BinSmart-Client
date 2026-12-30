@@ -1207,11 +1207,11 @@ function SubmittedStep({
           <Button type="button" variant="outline" onClick={onStartAnother}>
             Start another request
           </Button>
-          <Button variant="outline" render={<Link href="/dashboard" />}>
+          <Button variant="outline" nativeButton={false} render={<Link href="/dashboard" />}>
             <HomeIcon aria-hidden="true" />
             Back to dashboard
           </Button>
-          <Button render={<Link href={`/dashboard/requests/${request.id}`} />}>
+          <Button nativeButton={false} render={<Link href={`/dashboard/requests/${request.id}`} />}>
             View request details
             <ArrowRightIcon aria-hidden="true" />
           </Button>
