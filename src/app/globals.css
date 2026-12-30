@@ -816,6 +816,59 @@
   }
 }
 
+/* Section 05: a calm field-note grid breaks up the landing rhythm without
+   competing with the scroll wheel. Static CSS only — no canvas over 340vh. */
+.why-choose-field {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(68% 28% at 86% 6%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--muted) 22%, transparent), transparent 26%, transparent 74%, color-mix(in srgb, var(--muted) 16%, transparent));
+}
+
+.why-choose-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, transparent 0, black 5rem, black calc(100% - 5rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 5rem, black calc(100% - 5rem), transparent 100%);
+}
+
+.why-choose-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 26% at 14% 16%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 72%),
+    radial-gradient(38% 32% at 86% 48%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 74%);
+}
+
+.dark .why-choose-field {
+  background:
+    radial-gradient(60% 26% at 88% 2%, rgba(21, 94, 67, 0.28), transparent 70%),
+    linear-gradient(180deg, #081810 0%, #07130f 44%, #081810 100%);
+}
+
+.dark .why-choose-field::before {
+  background-image:
+    linear-gradient(to right, rgba(201, 242, 107, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 242, 107, 0.065) 1px, transparent 1px);
+}
+
+.dark .why-choose-field::after {
+  background:
+    radial-gradient(46% 28% at 88% 12%, rgba(201, 242, 107, 0.08), transparent 72%),
+    radial-gradient(42% 34% at 8% 54%, rgba(33, 104, 74, 0.24), transparent 74%);
+}
+
 /* ---------- Premium card lighting ---------- */
 /* A soft inner sheen, a lime/sky halo and a light sweep that plays as cards
    scroll into view. The glow rides on Tailwind's --tw-shadow slot so existing

@@ -266,7 +266,7 @@ export function HomeWhyChooseUs() {
   return (
     <section
       aria-labelledby="home-why-title"
-      className="scroll-mt-24 py-20 sm:py-24"
+      className="why-choose-field scroll-mt-24 border-t border-border/60 py-20 sm:py-24"
     >
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
