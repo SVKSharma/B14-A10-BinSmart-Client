@@ -87,7 +87,7 @@ export function HomeRecyclingAwareness() {
           <div className="lg:col-span-5">
             <div className="max-w-xl">
               <p className="metric text-xs font-medium tracking-[0.2em] text-[#C9F26B] uppercase">
-                05 · Recycling awareness
+                09 · Recycling awareness
               </p>
               <h2
                 id="home-recycling-title"
@@ -101,6 +101,9 @@ export function HomeRecyclingAwareness() {
                 The cleanest load is the one sorted at the source. A few
                 minutes at the kitchen bin can keep a whole bag of material in
                 circulation instead of sending it to landfill.
+              </p>
+              <p className="mt-5 border-l-2 border-[#C9F26B]/70 pl-4 font-display text-lg leading-snug font-medium tracking-[-0.02em] text-[#F6F2E8] sm:text-xl">
+                The city we leave behind is the one we sort for today.
               </p>
             </div>
 
@@ -184,7 +187,12 @@ export function HomeRecyclingAwareness() {
                     </p>
                   </div>
 
-                  <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="relative mt-6">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-[1.125rem] right-5 left-5 hidden border-t border-dashed border-[#C9F26B]/30 lg:block"
+                    />
+                  <ol className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {AFTER_HANDOVER.map((step, index) => {
                       const Icon = step.icon;
                       return (
@@ -210,6 +218,7 @@ export function HomeRecyclingAwareness() {
                       );
                     })}
                   </ol>
+                  </div>
                 </div>
               </Reveal>
             </li>

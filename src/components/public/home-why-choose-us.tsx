@@ -58,7 +58,7 @@ export function HomeWhyChooseUs() {
           <div className="lg:sticky lg:top-28">
             <SectionIntro
               id="home-why-title"
-              eyebrow="03 · Why choose Bin Smart"
+              eyebrow="05 · Why choose Bin Smart"
               title={
                 <>
                   Cleaner doorsteps.{" "}

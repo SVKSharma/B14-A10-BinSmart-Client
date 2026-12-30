@@ -253,6 +253,256 @@
   }
 }
 
+/* ---------- Landing motion vocabulary (Circular City Field Notes) ---------- */
+
+/* Faint field-note grid behind the hero. */
+@utility field-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 20%, transparent 75%);
+}
+
+/* Masked line rise for the hero headline. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-delayed {
+  animation-delay: 0.1s;
+}
+
+/* Soft float for hero field tags. */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 5.5s ease-in-out infinite;
+}
+
+.animate-float-soft-delayed {
+  animation: float-soft 6.5s ease-in-out 1.2s infinite;
+}
+
+/* Slowly turning seal / badge. */
+@keyframes turn-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-turn-slow {
+  animation: turn-slow 26s linear infinite;
+}
+
+/* Coverage network: node halos breathing outward. */
+@keyframes coverage-halo {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.coverage-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coverage-halo 3.8s ease-out infinite;
+}
+
+/* A request packet travelling along a network arc (paths use pathLength=100). */
+@keyframes coverage-packet {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.coverage-packet {
+  stroke-dasharray: 6 94;
+  stroke-dashoffset: 0;
+  animation: coverage-packet 5.5s linear infinite;
+}
+
+/* Network edges quietly breathing in opacity. */
+@keyframes coverage-edge-breathe {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.68;
+  }
+}
+
+.coverage-edge-breathe {
+  animation: coverage-edge-breathe 4.8s ease-in-out infinite;
+}
+
+/* Tiny live signal dot. */
+@keyframes live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-live-ping {
+  animation: live-ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Slow progress line used by the horizontal route story on small screens. */
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-route-dash {
+  animation: route-dash 1.2s linear infinite;
+}
+
+/* Oversized footer wordmark drift. */
+@keyframes wordmark-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-wordmark-drift {
+  animation: wordmark-drift 48s linear infinite;
+}
+
+/* Closing CTA ghost glow. */
+@keyframes cta-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-cta-glow {
+  animation: cta-glow 7s ease-in-out infinite;
+}
+
+/* Native FAQ accordion details. */
+@keyframes faq-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-faq-item] summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-faq-item][open] [data-faq-icon] {
+  transform: rotate(45deg);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+[data-faq-item][open] [data-faq-panel] {
+  animation: faq-reveal 0.28s ease-out;
+}
+
+/* Pastel marker sweep on the hero headline. */
+@keyframes marker-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.hero-marker {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 58%,
+    var(--signal) 58%,
+    var(--signal) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  padding-inline: 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: marker-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.dark .hero-marker {
+  background-image: none;
+  background-color: var(--signal);
+  border-radius: 0.14em;
+  padding: 0.02em 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverage-halo,
+  .coverage-packet,
+  .coverage-edge-breathe,
+  .animate-live-ping,
+  .animate-float-soft,
+  .animate-float-soft-delayed,
+  .animate-turn-slow,
+  .animate-route-dash,
+  .animate-wordmark-drift,
+  .animate-cta-glow {
+    animation: none !important;
+  }
+
+  .coverage-halo {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

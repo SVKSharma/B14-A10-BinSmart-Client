@@ -229,6 +229,23 @@ export function PublicFooter() {
           </div>
         </div>
       </div>
+
+      {/* Oversized drifting wordmark — decorative, hidden from assistive tech. */}
+      <div
+        aria-hidden="true"
+        className="relative overflow-hidden border-t border-[#F6F2E8]/10 pt-4 select-none"
+      >
+        <div className="animate-wordmark-drift flex w-max font-display text-[21vw] leading-[0.76] font-semibold tracking-[-0.06em] text-[#F6F2E8]/[0.055] whitespace-nowrap">
+          {[0, 1].map((group) => (
+            <span key={group} className="inline-flex shrink-0 items-baseline">
+              <span>Bin Smart</span>
+              <span className="mx-[0.14em] text-[#C9F26B]/20">·</span>
+              <span>Bin Smart</span>
+              <span className="mx-[0.14em] text-[#C9F26B]/20">·</span>
+            </span>
+          ))}
+        </div>
+      </div>
     </footer>
   );
 }

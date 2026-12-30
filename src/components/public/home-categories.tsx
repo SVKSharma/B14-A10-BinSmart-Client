@@ -175,13 +175,13 @@ export function HomeCategoriesSection() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionIntro
             id="home-categories-title"
-            eyebrow="02 · Dynamic waste categories"
             title={
               <>
                 Every material has a{" "}
                 <span className="marker-highlight">next stop.</span>
               </>
             }
+            eyebrow="04 · Dynamic waste categories"
             description="These are the waste categories open for collection right now. Rates and accepted materials are live from the Bin Smart catalog."
           />
           <div className="flex shrink-0 flex-col items-start gap-3 lg:items-end">

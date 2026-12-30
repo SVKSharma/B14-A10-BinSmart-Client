@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
@@ -214,9 +214,28 @@ export function PublicHeader() {
   const { status, user, signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const authenticated = status === "authenticated" && user !== null;
   const authLoading = status === "loading";
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 24);
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   async function handleSignOut() {
     if (signingOut) return;
@@ -238,9 +257,17 @@ export function PublicHeader() {
     <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
       <header
         data-slot="public-header"
-        className="sticky top-0 z-40 border-b border-border/80 bg-background"
+        data-scrolled={scrolled ? "true" : "false"}
+        className="sticky top-0 z-40 h-16 sm:h-[4.5rem]"
       >
-        <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-5 sm:h-[4.5rem] sm:gap-4 sm:px-8">
+        <div
+          className={cn(
+            "mx-auto flex w-full items-center gap-3 px-5 transition-[max-width,margin,height,background-color,border-color,border-radius,box-shadow,backdrop-filter] duration-300 ease-out sm:gap-4 sm:px-8 motion-reduce:transition-none",
+            scrolled
+              ? "mt-2 h-14 max-w-6xl rounded-full border border-border/80 bg-background/88 shadow-[0_18px_45px_-28px_rgba(16,35,27,0.55)] backdrop-blur-xl sm:h-16"
+              : "h-full max-w-7xl rounded-none border-b border-border/80 bg-background",
+          )}
+        >
           <Link
             href="/"
             aria-label="Bin Smart home"
@@ -258,7 +285,7 @@ export function PublicHeader() {
             ))}
           </nav>
 
-          <div className="ml-auto hidden shrink-0 items-center gap-2 lg:flex">
+            <div className="ml-auto hidden shrink-0 items-center gap-2 lg:flex">
             <ThemeToggle />
 
             {authLoading ? (

@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowDownIcon,
+  BadgeCheckIcon,
   LeafIcon,
   MapPinIcon,
   RecycleIcon,
   ScaleIcon,
   ShieldCheckIcon,
+  SparklesIcon,
 } from "lucide-react";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
@@ -17,6 +20,27 @@ const HERO_CUES = [
   { icon: MapPinIcon, label: "Local Dhaka pickups" },
 ] as const;
 
+const FIELD_TAGS = [
+  {
+    label: "Verified weight",
+    icon: ScaleIcon,
+    className: "top-6 -left-4 lg:-left-9",
+    motion: "animate-float-soft",
+  },
+  {
+    label: "Rate / kg",
+    icon: SparklesIcon,
+    className: "top-1/3 -right-3 lg:-right-7",
+    motion: "animate-float-soft-delayed",
+  },
+  {
+    label: "Tracked to recycling",
+    icon: BadgeCheckIcon,
+    className: "bottom-24 -left-3 lg:-left-8",
+    motion: "animate-float-soft-delayed",
+  },
+] as const;
+
 /** Above-the-fold public hero: editorial message + local material-flow art. */
 export function HomeHero() {
   return (
@@ -26,32 +50,49 @@ export function HomeHero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -right-24 -z-10 size-[520px] rounded-full bg-signal/25 blur-3xl"
+        className="field-grid pointer-events-none absolute inset-0 -z-20"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-40 -left-40 -z-10 size-[360px] rounded-full bg-primary/10 blur-3xl"
+        className="pointer-events-none absolute -top-28 -right-24 -z-10 size-[560px] rounded-full bg-signal/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-40 -left-40 -z-10 size-[380px] rounded-full bg-primary/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 left-1/2 -z-10 hidden h-px w-[62%] -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/20 to-transparent lg:block"
       />
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pt-10 pb-16 sm:px-8 sm:pt-14 lg:grid-cols-12 lg:gap-8 lg:pt-16 lg:pb-24">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 pt-10 pb-16 sm:px-8 sm:pt-14 lg:grid-cols-12 lg:gap-8 lg:pt-20 lg:pb-28">
         <div className="lg:col-span-7">
           <p className="inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
             <span
               aria-hidden="true"
-              className="size-2.5 rounded-full bg-signal ring-1 ring-foreground/20"
-            />
+              className="relative flex size-2.5 items-center justify-center"
+            >
+              <span className="absolute inline-flex size-full rounded-full bg-primary/45 animate-live-ping" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-primary ring-1 ring-foreground/20" />
+            </span>
             01 · Circular City Field Notes · Dhaka
           </p>
 
           <h1
             id="hero-title"
-            className="mt-5 font-display text-[2.75rem] leading-[0.96] font-semibold tracking-[-0.045em] text-balance sm:text-6xl xl:text-7xl"
+            className="mt-5 font-display text-[2.75rem] leading-[0.96] font-semibold tracking-[-0.045em] text-balance sm:text-6xl xl:text-[4.75rem]"
           >
-            Waste leaves your door.{" "}
-            <span className="marker-highlight">Give it a second life.</span>
+            <span className="block overflow-hidden pb-1">
+              <span className="hero-rise block">Waste leaves your door.</span>
+            </span>
+            <span className="block overflow-hidden pb-2">
+              <span className="hero-rise hero-rise-delayed block">
+                <span className="hero-marker">Give it a second life.</span>
+              </span>
+            </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Bin Smart connects Dhaka households with verified collectors and
             recycling centres. Request a pickup, follow every handover, and see
             how your waste is weighed, paid for and returned to use.
@@ -69,6 +110,24 @@ export function HomeHero() {
               <RecycleIcon aria-hidden="true" />
               Explore Services
             </Link>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <a
+              href="#how-it-works"
+              className="inline-flex items-center gap-1.5 rounded-full font-medium text-primary underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none motion-reduce:transition-none"
+            >
+              See how a pickup works
+              <ArrowDownIcon aria-hidden="true" className="size-4" />
+            </a>
+            <span className="hidden h-4 w-px bg-border sm:inline" aria-hidden="true" />
+            <a
+              href="#coverage"
+              className="inline-flex items-center gap-1.5 rounded-full text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none motion-reduce:transition-none"
+            >
+              <MapPinIcon aria-hidden="true" className="size-4" />
+              See the national coverage map
+            </a>
           </div>
 
           <ul className="mt-9 grid max-w-xl gap-3 border-t border-border/80 pt-6 sm:grid-cols-3">
@@ -112,7 +171,7 @@ export function HomeHero() {
                 />
               </div>
 
-              <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl bg-[#F6F2E8]/95 px-4 py-3 text-[#10231B] shadow-lg ring-1 ring-[#10231B]/10">
+              <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl bg-[#F6F2E8]/95 px-4 py-3 text-[#10231B] shadow-lg ring-1 ring-[#10231B]/10 backdrop-blur-xs">
                 <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
                   <RecycleIcon
                     aria-hidden="true"
@@ -128,10 +187,29 @@ export function HomeHero() {
 
             <div
               aria-hidden="true"
-              className="absolute -top-4 -right-4 hidden size-20 items-center justify-center rounded-full bg-signal text-signal-foreground shadow-md ring-4 ring-background sm:flex"
+              className="absolute -top-5 -right-5 hidden size-24 items-center justify-center rounded-full bg-signal text-signal-foreground shadow-md ring-4 ring-background sm:flex"
             >
+              <span className="absolute inset-1.5 rounded-full border border-dashed border-[#10231B]/30 animate-turn-slow" />
               <LeafIcon className="size-8" />
             </div>
+
+            {FIELD_TAGS.map((tag) => {
+              const Icon = tag.icon;
+              return (
+                <span
+                  key={tag.label}
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute z-10 hidden items-center gap-1.5 rounded-full border border-[#10231B]/10 bg-[#FFFDF7]/95 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#10231B] shadow-[0_14px_30px_-20px_rgba(16,35,27,0.65)] backdrop-blur-xs lg:inline-flex",
+                    tag.className,
+                    tag.motion,
+                  )}
+                >
+                  <Icon className="size-3.5 text-[#155E43]" />
+                  {tag.label}
+                </span>
+              );
+            })}
           </div>
         </div>
       </div>

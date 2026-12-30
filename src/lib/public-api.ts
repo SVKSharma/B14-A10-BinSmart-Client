@@ -4,8 +4,10 @@ import { getApiOrigin } from "@/lib/api-origin";
 import {
   PUBLIC_AREA_ERROR,
   PUBLIC_CATEGORY_ERROR,
+  PUBLIC_IMPACT_ERROR,
   type PublicArea,
   type PublicCategory,
+  type PublicImpact,
   type PublicResult,
 } from "@/lib/public-types";
 
@@ -99,4 +101,57 @@ export const getPublicCategories = cache(
 export const getPublicAreas = cache(
   (): Promise<PublicResult<PublicArea[]>> =>
     fetchPublicList("/api/public/areas", PUBLIC_AREA_ERROR, isPublicArea),
+);
+
+function isPublicImpact(value: unknown): value is PublicImpact {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.collectedGrams === "number" &&
+    Number.isFinite(value.collectedGrams) &&
+    value.collectedGrams >= 0 &&
+    typeof value.recycledGrams === "number" &&
+    Number.isFinite(value.recycledGrams) &&
+    value.recycledGrams >= 0 &&
+    typeof value.completedPickups === "number" &&
+    Number.isFinite(value.completedPickups) &&
+    value.completedPickups >= 0 &&
+    typeof value.householdsServed === "number" &&
+    Number.isFinite(value.householdsServed) &&
+    value.householdsServed >= 0 &&
+    typeof value.activePickupAreas === "number" &&
+    Number.isFinite(value.activePickupAreas) &&
+    value.activePickupAreas >= 0
+  );
+}
+
+/**
+ * Aggregate public impact totals for the landing counters. The response is an
+ * object (not a list), so it gets its own typed read with the same no-store
+ * request-time semantics as the catalog lists.
+ */
+export const getPublicImpact = cache(
+  async (): Promise<PublicResult<PublicImpact>> => {
+    await connection();
+
+    const origin = getApiOrigin();
+    if (!origin) return { ok: false, message: PUBLIC_IMPACT_ERROR };
+
+    try {
+      const response = await fetch(`${origin}/api/public/impact`, {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+      if (!response.ok) return { ok: false, message: PUBLIC_IMPACT_ERROR };
+
+      const payload: unknown = await response.json();
+      if (!isRecord(payload) || !isPublicImpact(payload.data)) {
+        return { ok: false, message: PUBLIC_IMPACT_ERROR };
+      }
+
+      return { ok: true, data: payload.data };
+    } catch {
+      return { ok: false, message: PUBLIC_IMPACT_ERROR };
+    }
+  },
 );

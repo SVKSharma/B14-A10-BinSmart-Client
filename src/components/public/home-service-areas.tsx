@@ -39,7 +39,7 @@ export function HomeServiceAreasSection() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionIntro
             id="home-service-areas-title"
-            eyebrow="07 · Service area finder"
+            eyebrow="08 · Service area finder"
             title={
               <>
                 Check if pickups are live{" "}

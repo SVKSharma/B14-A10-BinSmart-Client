@@ -37,7 +37,7 @@ export function HomeSortingGuideSection() {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <SectionIntro
             id="home-sorting-guide-title"
-            eyebrow="06 · Material sorting guide"
+            eyebrow="10 · Material sorting guide"
             title={
               <>
                 Don&apos;t guess the bin.{" "}

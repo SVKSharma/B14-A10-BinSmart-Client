@@ -9,6 +9,8 @@ interface CountUpProps {
   value: number;
   formatValue?: (value: number) => string;
   durationMs?: number;
+  /** Number of decimal places to keep while counting (default 0). */
+  decimals?: number;
   className?: string;
 }
 
@@ -20,6 +22,7 @@ export function CountUp({
   value,
   formatValue = defaultFormat,
   durationMs = 320,
+  decimals = 0,
   className,
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -30,11 +33,12 @@ export function CountUp({
     const node = ref.current;
     if (!node || !inView || reduceMotion) return;
 
+    const factor = 10 ** decimals;
     const controls = animate(0, value, {
       duration: durationMs / 1000,
       ease: "easeOut",
       onUpdate: (latest) => {
-        node.textContent = formatValue(Math.round(latest));
+        node.textContent = formatValue(Math.round(latest * factor) / factor);
       },
       onComplete: () => {
         node.textContent = formatValue(value);
@@ -45,7 +49,7 @@ export function CountUp({
       controls.stop();
       node.textContent = formatValue(value);
     };
-  }, [inView, reduceMotion, value, durationMs, formatValue]);
+  }, [decimals, inView, reduceMotion, value, durationMs, formatValue]);
 
   const finalLabel = formatValue(value);
 

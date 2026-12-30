@@ -1,0 +1,1284 @@
+"use client";
+
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  ArrowDownIcon,
+  ArrowUpRightIcon,
+  Building2Icon,
+  CheckCircle2Icon,
+  CircleDotIcon,
+  Clock3Icon,
+  MapPinnedIcon,
+  NetworkIcon,
+  SearchIcon,
+  SparklesIcon,
+  XIcon,
+} from "lucide-react";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { cn } from "cn";
+import { BANGLADESH_DISTRICT_SHAPES } from "@/data/bangladesh-geo";
+import {
+  BANGLADESH_DISTRICTS,
+  BANGLADESH_DIVISIONS,
+  BANGLADESH_TOTAL_UPAZILAS,
+  resolveDistrictId,
+} from "@/lib/bangladesh-locations";
+import type { PublicArea } from "@/lib/public-types";
+
+/* -------------------------------------------------------------------------- */
+/* Geometry & projection                                                       */
+/* -------------------------------------------------------------------------- */
+
+const LON_MIN = 88.0;
+const LAT_MAX = 26.65;
+const MAP_SCALE = 106;
+
+/** Project [lon, lat] into the isometric-leaning SVG viewBox (700 × 720). */
+function project([lon, lat]: [number, number]): [number, number] {
+  const x = 56 + (lon - LON_MIN) * MAP_SCALE + (LAT_MAX - lat) * 15;
+  const y = 40 + (LAT_MAX - lat) * MAP_SCALE - (lon - LON_MIN) * 9;
+  return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+}
+
+function ringsToPath(rings: [number, number][][]): string {
+  return rings
+    .map((ring) => {
+      const points = ring.map((point) => project(point));
+      return `M${points.map(([x, y]) => `${x} ${y}`).join("L")}Z`;
+    })
+    .join(" ");
+}
+
+interface ProjectedDistrict {
+  id: string;
+  name: string;
+  division: string;
+  d: string;
+  center: { x: number; y: number };
+}
+
+const PROJECTED_DISTRICTS: ProjectedDistrict[] =
+  BANGLADESH_DISTRICT_SHAPES.map((shape) => {
+    const [cx, cy] = project(shape.center);
+    return {
+      id: shape.id,
+      name: shape.name,
+      division: shape.division,
+      d: ringsToPath(shape.rings),
+      center: { x: cx, y: cy },
+    };
+  });
+
+const PROJECTED_BY_ID = new Map(
+  PROJECTED_DISTRICTS.map((district) => [district.id, district]),
+);
+
+const HUB_IDS = new Map(
+  BANGLADESH_DIVISIONS.map((division) => {
+    const hub =
+      division.districts.find(
+        (district) => district.name === division.name,
+      ) ?? division.districts[0];
+    return [division.name, hub.id] as const;
+  }),
+);
+
+const CAPITAL_ID = HUB_IDS.get("Dhaka") ?? "dhaka";
+
+interface NetworkEdge {
+  id: string;
+  from: string;
+  to: string;
+  d: string;
+  kind: "hub" | "spoke" | "link";
+  packet: boolean;
+  order: number;
+}
+
+function arcPath(
+  a: { x: number; y: number },
+  b: { x: number; y: number },
+  bend: number,
+): string {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const length = Math.hypot(dx, dy) || 1;
+  let nx = -dy / length;
+  let ny = dx / length;
+  // Bias arcs upward (towards the top of the map) for a cleaner web.
+  if (ny > 0) {
+    nx = -nx;
+    ny = -ny;
+  }
+  const cx = (a.x + b.x) / 2 + nx * bend;
+  const cy = (a.y + b.y) / 2 + ny * bend;
+  return `M${a.x} ${a.y} Q${Math.round(cx * 10) / 10} ${Math.round(cy * 10) / 10} ${b.x} ${b.y}`;
+}
+
+const NETWORK_EDGES: NetworkEdge[] = (() => {
+  const edges: Omit<NetworkEdge, "order">[] = [];
+  const seen = new Set<string>();
+  const add = (
+    from: string,
+    to: string,
+    kind: NetworkEdge["kind"],
+    packet = false,
+  ) => {
+    if (from === to) return;
+    const key = [from, to].sort().join("::");
+    if (seen.has(key)) return;
+    const a = PROJECTED_BY_ID.get(from);
+    const b = PROJECTED_BY_ID.get(to);
+    if (!a || !b) return;
+    seen.add(key);
+    const distance = Math.hypot(b.center.x - a.center.x, b.center.y - a.center.y);
+    const bend =
+      kind === "hub"
+        ? Math.min(90, distance * 0.2 + 26)
+        : kind === "link"
+          ? Math.min(60, distance * 0.15 + 14)
+          : Math.min(52, distance * 0.12 + 12);
+    edges.push({
+      id: key,
+      from,
+      to,
+      kind,
+      packet,
+      d: arcPath(a.center, b.center, bend),
+    });
+  };
+
+  // 1. Capital → every divisional hub.
+  for (const division of BANGLADESH_DIVISIONS) {
+    const hubId = HUB_IDS.get(division.name);
+    if (hubId && hubId !== CAPITAL_ID) {
+      add(CAPITAL_ID, hubId, "hub", true);
+    }
+  }
+  // 2. Each divisional hub → every district in its division.
+  let spokeIndex = 0;
+  for (const division of BANGLADESH_DIVISIONS) {
+    const hubId = HUB_IDS.get(division.name);
+    if (!hubId) continue;
+    for (const district of division.districts) {
+      if (district.id === hubId) continue;
+      add(hubId, district.id, "spoke", spokeIndex % 9 === 0);
+      spokeIndex += 1;
+    }
+  }
+  // 3. A handful of cross-region links so the web reads as a network.
+  add("chattogram", "sylhet", "link", true);
+  add("chattogram", "barishal", "link", false);
+  add("khulna", "rajshahi", "link", true);
+  add("khulna", "barishal", "link", false);
+  add("dhaka", "gazipur", "link", true);
+  add("dhaka", "narayanganj", "link", false);
+
+  return edges.map((edge, order) => ({ ...edge, order }));
+})();
+
+const HUB_LABEL_OFFSETS: Record<string, [number, number]> = {
+  dhaka: [10, -10],
+  chattogram: [12, 14],
+  khulna: [-6, 18],
+  rajshahi: [-62, -10],
+  rangpur: [-58, 4],
+  sylhet: [10, -8],
+  barishal: [-10, 22],
+};
+
+function buildLiveAreas(areas: PublicArea[]) {
+  const byDistrict = new Map<string, PublicArea[]>();
+  for (const area of areas) {
+    const districtId =
+      resolveDistrictId(area.city) ?? resolveDistrictId(area.name);
+    if (!districtId) continue;
+    const current = byDistrict.get(districtId) ?? [];
+    current.push(area);
+    byDistrict.set(districtId, current);
+  }
+  return byDistrict;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SVG map canvas                                                              */
+/* -------------------------------------------------------------------------- */
+
+function MapCanvas({
+  phase,
+  animate,
+  breathing,
+  selectedId,
+  hoveredId,
+  focusDivision,
+  liveByDistrict,
+  onHover,
+  onSelect,
+}: {
+  phase: 0 | 1 | 2;
+  animate: boolean;
+  /** Pause continuous halo/packet animations when the section is offscreen. */
+  breathing: boolean;
+  selectedId: string | null;
+  hoveredId: string | null;
+  focusDivision: string;
+  liveByDistrict: Map<string, PublicArea[]>;
+  onHover: (id: string | null) => void;
+  onSelect: (id: string) => void;
+}) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const activeId = hoveredId ?? selectedId;
+  const webDrawn = phase >= 1 || !animate;
+  const packetsOn = animate && phase >= 2;
+  const glowId = `coverage-glow-${uid}`;
+
+  const packetEdges = useMemo(
+    () => NETWORK_EDGES.filter((edge) => edge.packet),
+    [],
+  );
+
+  return (
+    <svg
+      viewBox="0 0 700 720"
+      preserveAspectRatio="xMidYMid meet"
+      role="img"
+      aria-label="Stylised 3D map of Bangladesh showing all 64 districts, the live network web radiating from Dhaka and highlighted active pickup districts."
+      className="h-full w-full overflow-visible"
+    >
+      <defs>
+        <radialGradient id={glowId} cx="50%" cy="55%" r="55%">
+          <stop offset="0%" stopColor="#C9F26B" stopOpacity="0.16" />
+          <stop offset="55%" stopColor="#72C7D9" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#0B1B15" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${glowId}-live`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#E4FF9B" />
+          <stop offset="100%" stopColor="#C9F26B" />
+        </linearGradient>
+      </defs>
+
+      <ellipse cx="360" cy="380" rx="320" ry="330" fill={`url(#${glowId})`} />
+
+      {/* Extruded slab: dark base, mid layer, then top surfaces */}
+      <g transform="translate(0 20)" fill="#06110D" opacity="0.95">
+        {PROJECTED_DISTRICTS.map((district) => (
+          <path key={`base-${district.id}`} d={district.d} />
+        ))}
+      </g>
+      <g transform="translate(0 10)" fill="#0D241B">
+        {PROJECTED_DISTRICTS.map((district) => (
+          <path key={`mid-${district.id}`} d={district.d} />
+        ))}
+      </g>
+
+      {/* Top surfaces */}
+      <g>
+        {PROJECTED_DISTRICTS.map((district) => {
+          const isLive = liveByDistrict.has(district.id);
+          const isActive = activeId === district.id;
+          const isSelected = selectedId === district.id;
+          const inFocus =
+            focusDivision === "all" || district.division === focusDivision;
+          const fill = isLive
+            ? isActive
+              ? "#E4FF9B"
+              : `url(#${glowId}-live)`
+            : isActive
+              ? "#3D6B58"
+              : "#1E4034";
+          const stroke = isLive ? "#10231B" : isActive ? "#C9F26B" : "#72C7D9";
+          return (
+            <path
+              key={district.id}
+              d={district.d}
+              fill={fill}
+              fillRule="evenodd"
+              stroke={stroke}
+              strokeWidth={isActive || isSelected ? 2.2 : 1}
+              strokeOpacity={isLive ? 0.6 : isActive ? 0.9 : 0.28}
+              opacity={inFocus ? 1 : 0.28}
+              className="cursor-pointer transition-[opacity,fill] duration-300 outline-none"
+              onMouseEnter={() => onHover(district.id)}
+              onMouseLeave={() => onHover(null)}
+              onClick={() => onSelect(district.id)}
+              data-coverage-district={district.id}
+            >
+              <title>
+                {district.name} — {isLive ? "Live pickup district" : "Network district"}
+              </title>
+            </path>
+          );
+        })}
+      </g>
+
+      {/* Network web — always mounted so the scroll phase can draw it */}
+      <g>
+        {NETWORK_EDGES.map((edge) => {
+          const isHub = edge.kind === "hub";
+          const dimmed =
+            focusDivision !== "all" &&
+            PROJECTED_BY_ID.get(edge.from)?.division !== focusDivision &&
+            PROJECTED_BY_ID.get(edge.to)?.division !== focusDivision;
+          return (
+            <path
+              key={edge.id}
+              d={edge.d}
+              fill="none"
+              stroke={isHub ? "#C9F26B" : "#72C7D9"}
+              strokeWidth={isHub ? 1.6 : 1}
+              strokeLinecap="round"
+              pathLength={1}
+              style={{
+                strokeDasharray: 1,
+                strokeDashoffset: webDrawn ? 0 : 1,
+                opacity: webDrawn ? (dimmed ? 0.1 : isHub ? 0.6 : 0.34) : 0,
+                transition: animate
+                  ? `stroke-dashoffset 1.2s cubic-bezier(0.22,1,0.36,1) ${Math.min(
+                      edge.order * 0.022,
+                      1.1,
+                    )}s, opacity 0.5s ease`
+                  : "none",
+              }}
+            />
+          );
+        })}
+      </g>
+
+      {/* Travelling request packets (breathing web) */}
+      {packetsOn && breathing ? (
+        <g>
+          {packetEdges.map((edge, index) => (
+            <path
+              key={`packet-${edge.id}`}
+              d={edge.d}
+              fill="none"
+              stroke="#F6F2E8"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              pathLength={100}
+              className="coverage-packet"
+              style={{
+                animationDelay: `${index * 0.65}s`,
+                animationDuration: `${4.4 + (index % 4) * 0.7}s`,
+              }}
+            />
+          ))}
+        </g>
+      ) : null}
+
+      {/* Nodes */}
+      <g>
+        {PROJECTED_DISTRICTS.map((district, index) => {
+          const isLive = liveByDistrict.has(district.id);
+          const isHub = Array.from(HUB_IDS.values()).includes(district.id);
+          const isActive = activeId === district.id;
+          const haloColor = isLive ? "#C9F26B" : isHub ? "#72C7D9" : null;
+          return (
+            <g key={`node-${district.id}`}>
+              {haloColor && webDrawn && animate && breathing ? (
+                <circle
+                  cx={district.center.x}
+                  cy={district.center.y}
+                  r={isLive || isHub ? 6.5 : 4}
+                  fill="none"
+                  stroke={haloColor}
+                  strokeWidth="1.5"
+                  className="coverage-halo"
+                  style={{ animationDelay: `${(index % 11) * 0.42}s` }}
+                />
+              ) : null}
+              {(isHub || isLive) && !animate ? (
+                <circle
+                  cx={district.center.x}
+                  cy={district.center.y}
+                  r={isLive ? 8 : 6}
+                  fill={haloColor ?? "#C9F26B"}
+                  opacity="0.18"
+                />
+              ) : null}
+              <circle
+                cx={district.center.x}
+                cy={district.center.y}
+                r={isActive ? 5.2 : isLive ? 4.2 : isHub ? 3.6 : 2.1}
+                fill={isLive ? "#C9F26B" : isHub ? "#F6F2E8" : "#F6F2E8"}
+                fillOpacity={isLive || isHub || isActive ? 1 : 0.5}
+                stroke={isLive ? "#10231B" : "#0B1B15"}
+                strokeWidth={isActive ? 1.8 : 1}
+                pointerEvents="none"
+              />
+              {isActive && !isHub ? (
+                <circle
+                  cx={district.center.x}
+                  cy={district.center.y}
+                  r="9"
+                  fill="none"
+                  stroke="#C9F26B"
+                  strokeWidth="1.4"
+                  pointerEvents="none"
+                />
+              ) : null}
+            </g>
+          );
+        })}
+      </g>
+
+      {/* Hub labels */}
+      <g
+        fontFamily="var(--font-geist-mono), monospace"
+        fontSize="10"
+        fontWeight="500"
+        fill="#F6F2E8"
+        pointerEvents="none"
+      >
+        {Array.from(HUB_IDS.entries()).map(([division, hubId]) => {
+          const district = PROJECTED_BY_ID.get(hubId);
+          if (!district) return null;
+          const offset = HUB_LABEL_OFFSETS[hubId] ?? [9, -8];
+          return (
+            <text
+              key={`label-${hubId}`}
+              x={district.center.x + offset[0]}
+              y={district.center.y + offset[1]}
+              opacity={focusDivision === "all" || division === focusDivision ? 0.9 : 0.25}
+              className="tracking-[0.06em] uppercase"
+            >
+              {division}
+            </text>
+          );
+        })}
+      </g>
+    </svg>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Small pieces                                                                */
+/* -------------------------------------------------------------------------- */
+
+function StatusPill({ live }: { live: boolean }) {
+  return live ? (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C9F26B] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#10231B] uppercase">
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-[#10231B]" />
+      Live
+    </span>
+  ) : (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F2E8]/20 bg-[#F6F2E8]/8 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#F6F2E8]/70 uppercase">
+      <Clock3Icon aria-hidden="true" className="size-3" />
+      Next
+    </span>
+  );
+}
+
+function DistrictOverlay({
+  districtId,
+  liveAreas,
+}: {
+  districtId: string | null;
+  liveAreas: Map<string, PublicArea[]>;
+}) {
+  if (!districtId) return null;
+  const info = BANGLADESH_DISTRICTS.find((item) => item.id === districtId);
+  if (!info) return null;
+  const areas = liveAreas.get(districtId) ?? [];
+  const live = areas.length > 0;
+
+  return (
+    <div className="pointer-events-none absolute top-4 right-4 z-10 w-[min(17rem,calc(100%-2rem))] rounded-2xl border border-[#F6F2E8]/15 bg-[#0B1B15]/92 p-4 text-[#F6F2E8] shadow-[0_20px_45px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="metric text-[10px] tracking-[0.16em] text-[#C9F26B] uppercase">
+            {info.division} division
+          </p>
+          <p className="mt-1 font-display text-xl leading-tight font-semibold tracking-[-0.02em]">
+            {info.name}
+          </p>
+        </div>
+        <StatusPill live={live} />
+      </div>
+      <p className="mt-3 text-xs leading-relaxed text-[#F6F2E8]/70">
+        {live
+          ? `${areas.length} active pickup ${areas.length === 1 ? "area" : "areas"} open now.`
+          : "Network node connected — pickups are not open in this district yet."}
+      </p>
+      {areas.length > 0 ? (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {areas.slice(0, 5).map((area) => (
+            <span
+              key={area.id}
+              className="rounded-full bg-[#C9F26B]/15 px-2.5 py-1 text-[11px] text-[#C9F26B]"
+            >
+              {area.name}
+            </span>
+          ))}
+          {areas.length > 5 ? (
+            <span className="px-1 text-[11px] text-[#F6F2E8]/60">
+              +{areas.length - 5} more
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+      <p className="metric mt-3 border-t border-[#F6F2E8]/10 pt-2.5 text-[10px] tracking-wide text-[#F6F2E8]/45 uppercase">
+        {info.upazilas.length} upazilas · Click to pin below
+      </p>
+    </div>
+  );
+}
+
+const PHASES = [
+  {
+    id: "dhaka",
+    label: "01 · Dhaka live",
+    title: "Dhaka is live.",
+    description:
+      "The map rises on the districts where Bin Smart already runs — starting with every active pickup neighbourhood in Dhaka.",
+  },
+  {
+    id: "web",
+    label: "02 · Lines come alive",
+    title: "Lines come alive.",
+    description:
+      "The web draws outward from Dhaka to all 8 division hubs, then branches to every one of the 64 districts.",
+  },
+  {
+    id: "breath",
+    label: "03 · The web breathes",
+    title: "The web breathes.",
+    description:
+      "Signals keep moving across the country. Active pickup districts glow lime; every other district stays ready as a connected node.",
+  },
+] as const;
+
+/* -------------------------------------------------------------------------- */
+/* Main component                                                              */
+/* -------------------------------------------------------------------------- */
+
+export function BangladeshCoverageMap({
+  areas,
+  areasOk,
+}: {
+  areas: PublicArea[];
+  areasOk: boolean;
+}) {
+  const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+  const [phase, setPhase] = useState<0 | 1 | 2>(0);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [focusDivision, setFocusDivision] = useState<string>("all");
+  const [query, setQuery] = useState("");
+
+  const liveByDistrict = useMemo(() => buildLiveAreas(areas), [areas]);
+  const liveDistrictCount = liveByDistrict.size;
+  const [selectedId, setSelectedId] = useState<string | null>(() => {
+    if (liveByDistrict.has(CAPITAL_ID)) return CAPITAL_ID;
+    for (const districtId of liveByDistrict.keys()) return districtId;
+    return null;
+  });
+
+  // Only run the continuous web breathing while the map is actually on screen.
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "120px 0px", threshold: 0.02 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const next = latest < 0.27 ? 0 : latest < 0.62 ? 1 : 2;
+    setPhase((current) => (current === next ? current : next));
+  });
+
+  const cameraScale = useTransform(
+    scrollYProgress,
+    [0, 0.27, 0.62, 1],
+    [0.94, 1.005, 0.995, 1.015],
+  );
+  const cameraY = useTransform(
+    scrollYProgress,
+    [0, 0.27, 0.62, 1],
+    [24, -4, 0, -4],
+  );
+  const activeId = hoveredId ?? selectedId;
+
+  const selectedDistrict = useMemo(() => {
+    if (!selectedId) return null;
+    const info = BANGLADESH_DISTRICTS.find((item) => item.id === selectedId);
+    if (!info) return null;
+    const liveAreas = liveByDistrict.get(selectedId) ?? [];
+    return { ...info, liveAreas };
+  }, [liveByDistrict, selectedId]);
+
+  const filteredDistricts = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return BANGLADESH_DISTRICTS.filter((district) => {
+      if (focusDivision !== "all" && district.division !== focusDivision) {
+        return false;
+      }
+      if (!needle) return true;
+      return (
+        district.name.toLowerCase().includes(needle) ||
+        district.division.toLowerCase().includes(needle) ||
+        district.upazilas.some((upazila) => upazila.toLowerCase().includes(needle))
+      );
+    });
+  }, [focusDivision, query]);
+
+  const activePhase = PHASES[phase];
+
+  const mapProps = {
+    selectedId,
+    hoveredId,
+    focusDivision,
+    liveByDistrict,
+    onHover: setHoveredId,
+    onSelect: (id: string) => {
+      setSelectedId(id);
+      setHoveredId(null);
+    },
+  } as const;
+
+  return (
+    <section
+      ref={sectionRef}
+      id="coverage"
+      aria-labelledby="home-coverage-title"
+      data-slot="coverage-section"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-[#0B1B15] py-20 text-[#F6F2E8] sm:py-24"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(246,242,232,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(246,242,232,0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_45%,black,transparent)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 -z-10 size-[620px] -translate-x-1/2 rounded-full bg-[#155E43]/35 blur-3xl"
+      />
+
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="metric text-xs font-medium tracking-[0.2em] text-[#C9F26B] uppercase">
+              07 · National coverage
+            </p>
+            <h2
+              id="home-coverage-title"
+              className="mt-3 font-display text-4xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance text-[#F6F2E8] sm:text-5xl lg:text-6xl"
+            >
+              One network.{" "}
+              <span className="text-[#C9F26B]">Every district.</span>
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#F6F2E8]/72 sm:text-lg">
+              Every corner of Bangladesh has a node on the map. Active pickup
+              zones light up from live operations data — and the web keeps
+              breathing as the network grows.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-5 lg:grid-cols-2">
+            {[
+              { label: "Divisions", value: "8", icon: Building2Icon },
+              { label: "Districts", value: "64", icon: MapPinnedIcon },
+              { label: "Upazilas", value: String(BANGLADESH_TOTAL_UPAZILAS), icon: CircleDotIcon },
+              { label: "Live districts", value: String(liveDistrictCount), icon: SparklesIcon },
+            ].map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className="flex items-center gap-3 rounded-2xl border border-[#F6F2E8]/10 bg-[#F6F2E8]/5 px-4 py-3"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#C9F26B]/12 text-[#C9F26B]"
+                  >
+                    <Icon className="size-4" />
+                  </span>
+                  <div>
+                    <p className="metric text-xl leading-none font-semibold text-[#F6F2E8]">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-[10px] tracking-[0.12em] text-[#F6F2E8]/55 uppercase">
+                      {stat.label}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {reduceMotion ? (
+        <div className="relative mx-auto mt-10 w-full max-w-7xl px-5 sm:px-8">
+          <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-4 sm:p-6">
+            <div className="mx-auto h-[min(72vh,640px)] max-w-2xl">
+              <MapCanvas phase={2} animate={false} breathing={false} {...mapProps} />
+            </div>
+            <DistrictOverlay
+              districtId={activeId}
+              liveAreas={liveByDistrict}
+            />
+          </div>
+          <p className="mt-3 text-center text-xs text-[#F6F2E8]/50">
+            Network lines show Bin Smart&apos;s national collection web. Live
+            pickup zones are highlighted from the current service-area catalog.
+            Map is stylised — not to scale.
+          </p>
+        </div>
+      ) : (
+        <>
+          {/* Desktop scroll story */}
+          <div
+            ref={stageRef}
+            className="relative mt-8 hidden h-[300vh] lg:block"
+            data-coverage-stage
+          >
+            <div className="sticky top-24 mx-auto h-[calc(100dvh-7.5rem)] max-h-[820px] min-h-[600px] w-full max-w-7xl px-8">
+              <div className="grid h-full grid-cols-12 gap-6">
+                {/* Left editorial rail */}
+                <div className="col-span-4 flex flex-col justify-between rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#0F251D]/70 p-7">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <NetworkIcon
+                        aria-hidden="true"
+                        className="size-4 text-[#C9F26B]"
+                      />
+                      <p className="metric text-[11px] tracking-[0.18em] text-[#C9F26B] uppercase">
+                        Coverage story
+                      </p>
+                    </div>
+                    <ol className="mt-7 space-y-6">
+                      {PHASES.map((item, index) => {
+                        const active = index === phase;
+                        const passed = index < phase;
+                        return (
+                          <li key={item.id} className="relative flex gap-4">
+                            {index < PHASES.length - 1 ? (
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  "absolute top-7 left-[13px] h-[calc(100%+0.9rem)] w-px",
+                                  passed ? "bg-[#C9F26B]/50" : "bg-[#F6F2E8]/12",
+                                )}
+                              />
+                            ) : null}
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "relative z-10 mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border text-[10px] font-semibold transition-colors duration-300",
+                                active
+                                  ? "border-[#C9F26B] bg-[#C9F26B] text-[#10231B]"
+                                  : passed
+                                    ? "border-[#C9F26B]/50 bg-[#C9F26B]/15 text-[#C9F26B]"
+                                    : "border-[#F6F2E8]/20 text-[#F6F2E8]/45",
+                              )}
+                            >
+                              {passed ? (
+                                <CheckCircle2Icon className="size-3.5" />
+                              ) : (
+                                `0${index + 1}`
+                              )}
+                            </span>
+                            <div className={cn("transition-opacity duration-300", active ? "opacity-100" : "opacity-55")}>
+                              <p className="metric text-[10px] tracking-[0.16em] text-[#C9F26B] uppercase">
+                                {item.label}
+                              </p>
+                              <h3 className="mt-1 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em]">
+                                {item.title}
+                              </h3>
+                              {active ? (
+                                <p className="mt-2 text-sm leading-relaxed text-[#F6F2E8]/70">
+                                  {item.description}
+                                </p>
+                              ) : null}
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {BANGLADESH_DIVISIONS.map((division) => {
+                        const live = division.districts.some((district) =>
+                          liveByDistrict.has(district.id),
+                        );
+                        return (
+                          <button
+                            key={division.id}
+                            type="button"
+                            aria-pressed={focusDivision === division.name}
+                            onClick={() =>
+                              setFocusDivision((current) =>
+                                current === division.name ? "all" : division.name,
+                              )
+                            }
+                            className={cn(
+                              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none",
+                              focusDivision === division.name
+                                ? "border-[#C9F26B] bg-[#C9F26B] text-[#10231B]"
+                                : "border-[#F6F2E8]/15 text-[#F6F2E8]/70 hover:border-[#C9F26B]/50 hover:text-[#F6F2E8]",
+                            )}
+                          >
+                            {live ? (
+                              <span
+                                aria-hidden="true"
+                                className="size-1.5 rounded-full bg-[#C9F26B]"
+                              />
+                            ) : null}
+                            {division.name}
+                          </button>
+                        );
+                      })}
+                      {focusDivision !== "all" ? (
+                        <button
+                          type="button"
+                          onClick={() => setFocusDivision("all")}
+                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#C9F26B] underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none"
+                        >
+                          Reset
+                        </button>
+                      ) : null}
+                    </div>
+                    <p className="text-xs leading-relaxed text-[#F6F2E8]/55">
+                      {areasOk
+                        ? "Lime districts come from the live service-area catalog. Click a district to inspect it."
+                        : "Live service areas are unavailable right now — showing the national network only."}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Map panel */}
+                <div className="relative col-span-8 overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(201,242,107,0.08),transparent_58%)]"
+                  />
+                  <motion.div
+                    style={{ scale: cameraScale, y: cameraY }}
+                    className="relative h-full w-full"
+                  >
+                    <MapCanvas phase={phase} animate breathing={inView} {...mapProps} />
+                  </motion.div>
+
+                  <div className="pointer-events-none absolute top-5 left-5 z-10 rounded-full border border-[#F6F2E8]/15 bg-[#0B1B15]/80 px-3.5 py-1.5 backdrop-blur-sm">
+                    <p className="metric text-[10px] tracking-[0.16em] text-[#F6F2E8]/70 uppercase">
+                      {activePhase.title}
+                    </p>
+                  </div>
+
+                  <DistrictOverlay
+                    districtId={activeId}
+                    liveAreas={liveByDistrict}
+                  />
+
+                  <div className="pointer-events-none absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#F6F2E8]/15 bg-[#0B1B15]/85 px-4 py-2 backdrop-blur-sm">
+                    <span className="metric text-[10px] tracking-[0.14em] text-[#C9F26B] uppercase">
+                      {String(phase + 1).padStart(2, "0")} / 03
+                    </span>
+                    <span className="h-3 w-px bg-[#F6F2E8]/20" aria-hidden="true" />
+                    <span className="text-[11px] text-[#F6F2E8]/70">
+                      Scroll to explore the network
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile / tablet map */}
+          <div className="relative mx-auto mt-10 w-full max-w-7xl px-5 sm:px-8 lg:hidden">
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-4 sm:p-6">
+              <div className="mx-auto h-[min(68vh,560px)] max-w-2xl">
+                <MapCanvas phase={2} animate breathing={inView} {...mapProps} />
+              </div>
+              <DistrictOverlay
+                districtId={activeId}
+                liveAreas={liveByDistrict}
+              />
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-[#F6F2E8]/50">
+              Network lines show Bin Smart&apos;s national collection web. Live
+              pickup zones are highlighted from the current service-area
+              catalog. Map is stylised — not to scale.
+            </p>
+          </div>
+        </>
+      )}
+
+      {/* Interactive district & upazila explorer */}
+      <div className="relative mx-auto mt-12 w-full max-w-7xl px-5 sm:mt-16 sm:px-8">
+        <div className="overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#0F251D]/75">
+          <div className="flex flex-col gap-5 border-b border-[#F6F2E8]/10 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
+                Explore every location
+              </p>
+              <h3 className="mt-2 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-3xl">
+                Find your district, city or upazila.
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#F6F2E8]/65">
+                Search all {BANGLADESH_DISTRICTS.length} districts and{" "}
+                {BANGLADESH_TOTAL_UPAZILAS} upazilas. Live districts have
+                active pickup zones; every other district shows as the next
+                node on our network.
+              </p>
+            </div>
+
+            <div className="w-full lg:max-w-sm">
+              <label
+                htmlFor="coverage-search"
+                className="text-[11px] font-semibold tracking-[0.12em] text-[#F6F2E8]/60 uppercase"
+              >
+                Search location
+              </label>
+              <div className="relative mt-2">
+                <SearchIcon
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#F6F2E8]/45"
+                />
+                <input
+                  id="coverage-search"
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Try Dhaka, Sylhet or Dhanmondi…"
+                  autoComplete="off"
+                  spellCheck={false}
+                  className="h-12 w-full rounded-2xl border border-[#F6F2E8]/15 bg-[#07130F] pr-10 pl-10 text-sm text-[#F6F2E8] placeholder:text-[#F6F2E8]/35 focus-visible:border-[#C9F26B] focus-visible:ring-2 focus-visible:ring-[#C9F26B]/40 focus-visible:outline-none"
+                />
+                {query.length > 0 ? (
+                  <button
+                    type="button"
+                    aria-label="Clear location search"
+                    onClick={() => setQuery("")}
+                    className="absolute top-1/2 right-2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-[#F6F2E8]/60 transition-colors hover:bg-[#F6F2E8]/10 hover:text-[#F6F2E8] focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:outline-none"
+                  >
+                    <XIcon aria-hidden="true" className="size-4" />
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 border-b border-[#F6F2E8]/10 px-6 py-4 sm:px-8">
+            <button
+              type="button"
+              aria-pressed={focusDivision === "all"}
+              onClick={() => setFocusDivision("all")}
+              className={cn(
+                "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none",
+                focusDivision === "all"
+                  ? "border-[#C9F26B] bg-[#C9F26B] text-[#10231B]"
+                  : "border-[#F6F2E8]/15 text-[#F6F2E8]/70 hover:border-[#C9F26B]/50 hover:text-[#F6F2E8]",
+              )}
+            >
+              All divisions
+            </button>
+            {BANGLADESH_DIVISIONS.map((division) => (
+              <button
+                key={division.id}
+                type="button"
+                aria-pressed={focusDivision === division.name}
+                onClick={() => setFocusDivision(division.name)}
+                className={cn(
+                  "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none",
+                  focusDivision === division.name
+                    ? "border-[#C9F26B] bg-[#C9F26B] text-[#10231B]"
+                    : "border-[#F6F2E8]/15 text-[#F6F2E8]/70 hover:border-[#C9F26B]/50 hover:text-[#F6F2E8]",
+                )}
+              >
+                {division.name}
+                <span className="text-[10px] opacity-60">
+                  {division.districts.length}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="grid gap-0 lg:grid-cols-12">
+            {/* District list */}
+            <div className="border-b border-[#F6F2E8]/10 p-5 sm:p-6 lg:col-span-5 lg:border-r lg:border-b-0">
+              <div className="flex items-center justify-between gap-2 px-1">
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="text-xs text-[#F6F2E8]/60"
+                >
+                  Showing {filteredDistricts.length} of{" "}
+                  {BANGLADESH_DISTRICTS.length} districts
+                </p>
+                <span className="metric text-[10px] tracking-[0.12em] text-[#F6F2E8]/40 uppercase">
+                  Click to inspect
+                </span>
+              </div>
+
+              {filteredDistricts.length > 0 ? (
+                <ul className="mt-3 max-h-[26rem] space-y-1.5 overflow-y-auto pr-1">
+                  {filteredDistricts.map((district) => {
+                    const liveAreas = liveByDistrict.get(district.id);
+                    const live = Boolean(liveAreas?.length);
+                    const selected = selectedId === district.id;
+                    return (
+                      <li key={district.id}>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedId(district.id)}
+                          aria-pressed={selected}
+                          data-coverage-district-button={district.id}
+                          className={cn(
+                            "flex w-full items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none",
+                            selected
+                              ? "border-[#C9F26B]/60 bg-[#C9F26B]/12"
+                              : "border-transparent hover:border-[#F6F2E8]/12 hover:bg-[#F6F2E8]/5",
+                          )}
+                        >
+                          <span className="min-w-0">
+                            <span className="block truncate text-sm font-medium text-[#F6F2E8]">
+                              {district.name}
+                            </span>
+                            <span className="mt-0.5 block text-[11px] text-[#F6F2E8]/50">
+                              {district.division} division
+                            </span>
+                          </span>
+                          <span
+                            className={cn(
+                              "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase",
+                              live
+                                ? "bg-[#C9F26B] text-[#10231B]"
+                                : "bg-[#F6F2E8]/8 text-[#F6F2E8]/50",
+                            )}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "size-1.5 rounded-full",
+                                live ? "bg-[#10231B]" : "bg-[#F6F2E8]/35",
+                              )}
+                            />
+                            {live ? "Live" : "Next"}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <div className="mt-3 flex flex-col items-center rounded-2xl border border-dashed border-[#F6F2E8]/15 px-6 py-10 text-center">
+                  <MapPinnedIcon
+                    aria-hidden="true"
+                    className="size-6 text-[#C9F26B]"
+                  />
+                  <p className="mt-3 text-sm font-medium text-[#F6F2E8]">
+                    No district or upazila matches that search
+                  </p>
+                  <p className="mt-1 text-xs text-[#F6F2E8]/55">
+                    Try another spelling or clear the division filter.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      setFocusDivision("all");
+                    }}
+                    className="mt-4 rounded-full bg-[#C9F26B] px-4 py-2 text-xs font-semibold text-[#10231B] focus-visible:ring-2 focus-visible:ring-[#F6F2E8] focus-visible:outline-none"
+                  >
+                    Reset search
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Selected district detail */}
+            <div className="p-5 sm:p-6 lg:col-span-7 lg:p-8">
+              {selectedDistrict ? (
+                <div>
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <p className="metric text-[11px] tracking-[0.16em] text-[#C9F26B] uppercase">
+                        {selectedDistrict.division} division
+                      </p>
+                      <h4 className="mt-1 font-display text-3xl leading-[1.05] font-semibold tracking-[-0.03em]">
+                        {selectedDistrict.name}
+                        {selectedDistrict.bnName ? (
+                          <span className="ml-2 text-xl font-normal text-[#F6F2E8]/50">
+                            {selectedDistrict.bnName}
+                          </span>
+                        ) : null}
+                      </h4>
+                    </div>
+                    <StatusPill live={selectedDistrict.liveAreas.length > 0} />
+                  </div>
+
+                  <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                    <div className="rounded-2xl border border-[#F6F2E8]/10 bg-[#F6F2E8]/5 p-4">
+                      <p className="metric text-[10px] tracking-[0.14em] text-[#F6F2E8]/50 uppercase">
+                        Upazilas
+                      </p>
+                      <p className="metric mt-1 text-2xl font-semibold">
+                        {selectedDistrict.upazilas.length}
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-[#F6F2E8]/10 bg-[#F6F2E8]/5 p-4">
+                      <p className="metric text-[10px] tracking-[0.14em] text-[#F6F2E8]/50 uppercase">
+                        Live pickup areas
+                      </p>
+                      <p className="metric mt-1 text-2xl font-semibold text-[#C9F26B]">
+                        {selectedDistrict.liveAreas.length}
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-[#F6F2E8]/10 bg-[#F6F2E8]/5 p-4">
+                      <p className="metric text-[10px] tracking-[0.14em] text-[#F6F2E8]/50 uppercase">
+                        Network status
+                      </p>
+                      <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold">
+                        {selectedDistrict.liveAreas.length > 0 ? (
+                          <>
+                            <CheckCircle2Icon
+                              aria-hidden="true"
+                              className="size-4 text-[#C9F26B]"
+                            />
+                            Live now
+                          </>
+                        ) : (
+                          <>
+                            <Clock3Icon
+                              aria-hidden="true"
+                              className="size-4 text-[#72C7D9]"
+                            />
+                            Connected · next
+                          </>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+
+                  {selectedDistrict.liveAreas.length > 0 ? (
+                    <div className="mt-6">
+                      <p className="metric text-[10px] font-semibold tracking-[0.16em] text-[#C9F26B] uppercase">
+                        Active pickup neighbourhoods
+                      </p>
+                      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                        {selectedDistrict.liveAreas.map((area) => (
+                          <li
+                            key={area.id}
+                            className="rounded-2xl border border-[#C9F26B]/25 bg-[#C9F26B]/8 p-3.5"
+                          >
+                            <p className="flex items-center gap-2 text-sm font-medium text-[#F6F2E8]">
+                              <MapPinnedIcon
+                                aria-hidden="true"
+                                className="size-3.5 shrink-0 text-[#C9F26B]"
+                              />
+                              {area.name}
+                            </p>
+                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#F6F2E8]/60">
+                              {area.description}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : (
+                    <div className="mt-6 rounded-2xl border border-dashed border-[#F6F2E8]/15 p-4">
+                      <p className="text-sm leading-relaxed text-[#F6F2E8]/70">
+                        {selectedDistrict.name} is part of the national network
+                        map, but no pickup area is active here yet. As soon as
+                        operations opens a neighbourhood, it will appear here
+                        and light up on the map automatically.
+                      </p>
+                    </div>
+                  )}
+
+                  {!areasOk ? (
+                    <p className="mt-4 text-xs text-[#F6F2E8]/55">
+                      Live pickup areas couldn&apos;t load right now, so every
+                      district is shown as a network node only.
+                    </p>
+                  ) : null}
+
+                  <div className="mt-6">
+                    <p className="metric text-[10px] font-semibold tracking-[0.16em] text-[#F6F2E8]/50 uppercase">
+                      Upazilas in {selectedDistrict.name}
+                    </p>
+                    {selectedDistrict.upazilas.length > 0 ? (
+                      <ul className="mt-3 flex max-h-44 flex-wrap gap-1.5 overflow-y-auto pr-1">
+                        {selectedDistrict.upazilas.map((upazila) => (
+                          <li
+                            key={upazila}
+                            className="rounded-full border border-[#F6F2E8]/12 bg-[#F6F2E8]/5 px-2.5 py-1 text-[11px] text-[#F6F2E8]/70"
+                          >
+                            {upazila}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-2 text-xs text-[#F6F2E8]/50">
+                        Upazila list coming soon for this district.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-[#F6F2E8]/15 p-8 text-center">
+                  <MapPinnedIcon
+                    aria-hidden="true"
+                    className="size-7 text-[#C9F26B]"
+                  />
+                  <p className="mt-3 font-display text-xl font-semibold">
+                    Pick a district
+                  </p>
+                  <p className="mt-1 max-w-sm text-sm text-[#F6F2E8]/60">
+                    Choose a district from the list, search for an upazila, or
+                    click a node on the map to see its active pickup areas.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed text-[#F6F2E8]/50">
+          <span>
+            Network lines show Bin Smart&apos;s national collection web. Live
+            pickup zones are highlighted from the current service-area catalog.
+            Map is stylised — not to scale.
+          </span>
+        </p>
+
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a
+            href="#service-area-finder"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#C9F26B] px-5 text-sm font-semibold text-[#10231B] transition-colors hover:bg-[#D8FA8A] focus-visible:ring-2 focus-visible:ring-[#F6F2E8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none"
+          >
+            Check your pickup area
+            <ArrowDownIcon aria-hidden="true" className="size-4" />
+          </a>
+          <a
+            href="mailto:hello@binsmart.example?subject=Bring%20Bin%20Smart%20to%20my%20city"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#F6F2E8]/20 px-5 text-sm font-semibold text-[#F6F2E8] transition-colors hover:border-[#C9F26B] hover:text-[#C9F26B] focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none"
+          >
+            Bring Bin Smart to your city
+            <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
