@@ -239,6 +239,10 @@ function MapCanvas({
   const webDrawn = true;
   const packetsOn = animate;
   const glowId = `coverage-glow-${uid}`;
+  const capitalCenter = PROJECTED_BY_ID.get(CAPITAL_ID)?.center ?? {
+    x: 360,
+    y: 320,
+  };
 
   const packetEdges = useMemo(
     () => NETWORK_EDGES.filter((edge) => edge.packet),
@@ -263,13 +267,47 @@ function MapCanvas({
           <stop offset="0%" stopColor="#E4FF9B" />
           <stop offset="100%" stopColor="#C9F26B" />
         </linearGradient>
-        <linearGradient id={`${glowId}-land`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#1D4B39" />
-          <stop offset="100%" stopColor="#143A2C" />
+        <linearGradient id={`${glowId}-land`} x1="0.1" y1="0" x2="0.9" y2="1">
+          <stop offset="0%" stopColor="#275C46" />
+          <stop offset="48%" stopColor="#184230" />
+          <stop offset="100%" stopColor="#0F3328" />
         </linearGradient>
+        <filter
+          id={`${glowId}-hub-glow`}
+          x="-60%"
+          y="-60%"
+          width="220%"
+          height="220%"
+        >
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="4.5"
+            floodColor="#C9F26B"
+            floodOpacity="0.45"
+          />
+        </filter>
       </defs>
 
       <ellipse cx="360" cy="380" rx="320" ry="330" fill={`url(#${glowId})`} />
+
+      {/* Orbit rings anchored on the capital for a live-network feel */}
+      <g aria-hidden="true" pointerEvents="none">
+        {[130, 225, 320].map((radius, index) => (
+          <circle
+            key={radius}
+            cx={capitalCenter.x}
+            cy={capitalCenter.y}
+            r={radius}
+            fill="none"
+            stroke="#C9F26B"
+            strokeOpacity={index === 0 ? 0.16 : index === 1 ? 0.1 : 0.055}
+            strokeWidth="0.9"
+            strokeDasharray={index === 1 ? "2 11" : undefined}
+            className={index === 1 ? "coverage-orbit" : undefined}
+          />
+        ))}
+      </g>
 
       {/* Extruded slab: dark base, mid layer, then top surfaces */}
       <g transform="translate(0 20)" fill="#06110D" opacity="0.95">
@@ -284,7 +322,7 @@ function MapCanvas({
       </g>
 
       {/* Top surfaces */}
-      <g>
+      <g style={{ filter: "drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55))" }}>
         {PROJECTED_DISTRICTS.map((district) => {
           const isLive = liveByDistrict.has(district.id);
           const isHub = HUB_DISTRICT_IDS.has(district.id);
@@ -324,10 +362,15 @@ function MapCanvas({
                   : isLive
                     ? isHub
                       ? 0.6
-                      : 0.5
+                      : 0.55
                     : 0.28
               }
               opacity={inFocus ? 1 : 0.28}
+              filter={
+                isLive && isHub && !isActive
+                  ? `url(#${glowId}-hub-glow)`
+                  : undefined
+              }
               className="cursor-pointer transition-[opacity,fill] duration-300 outline-none"
               onMouseEnter={() => onHover(district.id)}
               onMouseLeave={() => onHover(null)}
@@ -398,7 +441,8 @@ function MapCanvas({
       <g>
         {PROJECTED_DISTRICTS.map((district, index) => {
           const isLive = liveByDistrict.has(district.id);
-          const isHub = Array.from(HUB_IDS.values()).includes(district.id);
+          const isHub = HUB_DISTRICT_IDS.has(district.id);
+          const isCapital = district.id === CAPITAL_ID;
           const isActive = activeId === district.id;
           const haloColor = isLive ? "#C9F26B" : isHub ? "#72C7D9" : null;
           return (
@@ -407,10 +451,10 @@ function MapCanvas({
                 <circle
                   cx={district.center.x}
                   cy={district.center.y}
-                  r={isLive || isHub ? 6.5 : 4}
+                  r={isHub || isCapital ? 8 : isLive ? 6 : 4}
                   fill="none"
                   stroke={haloColor}
-                  strokeWidth="1.5"
+                  strokeWidth={isHub ? 1.7 : 1.4}
                   className="coverage-halo"
                   style={{ animationDelay: `${(index % 11) * 0.42}s` }}
                 />
@@ -424,16 +468,47 @@ function MapCanvas({
                   opacity="0.18"
                 />
               ) : null}
-              <circle
-                cx={district.center.x}
-                cy={district.center.y}
-                r={isActive ? 5.2 : isLive ? 4.2 : isHub ? 3.6 : 2.1}
-                fill={isLive ? "#C9F26B" : isHub ? "#F6F2E8" : "#F6F2E8"}
-                fillOpacity={isLive || isHub || isActive ? 1 : 0.5}
-                stroke={isLive ? "#10231B" : "#0B1B15"}
-                strokeWidth={isActive ? 1.8 : 1}
-                pointerEvents="none"
-              />
+              {isCapital ? (
+                <circle
+                  cx={district.center.x}
+                  cy={district.center.y}
+                  r="11.5"
+                  fill="none"
+                  stroke="#E4FF9B"
+                  strokeWidth="1.3"
+                  strokeOpacity="0.6"
+                  pointerEvents="none"
+                />
+              ) : null}
+              {isHub ? (
+                <>
+                  <circle
+                    cx={district.center.x}
+                    cy={district.center.y}
+                    r={isActive ? 6.8 : 5.8}
+                    fill="#10231B"
+                    pointerEvents="none"
+                  />
+                  <circle
+                    cx={district.center.x}
+                    cy={district.center.y}
+                    r={isActive ? 3.8 : 3.2}
+                    fill="#E4FF9B"
+                    pointerEvents="none"
+                  />
+                </>
+              ) : (
+                <circle
+                  cx={district.center.x}
+                  cy={district.center.y}
+                  r={isActive ? 5.2 : 3.4}
+                  fill={isLive ? "#C9F26B" : "#F6F2E8"}
+                  fillOpacity={isLive || isActive ? 1 : 0.5}
+                  stroke={isLive ? "#10231B" : "#0B1B15"}
+                  strokeWidth={isActive ? 1.8 : 1.1}
+                  pointerEvents="none"
+                />
+              )}
               {isActive && !isHub ? (
                 <circle
                   cx={district.center.x}
@@ -467,8 +542,14 @@ function MapCanvas({
               key={`label-${hubId}`}
               x={district.center.x + offset[0]}
               y={district.center.y + offset[1]}
-              opacity={focusDivision === "all" || division === focusDivision ? 0.9 : 0.25}
-              className="tracking-[0.06em] uppercase"
+              opacity={focusDivision === "all" || division === focusDivision ? 0.92 : 0.25}
+              stroke="#081712"
+              strokeWidth="3"
+              strokeOpacity="0.9"
+              strokeLinejoin="round"
+              paintOrder="stroke"
+              letterSpacing="0.08em"
+              className="uppercase"
             >
               {division}
             </text>
@@ -504,7 +585,7 @@ function DistrictOverlay({
 }: {
   districtId: string | null;
   liveAreas: Map<string, PublicArea[]>;
-  variant?: "overlay" | "inline";
+  variant?: "overlay" | "inline" | "dock";
 }) {
   if (!districtId) return null;
   const info = BANGLADESH_DISTRICTS.find((item) => item.id === districtId);
@@ -512,6 +593,52 @@ function DistrictOverlay({
   const areas = liveAreas.get(districtId) ?? [];
   const live = areas.length > 0;
   const isOverlay = variant === "overlay";
+
+  if (variant === "dock") {
+    const shown = areas.slice(0, 4);
+    return (
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-[1.75rem] border border-[#F6F2E8]/10 bg-[#0F251D]/75 px-5 py-3.5 text-[#F6F2E8]">
+        <div className="min-w-[7.5rem]">
+          <p className="metric text-[10px] tracking-[0.16em] text-[#C9F26B] uppercase">
+            {info.division} division
+          </p>
+          <div className="mt-0.5 flex items-center gap-2">
+            <p className="font-display text-lg leading-tight font-semibold tracking-[-0.02em]">
+              {info.name}
+            </p>
+            <StatusPill live={live} />
+          </div>
+        </div>
+        <p className="max-w-[12rem] text-xs leading-relaxed text-[#F6F2E8]/70">
+          {live
+            ? `${areas.length} pickup ${areas.length === 1 ? "area" : "areas"} accepting requests.`
+            : "No active pickup area in this district yet."}
+        </p>
+        {areas.length > 0 ? (
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+            {shown.map((area) => (
+              <span
+                key={area.id}
+                className="rounded-full bg-[#C9F26B]/15 px-2.5 py-1 text-[11px] text-[#C9F26B]"
+              >
+                {area.name}
+              </span>
+            ))}
+            {areas.length > shown.length ? (
+              <span className="px-1 text-[11px] text-[#F6F2E8]/60">
+                +{areas.length - shown.length} more
+              </span>
+            ) : null}
+          </div>
+        ) : (
+          <div className="flex-1" />
+        )}
+        <p className="metric ml-auto shrink-0 text-[10px] tracking-wide text-[#F6F2E8]/45 uppercase">
+          {info.upazilas.length} upazilas
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -929,11 +1056,12 @@ export function BangladeshCoverageMap({
                   </div>
                 </div>
 
-                {/* Map panel */}
-                <div className="relative col-span-8 overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F]">
+                {/* Map panel + docked details for the active district */}
+                <div className="col-span-8 flex min-h-0 flex-col gap-3">
+                <div className="relative min-h-0 flex-1 overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F]">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(201,242,107,0.08),transparent_58%)]"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(201,242,107,0.1),transparent_58%)]"
                   />
                   <motion.div
                     style={{ scale: cameraScale, y: cameraY }}
@@ -951,11 +1079,6 @@ export function BangladeshCoverageMap({
                     </p>
                   </div>
 
-                  <DistrictOverlay
-                    districtId={activeId}
-                    liveAreas={liveByDistrict}
-                  />
-
                   <div className="pointer-events-none absolute bottom-5 left-5 z-10 hidden max-w-[calc(100%-2.5rem)] rounded-2xl border border-[#F6F2E8]/12 bg-[#0B1B15]/82 px-4 py-2.5 backdrop-blur-sm xl:block">
                     <NetworkLegend liveDistrictCount={liveDistrictCount} />
                   </div>
@@ -969,6 +1092,15 @@ export function BangladeshCoverageMap({
                       Scroll to explore
                     </span>
                   </div>
+                  </div>
+
+                  {activeId ? (
+                    <DistrictOverlay
+                      districtId={activeId}
+                      liveAreas={liveByDistrict}
+                      variant="dock"
+                    />
+                  ) : null}
                 </div>
               </div>
             </div>

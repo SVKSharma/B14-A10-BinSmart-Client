@@ -352,6 +352,19 @@
   animation: coverage-halo 3.8s ease-out infinite;
 }
 
+/* Slow orbit ring around the capital hub. */
+@keyframes coverage-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.coverage-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coverage-orbit 90s linear infinite;
+}
+
 /* A request packet travelling along a network arc (paths use pathLength=100). */
 @keyframes coverage-packet {
   from {
@@ -512,6 +525,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .coverage-halo,
+  .coverage-orbit,
   .coverage-packet,
   .coverage-edge-breathe,
   .animate-live-ping,

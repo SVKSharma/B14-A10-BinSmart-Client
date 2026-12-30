@@ -308,46 +308,103 @@ function TruckScene({
 /* -------------------------------------------------------------------------- */
 
 function MobileRoute() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ["start center", "end center"],
+  });
+  const [activeStep, setActiveStep] = useState(0);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const next = Math.min(
+      STEPS.length - 1,
+      Math.max(0, Math.floor(latest * STEPS.length)),
+    );
+    setActiveStep((current) => (current === next ? current : next));
+  });
+
   return (
     <div className="mt-8 px-5 sm:px-8 lg:hidden" data-mobile-route>
-      <div className="relative mx-auto w-full max-w-2xl">
+      <div ref={trackRef} className="relative mx-auto w-full max-w-2xl">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-8 bottom-8 left-[1.375rem] w-px border-l border-dashed border-primary/25"
+          className="pointer-events-none absolute top-8 bottom-8 left-[1.375rem] w-[2px] rounded-full bg-primary/12"
+        />
+        <motion.span
+          aria-hidden="true"
+          style={{ scaleY: scrollYProgress }}
+          className="pointer-events-none absolute top-8 bottom-8 left-[1.375rem] w-[2px] origin-top rounded-full bg-gradient-to-b from-primary via-primary to-primary/40 shadow-[0_0_14px_rgba(21,94,67,0.35)]"
         />
         <ol className="relative space-y-4">
-        {STEPS.map((step) => (
-          <li
-            key={step.number}
-            data-how-step={step.number}
-            className="relative flex gap-3 sm:gap-4"
-          >
-            <span
-              aria-hidden="true"
-              className="metric relative z-10 mt-4 flex size-11 shrink-0 items-center justify-center rounded-full bg-[#10231B] text-[11px] font-semibold text-[#C9F26B] ring-4 ring-background"
+        {STEPS.map((step, index) => {
+          const active = index === activeStep;
+          const passed = index < activeStep;
+          return (
+            <motion.li
+              key={step.number}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              data-how-step={step.number}
+              data-active={active ? "true" : "false"}
+              data-reveal
+              className="relative flex gap-3 sm:gap-4"
             >
-              {step.number}
-            </span>
-            <article className="min-w-0 flex-1 overflow-hidden rounded-[1.75rem] bg-card text-card-foreground shadow-[0_18px_40px_-34px_rgba(16,35,27,0.5)] ring-1 ring-foreground/10">
-              <div className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_8rem] sm:gap-x-4 sm:p-5">
-                <div className="min-w-0 sm:col-start-1 sm:row-start-1">
-                  <p className="metric text-[10px] font-semibold tracking-[0.16em] text-primary uppercase">
-                    {step.eyebrow}
+              <motion.span
+                aria-hidden="true"
+                animate={{
+                  scale: active ? 1.08 : 1,
+                  backgroundColor: active || passed ? LIME : INK,
+                  color: active || passed ? INK : LIME,
+                }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  "metric relative z-10 mt-4 flex size-11 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ring-4 ring-background",
+                  active && "shadow-[0_0_0_6px_rgba(201,242,107,0.18)]",
+                )}
+              >
+                {passed ? <CheckIcon className="size-4" /> : step.number}
+              </motion.span>
+              <motion.article
+                animate={{
+                  y: active ? -1 : 0,
+                }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  "min-w-0 flex-1 overflow-hidden rounded-[1.75rem] bg-card text-card-foreground ring-1 transition-[box-shadow,ring-color] duration-500",
+                  active
+                    ? "shadow-[0_22px_45px_-30px_rgba(16,35,27,0.55)] ring-primary/35"
+                    : "shadow-[0_18px_40px_-34px_rgba(16,35,27,0.5)] ring-foreground/10",
+                )}
+              >
+                <div className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_8rem] sm:gap-x-4 sm:p-5">
+                  <div className="min-w-0 sm:col-start-1 sm:row-start-1">
+                    <p className="metric text-[10px] font-semibold tracking-[0.16em] text-primary uppercase">
+                      {step.eyebrow}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
+                      {step.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted-foreground sm:col-start-1 sm:row-start-2">
+                    {step.description}
                   </p>
-                  <h3 className="mt-1.5 font-display text-xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
-                    {step.title}
-                  </h3>
+                  <motion.div
+                    animate={{
+                      scale: active ? 1.05 : 1,
+                      rotate: active ? -1.5 : 0,
+                    }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-28 max-w-full sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:w-full sm:self-center"
+                  >
+                    {step.art}
+                  </motion.div>
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground sm:col-start-1 sm:row-start-2">
-                  {step.description}
-                </p>
-                <div className="w-28 max-w-full sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:w-full sm:self-center">
-                  {step.art}
-                </div>
-              </div>
-            </article>
-          </li>
-        ))}
+              </motion.article>
+            </motion.li>
+          );
+        })}
         <li className="pl-14 sm:pl-[3.75rem]">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-card/60 px-4 py-3.5 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
@@ -371,8 +428,9 @@ function MobileRoute() {
 /**
  * Home section: five verified pickup steps told as a scroll-scrubbed truck
  * journey on desktop. Mobile uses a single vertical route with one unique
- * illustration per step and no sticky positioning, so nothing overlaps the
- * next section. Reduced-motion users get the full vertical timeline.
+ * illustration per step, a scroll-driven progress spine, active step markers
+ * and card reveals — no sticky positioning, so nothing overlaps the next
+ * section. Reduced-motion users get the full vertical timeline.
  */
 export function HomeHowItWorks() {
   const sectionRef = useRef<HTMLDivElement>(null);
