@@ -47,7 +47,8 @@ function ChangePasswordForm({ nextParam }: { nextParam: string | null }) {
       newPassword: "",
       confirmPassword: "",
     },
-    mode: "onTouched",
+    mode: "onSubmit",
+    reValidateMode: "onChange",
   });
 
   async function onSubmit(values: ChangePasswordValues) {

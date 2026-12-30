@@ -42,7 +42,8 @@ function CompleteProfileForm({ nextParam }: { nextParam: string | null }) {
       name: user?.name ?? "",
       phone: user?.phone ?? "",
     },
-    mode: "onTouched",
+    mode: "onSubmit",
+    reValidateMode: "onChange",
   });
 
   async function onSubmit(values: CompleteProfileValues) {

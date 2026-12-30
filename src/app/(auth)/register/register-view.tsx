@@ -69,7 +69,10 @@ function RegisterForm({ nextParam }: { nextParam: string | null }) {
       password: "",
       confirmPassword: "",
     },
-    mode: "onTouched",
+    // Avoid blur-time error messages shifting fields while the pointer is
+    // moving to the next input; revalidate as the user fixes them.
+    mode: "onSubmit",
+    reValidateMode: "onChange",
   });
 
   async function onSubmit(values: RegisterValues) {

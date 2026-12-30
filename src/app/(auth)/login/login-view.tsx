@@ -49,7 +49,10 @@ function LoginForm({ nextParam }: { nextParam: string | null }) {
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
-    mode: "onTouched",
+    // Validate when the user submits, then revalidate on change. Blur-time
+    // errors shift the next field out from under the pointer mid-click.
+    mode: "onSubmit",
+    reValidateMode: "onChange",
   });
 
   async function onSubmit(values: LoginValues) {
