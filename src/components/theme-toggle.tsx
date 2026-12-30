@@ -27,14 +27,14 @@ export function ThemeToggle({ className }: { className?: string }) {
   const mounted = useMounted();
 
   const CurrentIcon = !mounted
-    ? MonitorIcon
+    ? MoonIcon
     : theme === "light"
       ? SunIcon
       : theme === "dark"
         ? MoonIcon
         : MonitorIcon;
 
-  const currentPreference = mounted ? (theme ?? "system") : "system";
+  const currentPreference = mounted ? (theme ?? "dark") : "dark";
   const currentDescription = !mounted
     ? "Change color theme"
     : `Color theme: ${currentPreference}${resolvedTheme ? ` (${resolvedTheme})` : ""}`;
