@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import Image from "next/image";
 import {
   AppleIcon,
+  ArrowDownIcon,
   CircleAlertIcon,
   CupSodaIcon,
   CylinderIcon,
@@ -13,6 +19,12 @@ import {
   WineIcon,
   type LucideIcon,
 } from "lucide-react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { cn } from "cn";
 import { formatTakaFromPoisha } from "@/lib/format";
 import type { PublicCategory } from "@/lib/public-types";
@@ -114,6 +126,90 @@ const GUIDE_ITEMS: readonly GuideItem[] = [
   },
 ];
 
+interface DeckTheme {
+  bg: string;
+  text: string;
+  subtle: string;
+  accentBg: string;
+  accentText: string;
+  softBg: string;
+  border: string;
+  noteBg: string;
+}
+
+const DECK_THEMES: readonly DeckTheme[] = [
+  {
+    bg: "#FFFDF7",
+    text: "#10231B",
+    subtle: "rgba(16, 35, 27, 0.68)",
+    accentBg: "#C9F26B",
+    accentText: "#10231B",
+    softBg: "rgba(16, 35, 27, 0.055)",
+    border: "rgba(16, 35, 27, 0.12)",
+    noteBg: "rgba(229, 107, 74, 0.16)",
+  },
+  {
+    bg: "#C9F26B",
+    text: "#10231B",
+    subtle: "rgba(16, 35, 27, 0.7)",
+    accentBg: "#10231B",
+    accentText: "#C9F26B",
+    softBg: "rgba(16, 35, 27, 0.075)",
+    border: "rgba(16, 35, 27, 0.16)",
+    noteBg: "rgba(229, 107, 74, 0.22)",
+  },
+  {
+    bg: "#72C7D9",
+    text: "#10231B",
+    subtle: "rgba(16, 35, 27, 0.7)",
+    accentBg: "#10231B",
+    accentText: "#72C7D9",
+    softBg: "rgba(16, 35, 27, 0.075)",
+    border: "rgba(16, 35, 27, 0.16)",
+    noteBg: "rgba(229, 107, 74, 0.2)",
+  },
+  {
+    bg: "#F6F2E8",
+    text: "#10231B",
+    subtle: "rgba(16, 35, 27, 0.68)",
+    accentBg: "#155E43",
+    accentText: "#F6F2E8",
+    softBg: "rgba(16, 35, 27, 0.055)",
+    border: "rgba(16, 35, 27, 0.12)",
+    noteBg: "rgba(229, 107, 74, 0.16)",
+  },
+  {
+    bg: "#10231B",
+    text: "#F6F2E8",
+    subtle: "rgba(246, 242, 232, 0.68)",
+    accentBg: "#C9F26B",
+    accentText: "#10231B",
+    softBg: "rgba(246, 242, 232, 0.075)",
+    border: "rgba(246, 242, 232, 0.15)",
+    noteBg: "rgba(229, 107, 74, 0.2)",
+  },
+  {
+    bg: "#E56B4A",
+    text: "#10231B",
+    subtle: "rgba(16, 35, 27, 0.72)",
+    accentBg: "#10231B",
+    accentText: "#E56B4A",
+    softBg: "rgba(16, 35, 27, 0.085)",
+    border: "rgba(16, 35, 27, 0.16)",
+    noteBg: "rgba(16, 35, 27, 0.14)",
+  },
+  {
+    bg: "#155E43",
+    text: "#F6F2E8",
+    subtle: "rgba(246, 242, 232, 0.72)",
+    accentBg: "#C9F26B",
+    accentText: "#10231B",
+    softBg: "rgba(246, 242, 232, 0.085)",
+    border: "rgba(246, 242, 232, 0.16)",
+    noteBg: "rgba(229, 107, 74, 0.24)",
+  },
+];
+
 function GuideEmptyState() {
   return (
     <div className="rounded-[2rem] border border-dashed border-border bg-card p-6 sm:p-8">
@@ -134,38 +230,54 @@ export function MaterialSortingGuideSkeleton() {
     <div
       role="status"
       aria-label="Loading material sorting guide"
-      className="rounded-[2.5rem] bg-card p-4 ring-1 ring-foreground/10 sm:p-6 lg:p-8"
+      className="rounded-[2.5rem] bg-card p-4 ring-1 ring-foreground/10 sm:p-6 lg:p-7"
     >
-      <div aria-hidden="true" className="grid gap-5 lg:grid-cols-12 lg:gap-8">
-        <div className="space-y-3 lg:col-span-5">
-          <div className="h-5 w-40 rounded-full bg-muted" />
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-            {[0, 1, 2, 3, 4, 5].map((item) => (
-              <div key={item} className="h-14 rounded-2xl bg-muted" />
-            ))}
+      <div aria-hidden="true">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-2.5">
+            <div className="h-3.5 w-32 rounded-full bg-muted" />
+            <div className="h-8 w-72 max-w-full rounded-2xl bg-muted" />
+            <div className="h-3.5 w-80 max-w-full rounded-full bg-muted" />
           </div>
+          <div className="h-9 w-36 rounded-full bg-muted" />
         </div>
-        <div className="lg:col-span-7">
-          <div className="flex h-full min-h-80 flex-col gap-4 rounded-[2rem] bg-muted/60 p-6">
-            <div className="flex items-center gap-4">
-              <div className="size-20 shrink-0 rounded-2xl bg-muted sm:size-24" />
-              <div className="flex-1 space-y-2.5">
-                <div className="h-3 w-24 rounded-full bg-muted" />
-                <div className="h-7 w-2/3 rounded-full bg-muted" />
-                <div className="h-3 w-40 rounded-full bg-muted" />
+        <div className="mt-5 flex flex-wrap gap-2">
+          {[82, 96, 76, 88, 98, 86, 104].map((width, index) => (
+            <div
+              key={index}
+              className="h-9 rounded-full bg-muted"
+              style={{ width }}
+            />
+          ))}
+        </div>
+        <div className="mt-6 space-y-4">
+          {[0, 1].map((item) => (
+            <div
+              key={item}
+              className="rounded-[2.25rem] bg-muted/55 p-5 ring-1 ring-foreground/10 sm:p-7"
+            >
+              <div className="flex items-center justify-between gap-4">
+                <div className="h-7 w-32 rounded-full bg-muted" />
+                <div className="size-12 rounded-2xl bg-muted" />
+              </div>
+              <div className="mt-5 grid gap-6 lg:grid-cols-12">
+                <div className="space-y-3 lg:col-span-5">
+                  <div className="h-3.5 w-20 rounded-full bg-muted" />
+                  <div className="h-9 w-2/3 rounded-2xl bg-muted" />
+                  <div className="h-20 w-full rounded-2xl bg-muted" />
+                  <div className="h-4 w-full rounded-full bg-muted" />
+                  <div className="h-4 w-4/5 rounded-full bg-muted" />
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+                  <div className="h-44 rounded-2xl bg-muted" />
+                  <div className="space-y-4">
+                    <div className="h-24 rounded-2xl bg-muted" />
+                    <div className="h-16 rounded-2xl bg-muted" />
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="h-4 w-full rounded-full bg-muted" />
-            <div className="h-4 w-4/5 rounded-full bg-muted" />
-            <div className="mt-auto grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2.5">
-                <div className="h-4 w-24 rounded-full bg-muted" />
-                <div className="h-3.5 w-full rounded-full bg-muted" />
-                <div className="h-3.5 w-5/6 rounded-full bg-muted" />
-              </div>
-              <div className="h-24 rounded-2xl bg-muted" />
-            </div>
-          </div>
+          ))}
         </div>
       </div>
       <span className="sr-only">Loading material sorting guide…</span>
@@ -173,11 +285,288 @@ export function MaterialSortingGuideSkeleton() {
   );
 }
 
+function DeckCard({
+  item,
+  category,
+  index,
+  total,
+  theme,
+  active,
+}: {
+  item: GuideItem;
+  category: PublicCategory;
+  index: number;
+  total: number;
+  theme: DeckTheme;
+  active: boolean;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const reduced = Boolean(reduceMotion);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start 0.96", "start 0.36"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 44, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 0.95, 1]);
+  const opacity = useTransform(
+    scrollYProgress,
+    [0, 0.7],
+    [reduced ? 1 : 0.45, 1],
+  );
+  const Icon = item.icon;
+  const shownExamples = category.acceptedExamples.slice(0, 6);
+  const cardNumber = String(index + 1).padStart(2, "0");
+  const totalNumber = String(total).padStart(2, "0");
+
+  return (
+    <div
+      ref={cardRef}
+      id={`guide-card-${item.id}`}
+      data-guide-card={item.id}
+      data-active={active ? "true" : "false"}
+      className="deck-card scroll-mt-28"
+      style={{ "--deck-offset": `${index * 10}px` } as CSSProperties}
+    >
+      <motion.article
+        style={{ y, scale, opacity }}
+        aria-labelledby={`guide-card-title-${item.id}`}
+        className="relative overflow-hidden rounded-[2.25rem] p-5 shadow-[0_28px_60px_-36px_rgba(16,35,27,0.65)] ring-1 ring-black/10 sm:p-7 lg:rounded-[2.5rem] lg:p-8"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10"
+          style={{ backgroundColor: theme.bg }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 -z-10 size-56 rounded-full border-[26px] opacity-60"
+          style={{ borderColor: theme.softBg }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-16 -z-10 size-48 rounded-full opacity-70 blur-3xl"
+          style={{ backgroundColor: theme.softBg }}
+        />
+
+        <div className="relative" style={{ color: theme.text }}>
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span
+                className="metric rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase"
+                style={{
+                  backgroundColor: theme.accentBg,
+                  color: theme.accentText,
+                }}
+              >
+                Card {cardNumber} / {totalNumber}
+              </span>
+              <span
+                className="metric text-[10px] tracking-[0.14em] uppercase"
+                style={{ color: theme.subtle }}
+              >
+                {category.name}
+              </span>
+            </div>
+            <span
+              aria-hidden="true"
+              className="flex size-12 shrink-0 items-center justify-center rounded-2xl"
+              style={{ backgroundColor: theme.softBg }}
+            >
+              <Icon className="size-5" />
+            </span>
+          </div>
+
+          <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="flex flex-col lg:col-span-5">
+              <p
+                className="metric text-[10px] font-semibold tracking-[0.16em] uppercase"
+                style={{ color: theme.subtle }}
+              >
+                What are you clearing out?
+              </p>
+              <h3
+                id={`guide-card-title-${item.id}`}
+                className="mt-1.5 font-display text-3xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-4xl"
+              >
+                {item.label}
+              </h3>
+
+              <div
+                className="mt-4 flex items-center gap-3.5 rounded-2xl border p-3"
+                style={{
+                  backgroundColor: theme.softBg,
+                  borderColor: theme.border,
+                }}
+              >
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#E8D9BE] ring-1 ring-black/10 sm:size-[4.5rem]">
+                  <Image
+                    src={category.image.url}
+                    alt={`${category.name} illustration`}
+                    fill
+                    unoptimized
+                    sizes="72px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p
+                    className="metric text-[10px] tracking-[0.16em] uppercase"
+                    style={{ color: theme.subtle }}
+                  >
+                    This belongs with
+                  </p>
+                  <p className="mt-1 font-display text-xl leading-tight font-semibold tracking-[-0.03em] sm:text-2xl">
+                    {category.name}
+                  </p>
+                  <p
+                    className="metric mt-1.5 flex flex-wrap items-center gap-x-1.5 text-xs"
+                    style={{ color: theme.subtle }}
+                  >
+                    <span className="inline-flex items-center gap-1">
+                      <Icon aria-hidden="true" className="size-3.5" />
+                      {item.label}
+                    </span>
+                    <span aria-hidden="true" className="opacity-40">
+                      ·
+                    </span>
+                    {formatTakaFromPoisha(category.pricePerKgPoisha)} / kg
+                  </p>
+                </div>
+              </div>
+
+              <p
+                className="mt-4 text-sm leading-relaxed"
+                style={{ color: theme.subtle }}
+              >
+                {category.description}
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              <div
+                className="rounded-2xl border p-4"
+                style={{
+                  backgroundColor: theme.softBg,
+                  borderColor: theme.border,
+                }}
+              >
+                <p className="metric text-[10px] font-semibold tracking-[0.16em] uppercase">
+                  Before handover
+                </p>
+                <ol className="mt-2.5 space-y-2.5">
+                  {item.prep.map((step, stepIndex) => (
+                    <li
+                      key={step}
+                      className="flex gap-2.5 text-sm leading-snug"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="metric flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
+                        style={{
+                          backgroundColor: theme.accentBg,
+                          color: theme.accentText,
+                        }}
+                      >
+                        {stepIndex + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="space-y-3">
+                <div
+                  className="rounded-2xl border p-4"
+                  style={{
+                    backgroundColor: theme.noteBg,
+                    borderColor: theme.border,
+                  }}
+                >
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase">
+                    <CircleAlertIcon
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    />
+                    Keep out
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed">
+                    {item.keepOut}
+                  </p>
+                </div>
+
+                <div
+                  className="rounded-2xl border p-4"
+                  style={{
+                    backgroundColor: theme.softBg,
+                    borderColor: theme.border,
+                  }}
+                >
+                  <p
+                    className="metric text-[10px] font-semibold tracking-[0.16em] uppercase"
+                    style={{ color: theme.subtle }}
+                  >
+                    Accepted examples
+                  </p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {shownExamples.map((example, exampleIndex) => (
+                      <li
+                        key={`${example}-${exampleIndex}`}
+                        className="rounded-full border px-2.5 py-1 text-xs"
+                        style={{
+                          backgroundColor: theme.bg,
+                          borderColor: theme.border,
+                        }}
+                      >
+                        {example}
+                      </li>
+                    ))}
+                    {category.acceptedExamples.length > shownExamples.length ? (
+                      <li
+                        className="rounded-full px-2 py-1 text-xs"
+                        style={{ color: theme.subtle }}
+                      >
+                        +{category.acceptedExamples.length - shownExamples.length}{" "}
+                        more
+                      </li>
+                    ) : null}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs"
+            style={{ borderColor: theme.border, color: theme.subtle }}
+          >
+            <p>
+              General guidance only — the collector&apos;s final check at
+              handover decides what is accepted.
+            </p>
+            <span className="metric inline-flex items-center gap-1.5 text-[10px] tracking-[0.12em] uppercase">
+              {index < total - 1 ? (
+                <>
+                  Next card stacks below
+                  <ArrowDownIcon aria-hidden="true" className="size-3.5" />
+                </>
+              ) : (
+                "End of the deck"
+              )}
+            </span>
+          </div>
+        </div>
+      </motion.article>
+    </div>
+  );
+}
+
 /**
- * Extra Home section: an interactive Material Sorting Guide. Items are only
- * offered when their material is an active catalog category, and the result
- * reads the category's live name, rate, image and accepted examples from the
- * public API payload.
+ * Extra Home section: an interactive Material Sorting Guide built as a
+ * scroll-driven deck of field cards. Items are only offered when their
+ * material is an active catalog category, and each card reads the category's
+ * live name, rate, image and accepted examples from the public API payload.
  */
 export function MaterialSortingGuide({
   categories,
@@ -190,214 +579,159 @@ export function MaterialSortingGuide({
   const availableItems = GUIDE_ITEMS.filter((item) =>
     categoryBySlug.has(item.slug),
   );
-
-  const [selectedId, setSelectedId] = useState(
+  const itemKey = availableItems.map((item) => item.id).join("|");
+  const deckRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const [activeId, setActiveId] = useState(
     () => availableItems[0]?.id ?? "",
   );
-  const selectedItem =
-    availableItems.find((item) => item.id === selectedId) ??
-    availableItems[0];
-  const selectedCategory = selectedItem
-    ? categoryBySlug.get(selectedItem.slug)
-    : undefined;
 
-  if (!selectedItem || !selectedCategory) {
+  useEffect(() => {
+    if (!itemKey) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const deck = deckRef.current;
+      if (!deck) return;
+      const cards = Array.from(
+        deck.querySelectorAll<HTMLElement>("[data-guide-card]"),
+      );
+      if (cards.length === 0) return;
+      const threshold = window.innerHeight * 0.44;
+      let current = cards[0]?.dataset.guideCard ?? "";
+      for (const card of cards) {
+        if (card.getBoundingClientRect().top <= threshold) {
+          current = card.dataset.guideCard ?? current;
+        }
+      }
+      setActiveId((previous) => (previous === current ? previous : current));
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [itemKey]);
+
+  if (availableItems.length === 0) {
     return <GuideEmptyState />;
   }
 
-  const SelectedIcon = selectedItem.icon;
-  const selectedPosition =
-    availableItems.findIndex((item) => item.id === selectedItem.id) + 1;
-  const shownExamples = selectedCategory.acceptedExamples.slice(0, 6);
+  const activeCardId = availableItems.some((item) => item.id === activeId)
+    ? activeId
+    : (availableItems[0]?.id ?? "");
+
+  function jumpToCard(id: string) {
+    setActiveId(id);
+    const deck = deckRef.current;
+    const card = document.getElementById(`guide-card-${id}`);
+    if (!deck || !card) return;
+    const index = availableItems.findIndex((item) => item.id === id);
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
+    const stickyTop = desktop ? 94 + Math.max(index, 0) * 10 : 88;
+    const deckTop = deck.getBoundingClientRect().top + window.scrollY;
+    const targetTop = Math.max(
+      0,
+      deckTop + card.offsetTop - stickyTop,
+    );
+    window.scrollTo({
+      top: targetTop,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }
 
   return (
-    <div className="rounded-[2.5rem] bg-card p-4 text-card-foreground ring-1 ring-foreground/10 sm:p-6 lg:p-8">
-      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-        <div className="flex flex-col lg:col-span-5">
-          <div className="flex items-center gap-2.5">
-            <span className="metric rounded-full bg-accent px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-accent-foreground uppercase">
-              Step 1
-            </span>
-            <h3 className="font-display text-xl leading-tight font-semibold tracking-[-0.025em] sm:text-2xl">
-              What are you clearing out?
-            </h3>
-          </div>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Pick a household item to see which active category takes it and
-            how to prepare it for handover.
+    <div className="rounded-[2.5rem] bg-card p-4 text-card-foreground ring-1 ring-foreground/10 sm:p-6 lg:p-7">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-2xl">
+          <p className="metric text-[11px] font-semibold tracking-[0.18em] text-primary uppercase">
+            Field guide deck
           </p>
-
-          <div
-            role="group"
-            aria-label="Choose an item to sort"
-            className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1"
-          >
-            {availableItems.map((item) => {
-              const Icon = item.icon;
-              const active = item.id === selectedItem.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={active}
-                  data-guide-item={item.id}
-                  onClick={() => setSelectedId(item.id)}
-                  className={cn(
-                    "flex min-h-14 w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left text-sm font-medium transition-[background-color,border-color,color,box-shadow] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card motion-reduce:transition-none",
-                    active
-                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                      : "border-border/80 bg-muted/35 text-foreground hover:border-primary/40 hover:bg-muted",
-                  )}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "flex size-8 shrink-0 items-center justify-center rounded-xl",
-                      active
-                        ? "bg-primary-foreground/15 text-primary-foreground"
-                        : "bg-card text-primary ring-1 ring-foreground/10",
-                    )}
-                  >
-                    <Icon className="size-4" />
-                  </span>
-                  <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "size-2 shrink-0 rounded-full",
-                      active ? "bg-primary-foreground" : "bg-border",
-                    )}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            The list follows active materials only, so you won&apos;t see a
-            category that isn&apos;t open for collection yet.
+          <h3 className="mt-1.5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-3xl">
+            Flip through {availableItems.length} everyday items.
+          </h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+            Scroll to deal the cards one by one, or jump straight to the item
+            you&apos;re holding.
           </p>
         </div>
-
-        <div className="lg:col-span-7">
-          <div
-            aria-live="polite"
-            data-guide-result={selectedCategory.slug}
-            className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-[#F6F2E8] p-5 text-[#10231B] ring-1 ring-[#10231B]/10 sm:p-7"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-16 -right-14 size-44 rounded-full border-[20px] border-[#10231B]/5"
-            />
-            <div className="relative flex flex-wrap items-start justify-between gap-4">
-              <div className="flex min-w-0 items-center gap-4">
-                <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-[#E8D9BE] ring-1 ring-[#10231B]/10 sm:size-24">
-                  <Image
-                    src={selectedCategory.image.url}
-                    alt={`${selectedCategory.name} illustration`}
-                    fill
-                    unoptimized
-                    sizes="96px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="metric text-[10px] font-medium tracking-[0.18em] text-[#10231B]/70 uppercase">
-                    This belongs with
-                  </p>
-                  <h3 className="mt-1 font-display text-2xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-3xl">
-                    {selectedCategory.name}
-                  </h3>
-                  <p className="metric mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#10231B]/65">
-                    <SelectedIcon aria-hidden="true" className="size-3.5" />
-                    {selectedItem.label}
-                    <span aria-hidden="true" className="text-[#10231B]/30">
-                      ·
-                    </span>
-                    {formatTakaFromPoisha(selectedCategory.pricePerKgPoisha)} / kg
-                  </p>
-                </div>
-              </div>
-              <span className="metric shrink-0 rounded-full bg-[#C9F26B] px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-[#10231B] uppercase ring-1 ring-[#10231B]/10">
-                Item {selectedPosition} of {availableItems.length}
-              </span>
-            </div>
-
-            <p className="relative mt-5 text-sm leading-relaxed text-[#10231B]/70">
-              {selectedCategory.description}
-            </p>
-
-            <div className="relative mt-5 grid gap-5 sm:grid-cols-2">
-              <div>
-                <p className="metric text-[10px] font-semibold tracking-[0.16em] text-[#155E43] uppercase">
-                  Before handover
-                </p>
-                <ol className="mt-2.5 space-y-2.5">
-                  {selectedItem.prep.map((step, index) => (
-                    <li
-                      key={step}
-                      className="flex gap-2.5 text-sm leading-snug text-[#10231B]/85"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="metric flex size-5 shrink-0 items-center justify-center rounded-full bg-[#10231B] text-[10px] font-medium text-[#C9F26B]"
-                      >
-                        {index + 1}
-                      </span>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="space-y-4">
-                <div className="rounded-2xl bg-[#E56B4A]/15 p-4 ring-1 ring-[#10231B]/10">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#10231B] uppercase">
-                    <CircleAlertIcon
-                      aria-hidden="true"
-                      className="size-4 text-[#B54020]"
-                    />
-                    Keep out
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#10231B]/80">
-                    {selectedItem.keepOut}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="metric text-[10px] font-semibold tracking-[0.16em] text-[#10231B]/70 uppercase">
-                    Accepted examples
-                  </p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {shownExamples.map((example, index) => (
-                      <li
-                        key={`${example}-${index}`}
-                        className="rounded-full bg-[#FFFDF7] px-2.5 py-1 text-xs text-[#10231B]/80 ring-1 ring-[#10231B]/10"
-                      >
-                        {example}
-                      </li>
-                    ))}
-                    {selectedCategory.acceptedExamples.length >
-                    shownExamples.length ? (
-                      <li className="rounded-full px-2 py-1 text-xs text-[#10231B]/70">
-                        +
-                        {selectedCategory.acceptedExamples.length -
-                          shownExamples.length}{" "}
-                        more
-                      </li>
-                    ) : null}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <p className="relative mt-6 border-t border-[#10231B]/10 pt-4 text-xs leading-relaxed text-[#10231B]/70">
-              General guidance only — the collector&apos;s final check at
-              handover decides what is accepted.
-            </p>
-          </div>
-        </div>
+        <p className="metric inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-accent px-3.5 py-2 text-[10px] font-semibold tracking-[0.12em] text-accent-foreground uppercase ring-1 ring-foreground/10 sm:self-end">
+          <span
+            aria-hidden="true"
+            className="size-1.5 rounded-full bg-primary"
+          />
+          Scroll to deal the deck
+          <ArrowDownIcon aria-hidden="true" className="size-3.5" />
+        </p>
       </div>
+
+      <div
+        role="group"
+        aria-label="Jump to a field guide card"
+        className="mt-5 flex flex-wrap gap-2"
+      >
+        {availableItems.map((item) => {
+          const Icon = item.icon;
+          const active = item.id === activeCardId;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={active}
+              data-guide-item={item.id}
+              onClick={() => jumpToCard(item.id)}
+              className={cn(
+                "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-[background-color,border-color,color,box-shadow] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card motion-reduce:transition-none",
+                active
+                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                  : "border-border/80 bg-muted/35 text-foreground hover:border-primary/40 hover:bg-muted",
+              )}
+            >
+              <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        ref={deckRef}
+        className="relative mt-6 space-y-5 lg:mt-8"
+        data-sorting-deck
+      >
+        {availableItems.map((item, index) => {
+          const category = categoryBySlug.get(item.slug);
+          const theme = DECK_THEMES[index % DECK_THEMES.length];
+          if (!category || !theme) return null;
+          return (
+            <DeckCard
+              key={item.id}
+              item={item}
+              category={category}
+              index={index}
+              total={availableItems.length}
+              theme={theme}
+              active={item.id === activeCardId}
+            />
+          );
+        })}
+      </div>
+
+      <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+        <span
+          aria-hidden="true"
+          className="mt-1.5 size-1.5 shrink-0 rounded-full bg-clay"
+        />
+        The deck follows active materials only, so you won&apos;t see a category
+        that isn&apos;t open for collection yet.
+      </p>
     </div>
   );
 }

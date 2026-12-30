@@ -142,56 +142,62 @@ export function HomeRecyclingAwareness() {
             </Reveal>
           </div>
 
-          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            {PREP_NOTES.map((note, index) => {
-              const Icon = note.icon;
-              return (
-                <li key={note.title}>
-                  <Reveal delay={index * 0.06} className="h-full">
-                    <article className="flex h-full flex-col rounded-[2rem] border border-[#F6F2E8]/15 bg-[#0F4A35]/85 p-6">
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "flex size-11 items-center justify-center rounded-2xl ring-1 ring-[#10231B]/15",
-                          note.tile,
-                        )}
-                      >
-                        <Icon className="size-5" />
-                      </span>
-                      <h3 className="mt-5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#F6F2E8]">
-                        {note.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#F6F2E8]/85">
-                        {note.description}
-                      </p>
-                    </article>
-                  </Reveal>
-                </li>
-              );
-            })}
+          <div className="flex flex-col gap-4 lg:col-span-7">
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {PREP_NOTES.map((note, index) => {
+                const Icon = note.icon;
+                return (
+                  <li key={note.title} className="h-full">
+                    <Reveal delay={index * 0.06} className="h-full">
+                      <article className="flex h-full flex-col rounded-[2rem] border border-[#F6F2E8]/15 bg-[#0F4A35]/85 p-5 transition-colors duration-300 hover:border-[#C9F26B]/35 motion-reduce:transition-none">
+                        <div className="flex items-center justify-between gap-3">
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              "flex size-10 items-center justify-center rounded-2xl ring-1 ring-[#10231B]/15",
+                              note.tile,
+                            )}
+                          >
+                            <Icon className="size-[1.15rem]" />
+                          </span>
+                          <span className="metric text-[10px] tracking-[0.16em] text-[#F6F2E8]/45 uppercase">
+                            0{index + 1}
+                          </span>
+                        </div>
+                        <h3 className="mt-4 font-display text-xl leading-[1.1] font-semibold tracking-[-0.03em] text-[#F6F2E8]">
+                          {note.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#F6F2E8]/80">
+                          {note.description}
+                        </p>
+                      </article>
+                    </Reveal>
+                  </li>
+                );
+              })}
+            </ul>
 
-            <li className="sm:col-span-2">
-              <Reveal delay={0.12}>
-                <div className="rounded-[2rem] border border-[#C9F26B]/25 bg-[#10231B] p-6">
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
-                        After the handover
-                      </p>
-                      <h3 className="mt-1.5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#F6F2E8]">
-                        What happens to the bag you leave out
-                      </h3>
-                    </div>
-                    <p className="metric shrink-0 text-[11px] tracking-[0.12em] text-[#F6F2E8]/80 uppercase">
-                      The loop, in four moves
+            <Reveal delay={0.12}>
+              <div className="rounded-[2rem] border border-[#C9F26B]/25 bg-[#10231B] p-5 sm:p-6">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
+                      After the handover
                     </p>
+                    <h3 className="mt-1.5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#F6F2E8]">
+                      What happens to the bag you leave out
+                    </h3>
                   </div>
+                  <p className="metric shrink-0 text-[11px] tracking-[0.12em] text-[#F6F2E8]/80 uppercase">
+                    The loop, in four moves
+                  </p>
+                </div>
 
-                  <div className="relative mt-6">
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-[1.125rem] right-5 left-5 hidden border-t border-dashed border-[#C9F26B]/30 lg:block"
-                    />
+                <div className="relative mt-6">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[1.125rem] right-5 left-5 hidden border-t border-dashed border-[#C9F26B]/30 lg:block"
+                  />
                   <ol className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {AFTER_HANDOVER.map((step, index) => {
                       const Icon = step.icon;
@@ -218,11 +224,10 @@ export function HomeRecyclingAwareness() {
                       );
                     })}
                   </ol>
-                  </div>
                 </div>
-              </Reveal>
-            </li>
-          </ul>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

@@ -222,29 +222,48 @@
   letter-spacing: -0.015em;
 }
 
-/* Lime marker stroke for editorial headings. */
+/* Lime marker stroke for editorial headings. The extra line-height and
+   block padding keep the highlight from colliding with the line above when a
+   heading wraps. */
 @utility marker-highlight {
   color: var(--signal-foreground);
   background-image: linear-gradient(
     to bottom,
-    transparent 58%,
-    var(--signal) 58%,
-    var(--signal) 92%,
-    transparent 92%
+    transparent 60%,
+    var(--signal) 60%,
+    var(--signal) 94%,
+    transparent 94%
   );
-  padding-inline: 0.08em;
+  padding: 0.02em 0.1em;
+  line-height: 1.18;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
 /* In dark mode the marker becomes a solid lime block so dark text stays legible. */
 .dark .marker-highlight {
+  color: var(--signal-foreground);
   background-image: none;
   background-color: var(--signal);
-  border-radius: 0.14em;
-  padding: 0.02em 0.1em;
+  border-radius: 0.2em;
+  padding: 0.06em 0.2em 0.09em;
+  line-height: 1.2;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* Scroll-stacked field guide cards: on desktop each card pins beneath the
+   header and the next one is dealt over it. Small screens keep the cards in
+   normal flow so tall content is never trapped by a sticky viewport. */
+.deck-card {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .deck-card {
+    position: sticky;
+    top: calc(5.85rem + var(--deck-offset, 0px));
+  }
 }
 
 @keyframes shimmer {
@@ -344,9 +363,10 @@
 }
 
 .coverage-packet {
-  stroke-dasharray: 6 94;
+  stroke-dasharray: 7 93;
   stroke-dashoffset: 0;
   animation: coverage-packet 5.5s linear infinite;
+  filter: drop-shadow(0 0 3px rgba(201, 242, 107, 0.55));
 }
 
 /* Network edges quietly breathing in opacity. */
@@ -463,25 +483,30 @@
 .hero-marker {
   background-image: linear-gradient(
     to bottom,
-    transparent 58%,
-    var(--signal) 58%,
-    var(--signal) 92%,
-    transparent 92%
+    transparent 60%,
+    var(--signal) 60%,
+    var(--signal) 94%,
+    transparent 94%
   );
   background-repeat: no-repeat;
   background-position: 0 0;
   background-size: 0% 100%;
-  padding-inline: 0.08em;
+  padding: 0.04em 0.1em;
+  line-height: 1.14;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   animation: marker-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
 
 .dark .hero-marker {
+  color: var(--signal-foreground);
   background-image: none;
   background-color: var(--signal);
-  border-radius: 0.14em;
-  padding: 0.02em 0.1em;
+  border-radius: 0.2em;
+  padding: 0.06em 0.16em 0.08em;
+  line-height: 1.16;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -500,6 +525,11 @@
 
   .coverage-halo {
     opacity: 0;
+  }
+
+  .deck-card {
+    position: relative;
+    top: auto;
   }
 }
 

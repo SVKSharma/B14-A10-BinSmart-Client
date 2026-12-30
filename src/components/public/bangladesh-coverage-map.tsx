@@ -235,7 +235,9 @@ function MapCanvas({
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const activeId = hoveredId ?? selectedId;
   const webDrawn = phase >= 1 || !animate;
-  const packetsOn = animate && phase >= 2;
+  // Packets start travelling as soon as the web draws, so desktop and mobile
+  // both show the living request strings through the final phase.
+  const packetsOn = animate && phase >= 1;
   const glowId = `coverage-glow-${uid}`;
 
   const packetEdges = useMemo(
@@ -358,8 +360,8 @@ function MapCanvas({
               key={`packet-${edge.id}`}
               d={edge.d}
               fill="none"
-              stroke="#F6F2E8"
-              strokeWidth="2.1"
+              stroke="#FFFDF7"
+              strokeWidth="2.7"
               strokeLinecap="round"
               pathLength={100}
               className="coverage-packet"
@@ -478,18 +480,28 @@ function StatusPill({ live }: { live: boolean }) {
 function DistrictOverlay({
   districtId,
   liveAreas,
+  variant = "overlay",
 }: {
   districtId: string | null;
   liveAreas: Map<string, PublicArea[]>;
+  variant?: "overlay" | "inline";
 }) {
   if (!districtId) return null;
   const info = BANGLADESH_DISTRICTS.find((item) => item.id === districtId);
   if (!info) return null;
   const areas = liveAreas.get(districtId) ?? [];
   const live = areas.length > 0;
+  const isOverlay = variant === "overlay";
 
   return (
-    <div className="pointer-events-none absolute top-4 right-4 z-10 w-[min(17rem,calc(100%-2rem))] rounded-2xl border border-[#F6F2E8]/15 bg-[#0B1B15]/92 p-4 text-[#F6F2E8] shadow-[0_20px_45px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md">
+    <div
+      className={cn(
+        "rounded-2xl border border-[#F6F2E8]/15 text-[#F6F2E8]",
+        isOverlay
+          ? "pointer-events-none absolute top-4 right-4 z-10 w-[min(17rem,calc(100%-2rem))] bg-[#0B1B15]/92 p-4 shadow-[0_20px_45px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md"
+          : "bg-[#0F251D] p-4",
+      )}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="metric text-[10px] tracking-[0.16em] text-[#C9F26B] uppercase">
@@ -508,7 +520,7 @@ function DistrictOverlay({
       </p>
       {areas.length > 0 ? (
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {areas.slice(0, 5).map((area) => (
+          {areas.slice(0, isOverlay ? 5 : 8).map((area) => (
             <span
               key={area.id}
               className="rounded-full bg-[#C9F26B]/15 px-2.5 py-1 text-[11px] text-[#C9F26B]"
@@ -516,16 +528,39 @@ function DistrictOverlay({
               {area.name}
             </span>
           ))}
-          {areas.length > 5 ? (
+          {areas.length > (isOverlay ? 5 : 8) ? (
             <span className="px-1 text-[11px] text-[#F6F2E8]/60">
-              +{areas.length - 5} more
+              +{areas.length - (isOverlay ? 5 : 8)} more
             </span>
           ) : null}
         </div>
       ) : null}
       <p className="metric mt-3 border-t border-[#F6F2E8]/10 pt-2.5 text-[10px] tracking-wide text-[#F6F2E8]/45 uppercase">
-        {info.upazilas.length} upazilas · Click to pin below
+        {info.upazilas.length} upazilas ·{" "}
+        {isOverlay ? "Click to pin below" : "Tap the map or list to switch"}
       </p>
+    </div>
+  );
+}
+
+function NetworkLegend({ liveDistrictCount }: { liveDistrictCount: number }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] tracking-[0.08em] text-[#F6F2E8]/60 uppercase">
+      <span className="inline-flex items-center gap-1.5">
+        <span aria-hidden="true" className="size-2 rounded-full bg-[#C9F26B]" />
+        Live pickup
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span aria-hidden="true" className="size-2 rounded-full bg-[#F6F2E8]/70" />
+        Network node
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span aria-hidden="true" className="h-px w-4 border-t border-dashed border-[#FFFDF7]/80" />
+        Request line
+      </span>
+      <span className="metric text-[#C9F26B]">
+        8 divisions · 64 districts · {liveDistrictCount} live today
+      </span>
     </div>
   );
 }
@@ -600,18 +635,18 @@ export function BangladeshCoverageMap({
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const next = latest < 0.27 ? 0 : latest < 0.62 ? 1 : 2;
+    const next = latest < 0.16 ? 0 : latest < 0.52 ? 1 : 2;
     setPhase((current) => (current === next ? current : next));
   });
 
   const cameraScale = useTransform(
     scrollYProgress,
-    [0, 0.27, 0.62, 1],
+    [0, 0.16, 0.52, 1],
     [0.94, 1.005, 0.995, 1.015],
   );
   const cameraY = useTransform(
     scrollYProgress,
-    [0, 0.27, 0.62, 1],
+    [0, 0.16, 0.52, 1],
     [24, -4, 0, -4],
   );
   const activeId = hoveredId ?? selectedId;
@@ -725,15 +760,23 @@ export function BangladeshCoverageMap({
       </div>
 
       {reduceMotion ? (
-        <div className="relative mx-auto mt-10 w-full max-w-7xl px-5 sm:px-8">
+        <div className="relative mx-auto mt-8 w-full max-w-7xl px-5 sm:px-8">
           <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-4 sm:p-6">
-            <div className="mx-auto h-[min(72vh,640px)] max-w-2xl">
+            <div className="mx-auto aspect-square w-full max-w-xl">
               <MapCanvas phase={2} animate={false} breathing={false} {...mapProps} />
             </div>
-            <DistrictOverlay
-              districtId={activeId}
-              liveAreas={liveByDistrict}
-            />
+            <div className="mt-4 border-t border-[#F6F2E8]/10 pt-4">
+              <NetworkLegend liveDistrictCount={liveDistrictCount} />
+            </div>
+            {activeId ? (
+              <div className="mt-4">
+                <DistrictOverlay
+                  districtId={activeId}
+                  liveAreas={liveByDistrict}
+                  variant="inline"
+                />
+              </div>
+            ) : null}
           </div>
           <p className="mt-3 text-center text-xs text-[#F6F2E8]/50">
             Network lines show Bin Smart&apos;s national collection web. Live
@@ -746,7 +789,7 @@ export function BangladeshCoverageMap({
           {/* Desktop scroll story */}
           <div
             ref={stageRef}
-            className="relative mt-8 hidden h-[300vh] lg:block"
+            className="relative mt-8 hidden h-[260vh] lg:block"
             data-coverage-stage
           >
             <div className="sticky top-24 mx-auto h-[calc(100dvh-7.5rem)] max-h-[820px] min-h-[600px] w-full max-w-7xl px-8">
@@ -878,9 +921,12 @@ export function BangladeshCoverageMap({
                     <MapCanvas phase={phase} animate breathing={inView} {...mapProps} />
                   </motion.div>
 
-                  <div className="pointer-events-none absolute top-5 left-5 z-10 rounded-full border border-[#F6F2E8]/15 bg-[#0B1B15]/80 px-3.5 py-1.5 backdrop-blur-sm">
-                    <p className="metric text-[10px] tracking-[0.16em] text-[#F6F2E8]/70 uppercase">
+                  <div className="pointer-events-none absolute top-5 left-5 z-10 rounded-2xl border border-[#F6F2E8]/15 bg-[#0B1B15]/82 px-4 py-2.5 backdrop-blur-sm">
+                    <p className="metric text-[10px] tracking-[0.16em] text-[#F6F2E8]/75 uppercase">
                       {activePhase.title}
+                    </p>
+                    <p className="metric mt-1 text-[10px] tracking-[0.08em] text-[#C9F26B]">
+                      8 divisions · 64 districts · {liveDistrictCount} live today
                     </p>
                   </div>
 
@@ -889,13 +935,17 @@ export function BangladeshCoverageMap({
                     liveAreas={liveByDistrict}
                   />
 
-                  <div className="pointer-events-none absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#F6F2E8]/15 bg-[#0B1B15]/85 px-4 py-2 backdrop-blur-sm">
+                  <div className="pointer-events-none absolute bottom-5 left-5 z-10 hidden max-w-[calc(100%-2.5rem)] rounded-2xl border border-[#F6F2E8]/12 bg-[#0B1B15]/82 px-4 py-2.5 backdrop-blur-sm xl:block">
+                    <NetworkLegend liveDistrictCount={liveDistrictCount} />
+                  </div>
+
+                  <div className="pointer-events-none absolute right-5 bottom-5 z-10 flex items-center gap-2 rounded-full border border-[#F6F2E8]/15 bg-[#0B1B15]/85 px-4 py-2 backdrop-blur-sm">
                     <span className="metric text-[10px] tracking-[0.14em] text-[#C9F26B] uppercase">
                       {String(phase + 1).padStart(2, "0")} / 03
                     </span>
                     <span className="h-3 w-px bg-[#F6F2E8]/20" aria-hidden="true" />
                     <span className="text-[11px] text-[#F6F2E8]/70">
-                      Scroll to explore the network
+                      Scroll to explore
                     </span>
                   </div>
                 </div>
@@ -904,15 +954,28 @@ export function BangladeshCoverageMap({
           </div>
 
           {/* Mobile / tablet map */}
-          <div className="relative mx-auto mt-10 w-full max-w-7xl px-5 sm:px-8 lg:hidden">
-            <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-4 sm:p-6">
-              <div className="mx-auto h-[min(68vh,560px)] max-w-2xl">
+          <div className="relative mx-auto mt-8 w-full max-w-7xl px-5 sm:px-8 lg:hidden">
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-3 sm:p-5">
+              <div className="mx-auto aspect-square w-full max-w-xl">
                 <MapCanvas phase={2} animate breathing={inView} {...mapProps} />
               </div>
-              <DistrictOverlay
-                districtId={activeId}
-                liveAreas={liveByDistrict}
-              />
+              <div className="mt-3 border-t border-[#F6F2E8]/10 px-1 pt-3">
+                <NetworkLegend liveDistrictCount={liveDistrictCount} />
+              </div>
+              <div className="mt-3 px-0.5">
+                {activeId ? (
+                  <DistrictOverlay
+                    districtId={activeId}
+                    liveAreas={liveByDistrict}
+                    variant="inline"
+                  />
+                ) : (
+                  <p className="rounded-2xl border border-dashed border-[#F6F2E8]/15 px-4 py-3 text-xs leading-relaxed text-[#F6F2E8]/60">
+                    Tap any highlighted district on the map or pick one from
+                    the explorer below to see its live pickup areas.
+                  </p>
+                )}
+              </div>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-[#F6F2E8]/50">
               Network lines show Bin Smart&apos;s national collection web. Live
@@ -924,7 +987,7 @@ export function BangladeshCoverageMap({
       )}
 
       {/* Interactive district & upazila explorer */}
-      <div className="relative mx-auto mt-12 w-full max-w-7xl px-5 sm:mt-16 sm:px-8">
+      <div className="relative mx-auto mt-8 w-full max-w-7xl px-5 sm:mt-10 sm:px-8">
         <div className="overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#0F251D]/75">
           <div className="flex flex-col gap-5 border-b border-[#F6F2E8]/10 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">

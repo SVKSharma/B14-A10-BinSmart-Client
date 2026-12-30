@@ -271,7 +271,7 @@ export function PublicHeader() {
           <Link
             href="/"
             aria-label="Bin Smart home"
-            className="shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex shrink-0 items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <BrandLogo markClassName="size-9 sm:size-10" />
           </Link>

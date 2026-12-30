@@ -57,14 +57,17 @@ export function BrandLogo({
 }: BrandLogoProps) {
   return (
     <span
-      className={cn("inline-flex items-center gap-2.5 text-foreground", className)}
+      className={cn(
+        "inline-flex items-center gap-2.5 leading-none text-foreground",
+        className,
+      )}
       {...(!showWordmark ? { role: "img", "aria-label": "Bin Smart" } : {})}
     >
       <BrandMark className={markClassName} />
       {showWordmark ? (
         <span
           className={cn(
-            "font-display text-[1.375rem] leading-none font-semibold tracking-[-0.035em]",
+            "block translate-y-[0.035em] font-display text-[1.375rem] leading-none font-semibold tracking-[-0.035em]",
             wordmarkClassName,
           )}
         >

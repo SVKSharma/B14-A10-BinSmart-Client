@@ -44,11 +44,11 @@ export function HomeSortingGuideSection() {
                 <span className="marker-highlight">Check the field guide.</span>
               </>
             }
-            description="A quick interactive guide to sorting common household items into the right active stream — with preparation notes and accepted examples from the live catalog."
+            description="A scroll-driven deck of sorting cards for common household items — each card maps to a live active stream with preparation notes and accepted examples from the catalog."
           />
           <p className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-accent px-3.5 py-2 text-xs font-medium text-accent-foreground ring-1 ring-foreground/10 lg:self-end">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
-            Interactive · tap an item
+            Scroll-driven deck · jump to any card
           </p>
         </div>
 

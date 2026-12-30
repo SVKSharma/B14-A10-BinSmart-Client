@@ -103,6 +103,23 @@ export function PublicFooter() {
       data-slot="public-footer"
       className="mt-auto border-t border-[#F6F2E8]/10 bg-[#10231B] text-[#F6F2E8]"
     >
+      {/* Oversized drifting wordmark — opens the footer, decorative and hidden from assistive tech. */}
+      <div
+        aria-hidden="true"
+        className="relative overflow-hidden border-b border-[#F6F2E8]/10 pt-4 pb-1 select-none"
+      >
+        <div className="animate-wordmark-drift flex w-max font-display text-[21vw] leading-[0.76] font-semibold tracking-[-0.06em] text-[#F6F2E8]/[0.055] whitespace-nowrap">
+          {[0, 1].map((group) => (
+            <span key={group} className="inline-flex shrink-0 items-baseline">
+              <span>Bin Smart</span>
+              <span className="mx-[0.14em] text-[#C9F26B]/20">·</span>
+              <span>Bin Smart</span>
+              <span className="mx-[0.14em] text-[#C9F26B]/20">·</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
       <div className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
@@ -227,23 +244,6 @@ export function PublicFooter() {
             </span>
             <span>Built for circular neighbourhoods.</span>
           </div>
-        </div>
-      </div>
-
-      {/* Oversized drifting wordmark — decorative, hidden from assistive tech. */}
-      <div
-        aria-hidden="true"
-        className="relative overflow-hidden border-t border-[#F6F2E8]/10 pt-4 select-none"
-      >
-        <div className="animate-wordmark-drift flex w-max font-display text-[21vw] leading-[0.76] font-semibold tracking-[-0.06em] text-[#F6F2E8]/[0.055] whitespace-nowrap">
-          {[0, 1].map((group) => (
-            <span key={group} className="inline-flex shrink-0 items-baseline">
-              <span>Bin Smart</span>
-              <span className="mx-[0.14em] text-[#C9F26B]/20">·</span>
-              <span>Bin Smart</span>
-              <span className="mx-[0.14em] text-[#C9F26B]/20">·</span>
-            </span>
-          ))}
         </div>
       </div>
     </footer>

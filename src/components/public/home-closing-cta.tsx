@@ -30,8 +30,8 @@ export function HomeClosingCta() {
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 420"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 w-full opacity-60"
+        preserveAspectRatio="xMaxYMid slice"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[56%] opacity-55 lg:block"
       >
         <path
           d="M-40 360 C 260 250, 460 420, 760 300 S 1240 190, 1500 270"
@@ -53,7 +53,7 @@ export function HomeClosingCta() {
         Bin Smart
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
         <div className="max-w-3xl">
           <p className="metric inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.2em] text-[#C9F26B] uppercase">
             <span
@@ -101,7 +101,7 @@ export function HomeClosingCta() {
             </Link>
           </div>
 
-          <ul className="mt-9 flex flex-col gap-2.5 border-t border-[#F6F2E8]/10 pt-6 text-sm text-[#F6F2E8]/70 sm:flex-row sm:flex-wrap sm:gap-x-7">
+          <ul className="relative mt-9 flex flex-col gap-2.5 rounded-2xl border border-[#F6F2E8]/10 bg-[#10231B]/75 px-4 py-4 text-sm text-[#F6F2E8]/75 backdrop-blur-sm sm:flex-row sm:flex-wrap sm:gap-x-7 sm:px-5">
             {CLOSING_PROMISES.map((promise) => (
               <li key={promise} className="flex items-center gap-2">
                 <span

@@ -24,7 +24,7 @@ export function SectionIntro({
       </p>
       <h2
         id={id}
-        className="mt-3 font-display text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-4xl lg:text-5xl"
+        className="mt-3 font-display text-3xl leading-[1.12] font-semibold tracking-[-0.035em] text-balance sm:text-4xl lg:text-5xl"
       >
         {title}
       </h2>
