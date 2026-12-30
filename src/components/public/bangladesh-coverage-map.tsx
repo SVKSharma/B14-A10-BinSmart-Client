@@ -18,11 +18,12 @@ import {
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 import { cn } from "cn";
+import { FieldBackdrop } from "@/components/fx/field-backdrop";
+import { useHydratedReducedMotion } from "@/components/motion/use-hydrated-reduced-motion";
 import { BANGLADESH_DISTRICT_SHAPES } from "@/data/bangladesh-geo";
 import {
   BANGLADESH_DISTRICTS,
@@ -870,7 +871,7 @@ export function BangladeshCoverageMap({
   areas: PublicArea[];
   areasOk: boolean;
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
@@ -976,18 +977,16 @@ export function BangladeshCoverageMap({
       data-slot="coverage-section"
       // Section 07 is intentionally a dark band in both themes: the map art and
       // its native controls keep dark tokens even when the page is in light mode.
-      className="dark relative isolate scroll-mt-24 overflow-clip bg-[#0B1B15] py-20 text-[#F6F2E8] [color-scheme:dark] sm:py-24"
+      data-field-tone="dark"
+      className="field-zone dark relative isolate scroll-mt-24 overflow-clip bg-[#0B1B15] py-20 text-[#F6F2E8] [color-scheme:dark] sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(246,242,232,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(246,242,232,0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_45%,black,transparent)]"
-      />
+      <FieldBackdrop />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-32 left-1/2 -z-10 size-[620px] -translate-x-1/2 rounded-full bg-[#155E43]/35 blur-3xl"
       />
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="metric text-xs font-medium tracking-[0.2em] text-[#C9F26B] uppercase">

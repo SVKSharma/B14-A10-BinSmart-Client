@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { HandshakeIcon } from "lucide-react";
+import { FieldBackdrop } from "@/components/fx/field-backdrop";
 import { TrustMarquee } from "@/components/public/trust-marquee";
 import { PublicAutoRefresh } from "@/components/public/retry-button";
 import { SHOWCASE_DISCLOSURE } from "@/lib/public-content";
@@ -45,9 +46,10 @@ export function HomeTrustSection() {
   return (
     <section
       aria-labelledby="home-trust-title"
-      className="scroll-mt-24 border-y border-border/70 bg-muted/25 py-20 sm:py-24"
+      className="field-zone scroll-mt-24 overflow-hidden border-y border-border/70 bg-muted/25 py-20 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <FieldBackdrop />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="metric text-xs font-medium tracking-[0.2em] text-primary uppercase">
@@ -80,7 +82,7 @@ export function HomeTrustSection() {
         </div>
       </div>
 
-      <div className="mt-10 sm:mt-12">
+      <div className="relative z-10 mt-10 sm:mt-12">
         <Suspense fallback={<div className="mx-auto max-w-7xl px-5 sm:px-8"><TrustSkeleton /></div>}>
           <TrustContent />
         </Suspense>

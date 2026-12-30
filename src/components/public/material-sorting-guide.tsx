@@ -21,10 +21,10 @@ import {
 } from "lucide-react";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
+import { useHydratedReducedMotion } from "@/components/motion/use-hydrated-reduced-motion";
 import { cn } from "cn";
 import { formatTakaFromPoisha } from "@/lib/format";
 import type { PublicCategory } from "@/lib/public-types";
@@ -301,7 +301,7 @@ function DeckCard({
   active: boolean;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const reduced = Boolean(reduceMotion);
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -569,7 +569,7 @@ export function MaterialSortingGuide({
   );
   const itemKey = availableItems.map((item) => item.id).join("|");
   const deckRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const [activeId, setActiveId] = useState(
     () => availableItems[0]?.id ?? "",
   );

@@ -6,6 +6,7 @@ import {
   MailIcon,
 } from "lucide-react";
 import { cn } from "cn";
+import { FieldBackdrop } from "@/components/fx/field-backdrop";
 import { ClosingRouteScene } from "@/components/public/closing-route-scene";
 import { PickupCtaButton } from "@/components/public/pickup-cta-button";
 import { buttonVariants } from "@/components/ui/button";
@@ -17,8 +18,10 @@ export function HomeClosingCta() {
   return (
     <section
       aria-labelledby="home-closing-title"
-      className="relative isolate overflow-hidden bg-[#10231B] text-[#F6F2E8]"
+      data-field-tone="dark"
+      className="field-zone relative isolate overflow-hidden bg-[#10231B] text-[#F6F2E8]"
     >
+      <FieldBackdrop />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(201,242,107,0.16),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(114,199,217,0.1),transparent_40%)]"

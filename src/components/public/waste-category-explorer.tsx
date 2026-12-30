@@ -248,7 +248,7 @@ function CategoryCatalog({
                     aria-haspopup="dialog"
                     data-category-details-trigger={category.slug}
                     onClick={() => openDetails(category.slug)}
-                    className="flex-1"
+                    className="w-full sm:flex-1"
                   >
                     <InfoIcon aria-hidden="true" />
                     View details
@@ -256,7 +256,7 @@ function CategoryCatalog({
                   <PickupCtaButton
                     label="Request Pickup"
                     size="default"
-                    className="flex-1"
+                    className="w-full sm:flex-1"
                   />
                 </div>
               </div>

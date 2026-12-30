@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRightIcon, GaugeIcon } from "lucide-react";
+import { FieldBackdrop } from "@/components/fx/field-backdrop";
 import { ImpactCounters } from "@/components/public/impact-counters";
 import { PublicRetryButton } from "@/components/public/retry-button";
 import { PUBLIC_FOUNDING_YEAR } from "@/lib/public-content";
@@ -84,9 +85,10 @@ export function HomeImpactWallSection() {
   return (
     <section
       aria-labelledby="home-impact-title"
-      className="scroll-mt-24 py-20 sm:py-24"
+      className="field-zone scroll-mt-24 overflow-hidden py-20 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <FieldBackdrop />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
         <Suspense fallback={<HomeImpactSkeleton />}>
           <ImpactWallContent />
         </Suspense>

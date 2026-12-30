@@ -11,11 +11,11 @@ import {
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 import { cn } from "cn";
+import { useHydratedReducedMotion } from "@/components/motion/use-hydrated-reduced-motion";
 import { PickupCtaButton } from "@/components/public/pickup-cta-button";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -892,7 +892,7 @@ function MobileRoute() {
  */
 export function HomeHowItWorks() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const [activeStep, setActiveStep] = useState(0);
   const { scrollYProgress } = useScroll({
     target: sectionRef,

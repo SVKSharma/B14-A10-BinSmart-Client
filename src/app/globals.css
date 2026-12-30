@@ -816,17 +816,15 @@
   }
 }
 
-/* Section 05: a calm field-note grid breaks up the landing rhythm without
-   competing with the scroll wheel. Static CSS only — no canvas over 340vh. */
-.why-choose-field {
+/* Landing field zones: a static paper/ink grid with soft washes. Each section
+   places a FieldBackdrop canvas above the grid so the field wakes under the
+   pointer. Used on spaced sections (05, 07, 09, 11, 13 + dark 14). */
+.field-zone {
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(68% 28% at 86% 6%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 72%),
-    linear-gradient(180deg, color-mix(in srgb, var(--muted) 22%, transparent), transparent 26%, transparent 74%, color-mix(in srgb, var(--muted) 16%, transparent));
 }
 
-.why-choose-field::before {
+.field-zone::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -840,33 +838,44 @@
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 5rem, black calc(100% - 5rem), transparent 100%);
 }
 
-.why-choose-field::after {
+.field-zone::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(40% 26% at 14% 16%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 72%),
-    radial-gradient(38% 32% at 86% 48%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 74%);
+    radial-gradient(40% 26% at 14% 16%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 72%),
+    radial-gradient(38% 32% at 86% 48%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 74%);
 }
 
-.dark .why-choose-field {
-  background:
-    radial-gradient(60% 26% at 88% 2%, rgba(21, 94, 67, 0.28), transparent 70%),
-    linear-gradient(180deg, #081810 0%, #07130f 44%, #081810 100%);
-}
-
-.dark .why-choose-field::before {
+.dark .field-zone::before,
+.field-zone.dark::before,
+.field-zone[data-field-tone="dark"]::before {
   background-image:
     linear-gradient(to right, rgba(201, 242, 107, 0.065) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(201, 242, 107, 0.065) 1px, transparent 1px);
 }
 
-.dark .why-choose-field::after {
+.dark .field-zone::after,
+.field-zone.dark::after,
+.field-zone[data-field-tone="dark"]::after {
   background:
-    radial-gradient(46% 28% at 88% 12%, rgba(201, 242, 107, 0.08), transparent 72%),
-    radial-gradient(42% 34% at 8% 54%, rgba(33, 104, 74, 0.24), transparent 74%);
+    radial-gradient(46% 28% at 88% 12%, rgba(201, 242, 107, 0.07), transparent 72%),
+    radial-gradient(42% 34% at 8% 54%, rgba(33, 104, 74, 0.2), transparent 74%);
+}
+
+/* Section 05 sits on a quiet ink/paper wash between the muted neighbours. */
+.field-zone--paper {
+  background:
+    radial-gradient(68% 28% at 86% 6%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--muted) 22%, transparent), transparent 26%, transparent 74%, color-mix(in srgb, var(--muted) 16%, transparent));
+}
+
+.dark .field-zone--paper {
+  background:
+    radial-gradient(60% 26% at 88% 2%, rgba(21, 94, 67, 0.28), transparent 70%),
+    linear-gradient(180deg, #081810 0%, #07130f 44%, #081810 100%);
 }
 
 /* ---------- Premium card lighting ---------- */
@@ -2229,9 +2238,7 @@ html[data-green-cursor="true"] * {
   filter:
     drop-shadow(0 2px 3px rgba(2, 10, 7, 0.28))
     drop-shadow(0 0 7px var(--gc-glow));
-  transition:
-    opacity 0.18s ease,
-    scale 0.2s var(--auth-ease);
+  transition: opacity 0.18s ease;
 }
 
 .green-cursor__arrow {
@@ -2273,26 +2280,51 @@ html[data-green-cursor="true"] * {
     0 0 28px -4px var(--gc-glow);
 }
 
+.green-cursor__ring::before,
+.green-cursor__ring::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 11px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--gc-fill);
+  box-shadow: 0 0 9px 1px var(--gc-glow);
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.14s ease;
+}
+
+.green-cursor__ring::before {
+  top: 0;
+}
+
+.green-cursor__ring::after {
+  bottom: 0;
+}
+
 .green-cursor[data-mode="text"] .green-cursor__glyph {
   opacity: 0;
 }
 
+/* A precise I-beam with serif crossbars: the pointer hotspot is the centre
+   of the beam, so clicking between letters in password fields is exact. */
 .green-cursor[data-mode="text"] .green-cursor__ring {
-  width: 2px;
-  height: 27px;
+  width: 3px;
+  height: 28px;
   border-color: transparent;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--gc-fill);
   box-shadow: 0 0 14px 1px var(--gc-glow);
 }
 
-.green-cursor:not([data-mode="text"])[data-pressed="true"] .green-cursor__ring {
-  scale: 0.78;
+.green-cursor[data-mode="text"] .green-cursor__ring::before,
+.green-cursor[data-mode="text"] .green-cursor__ring::after {
+  opacity: 1;
 }
 
-.green-cursor:not([data-mode="text"])[data-pressed="true"] .green-cursor__arrow,
-.green-cursor:not([data-mode="text"])[data-pressed="true"] .green-cursor__hand {
-  scale: 0.9;
+.green-cursor:not([data-mode="text"])[data-pressed="true"] .green-cursor__ring {
+  scale: 0.8;
 }
 
 .green-cursor__ripple {

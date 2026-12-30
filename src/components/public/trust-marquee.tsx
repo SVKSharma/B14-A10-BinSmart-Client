@@ -1,8 +1,8 @@
 "use client";
 
 import Marquee from "react-fast-marquee";
-import { useReducedMotion } from "motion/react";
 import { CheckIcon, MapPinIcon } from "lucide-react";
+import { useHydratedReducedMotion } from "@/components/motion/use-hydrated-reduced-motion";
 import { cn } from "cn";
 import {
   PUBLIC_TRUSTED_BY,
@@ -91,7 +91,7 @@ function TrustTiles({
 }
 
 export function TrustMarquee({ areas }: { areas: PublicArea[] }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
 
   if (reduceMotion) {
     return <TrustTiles areas={areas} wrap />;

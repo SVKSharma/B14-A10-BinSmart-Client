@@ -22,14 +22,16 @@ interface SignalFieldProps {
   className?: string;
   /** Grid pitch in CSS pixels. */
   cellSize?: number;
-  /** `ink` is the fixed dark auth field; `theme` reads live theme tokens. */
-  appearance?: "ink" | "theme";
+  /** `ink` is the fixed dark auth field; `theme` reads live theme tokens. `surface` infers the nearest opaque background. */
+  appearance?: "ink" | "theme" | "surface";
   /** Draw the resting grid here (disable when a CSS grid already exists below). */
   baseGrid?: boolean;
   /** Slow ambient green pools; disable for airy paper surfaces. */
   ambient?: boolean;
   /** `center` looks best on a panel; `start` aligns with CSS backgrounds. */
   gridOrigin?: "center" | "start";
+  /** Listen on the closest section instead of the canvas parent (for sticky backdrops). */
+  listenOn?: "parent" | "section";
 }
 
 function parseRgb(value: string): [number, number, number] | null {
@@ -73,6 +75,7 @@ export function SignalField({
   baseGrid = true,
   ambient = true,
   gridOrigin = "center",
+  listenOn = "parent",
 }: SignalFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -113,27 +116,64 @@ export function SignalField({
 
     const ripples: Ripple[] = [];
 
+    function detectDarkSurface(start: HTMLElement) {
+      let node: HTMLElement | null = start;
+      while (node && node !== document.documentElement) {
+        const color = getComputedStyle(node).backgroundColor;
+        const match = color.match(/^rgba?\(([^)]+)\)$/);
+        if (match) {
+          const [r, g, b, alpha = 1] = match[1]
+            .split(/[\s,/]+/)
+            .map(Number);
+          if (alpha > 0.55) {
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b < 110;
+          }
+        }
+        node = node.parentElement;
+      }
+      return document.documentElement.classList.contains("dark");
+    }
+
     function refreshPalette() {
-      darkSurface = appearance === "ink";
-      if (darkSurface) {
+      if (appearance === "ink") {
+        darkSurface = true;
         lineRgb = LIME;
         glowRgb = LIME;
         deepRgb = DEEP;
         clearRgb = "7, 19, 15";
         return;
       }
-      darkSurface = document.documentElement.classList.contains("dark");
+
+      darkSurface =
+        appearance === "surface"
+          ? detectDarkSurface(panelEl)
+          : document.documentElement.classList.contains("dark");
+
       const styles = window.getComputedStyle(panelEl);
+      if (darkSurface) {
+        // Explicit dark sections (coverage, recycling, closing) always get
+        // lime water-light for contrast, even while the page theme is light.
+        lineRgb = LIME;
+        glowRgb = LIME;
+        deepRgb = DEEP;
+        clearRgb = "7, 19, 15";
+        if (appearance === "theme") {
+          const primary = parseRgb(styles.getPropertyValue("--primary"));
+          if (primary) glowRgb = primary.join(", ");
+        }
+        return;
+      }
+
       const primary =
         parseRgb(styles.getPropertyValue("--primary")) ?? parseRgb("#155e43");
       const foreground =
         parseRgb(styles.getPropertyValue("--foreground")) ?? parseRgb("#10231b");
       if (primary) {
         glowRgb = primary.join(", ");
-        deepRgb = darkSurface ? DEEP : glowRgb;
+        deepRgb = glowRgb;
       }
       if (foreground) lineRgb = foreground.join(", ");
-      clearRgb = darkSurface ? "7, 19, 15" : "246, 242, 232";
+      clearRgb = "246, 242, 232";
     }
 
     function addRipple(
@@ -392,22 +432,23 @@ export function SignalField({
     }
 
     function resize() {
-      const rect = panelEl.getBoundingClientRect();
+      const rect = canvasEl.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const area = width * height;
+      const dpr = Math.min(window.devicePixelRatio || 1, area > 1_200_000 ? 1.5 : 2);
       canvasEl.width = Math.round(width * dpr);
       canvasEl.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (reduced) {
         drawStatic();
-      } else {
+      } else if (inView) {
         draw(performance.now());
       }
     }
 
     function pointFromEvent(event: PointerEvent) {
-      const rect = panelEl.getBoundingClientRect();
+      const rect = canvasEl.getBoundingClientRect();
       return { x: event.clientX - rect.left, y: event.clientY - rect.top };
     }
 
@@ -515,11 +556,13 @@ export function SignalField({
 
     function start() {
       cancelAnimationFrame(frame);
+      frame = 0;
       if (reduced) {
         resetPointer();
         drawStatic();
         return;
       }
+      if (!inView) return;
       previous = performance.now();
       frame = requestAnimationFrame(loop);
     }
@@ -529,11 +572,13 @@ export function SignalField({
       start();
     }
 
+    let inView = true;
+
     const observer = new ResizeObserver(resize);
-    observer.observe(panelEl);
+    observer.observe(canvasEl);
 
     let themeObserver: MutationObserver | null = null;
-    if (appearance === "theme") {
+    if (appearance !== "ink") {
       themeObserver = new MutationObserver(() => {
         refreshPalette();
         resize();
@@ -544,13 +589,39 @@ export function SignalField({
       });
     }
 
+    // Only animate fields that are close to the viewport; landing pages can
+    // hold several reactive backdrops at once.
+    const visibility = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        inView = entry?.isIntersecting ?? true;
+        if (inView) {
+          if (reduced) {
+            drawStatic();
+          } else if (!frame) {
+            previous = performance.now();
+            frame = requestAnimationFrame(loop);
+          }
+        } else {
+          cancelAnimationFrame(frame);
+          frame = 0;
+          resetPointer();
+        }
+      },
+      { rootMargin: "160px 0px" },
+    );
+    visibility.observe(canvasEl);
+
+    const eventTarget =
+      listenOn === "section" ? (canvasEl.closest("section") ?? panelEl) : panelEl;
+
     refreshPalette();
     resize();
 
-    panelEl.addEventListener("pointerenter", onPointerEnter);
-    panelEl.addEventListener("pointermove", onPointerMove);
-    panelEl.addEventListener("pointerleave", onPointerLeave);
-    panelEl.addEventListener("pointerdown", onPointerDown);
+    eventTarget.addEventListener("pointerenter", onPointerEnter);
+    eventTarget.addEventListener("pointermove", onPointerMove);
+    eventTarget.addEventListener("pointerleave", onPointerLeave);
+    eventTarget.addEventListener("pointerdown", onPointerDown);
     motionQuery.addEventListener("change", onMotionChange);
     const unsubscribe = subscribeAuthSignal(onSignal);
 
@@ -559,15 +630,16 @@ export function SignalField({
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      visibility.disconnect();
       themeObserver?.disconnect();
       unsubscribe();
-      panelEl.removeEventListener("pointerenter", onPointerEnter);
-      panelEl.removeEventListener("pointermove", onPointerMove);
-      panelEl.removeEventListener("pointerleave", onPointerLeave);
-      panelEl.removeEventListener("pointerdown", onPointerDown);
+      eventTarget.removeEventListener("pointerenter", onPointerEnter);
+      eventTarget.removeEventListener("pointermove", onPointerMove);
+      eventTarget.removeEventListener("pointerleave", onPointerLeave);
+      eventTarget.removeEventListener("pointerdown", onPointerDown);
       motionQuery.removeEventListener("change", onMotionChange);
     };
-  }, [ambient, appearance, baseGrid, cellSize, gridOrigin]);
+  }, [ambient, appearance, baseGrid, cellSize, gridOrigin, listenOn]);
 
   return (
     <canvas

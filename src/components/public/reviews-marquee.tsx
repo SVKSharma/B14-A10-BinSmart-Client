@@ -1,8 +1,8 @@
 "use client";
 
 import Marquee from "react-fast-marquee";
-import { useReducedMotion } from "motion/react";
 import { QuoteIcon, StarIcon } from "lucide-react";
+import { useHydratedReducedMotion } from "@/components/motion/use-hydrated-reduced-motion";
 import { cn } from "cn";
 import { getInitials } from "@/lib/format";
 import { PUBLIC_REVIEWS, type ShowcaseReview } from "@/lib/public-content";
@@ -89,7 +89,7 @@ function ReviewRail({ duplicate = false }: { duplicate?: boolean }) {
  * Reduced-motion users get the same cards as a static wrapped grid.
  */
 export function ReviewsMarquee() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
 
   if (reduceMotion) {
     return (

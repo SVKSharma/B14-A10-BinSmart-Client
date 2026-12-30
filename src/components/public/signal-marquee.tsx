@@ -1,8 +1,8 @@
 "use client";
 
 import Marquee from "react-fast-marquee";
-import { useReducedMotion } from "motion/react";
 import { RadioIcon, RecycleIcon } from "lucide-react";
+import { useHydratedReducedMotion } from "@/components/motion/use-hydrated-reduced-motion";
 import { cn } from "cn";
 import { formatTakaFromPoisha } from "@/lib/format";
 import type { PublicArea, PublicCategory } from "@/lib/public-types";
@@ -87,7 +87,7 @@ export function SignalMarquee({
   categories: PublicCategory[];
   areas: PublicArea[];
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const items = buildItems(categories, areas);
   const accessibleSummary = items.map((item) => item.label).join(". ");
 

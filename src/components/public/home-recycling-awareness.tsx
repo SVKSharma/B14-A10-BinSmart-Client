@@ -8,6 +8,7 @@ import {
   TruckIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
+import { FieldBackdrop } from "@/components/fx/field-backdrop";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 
@@ -67,8 +68,10 @@ export function HomeRecyclingAwareness() {
     <section
       id="recycling-awareness"
       aria-labelledby="home-recycling-title"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-[#155E43] text-[#F6F2E8]"
+      data-field-tone="dark"
+      className="field-zone relative isolate scroll-mt-24 overflow-hidden bg-[#155E43] text-[#F6F2E8]"
     >
+      <FieldBackdrop />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -right-24 -z-10 size-[420px] rounded-full bg-[#C9F26B]/15 blur-3xl"
@@ -82,7 +85,7 @@ export function HomeRecyclingAwareness() {
         className="pointer-events-none absolute top-12 right-[8%] hidden size-44 rounded-full border-[22px] border-[#F6F2E8]/5 lg:block"
       />
 
-      <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="max-w-xl">

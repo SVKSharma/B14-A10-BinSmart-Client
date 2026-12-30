@@ -31,13 +31,6 @@ export function GreenCursor() {
 
     let enabled = false;
     let visible = false;
-    let frame = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let ringX = 0;
-    let ringY = 0;
-    let glyphX = 0;
-    let glyphY = 0;
     let lastTarget: EventTarget | null = null;
 
     function setNativeHidden(next: boolean) {
@@ -48,18 +41,11 @@ export function GreenCursor() {
       }
     }
 
-    function paint() {
-      ringEl.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      glyphEl.style.transform = `translate3d(${glyphX}px, ${glyphY}px, 0)`;
-    }
-
-    function loop() {
-      ringX += (targetX - ringX) * 0.18;
-      ringY += (targetY - ringY) * 0.18;
-      glyphX += (targetX - glyphX) * 0.78;
-      glyphY += (targetY - glyphY) * 0.78;
-      paint();
-      frame = requestAnimationFrame(loop);
+    // The pointer glyph always sits exactly on the real pointer hotspot so
+    // clicks land where the visible cursor is pointing — no trailing lag.
+    function paint(x: number, y: number) {
+      ringEl.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      glyphEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     }
 
     function setVisible(next: boolean) {
@@ -133,21 +119,7 @@ export function GreenCursor() {
         : "theme";
     }
 
-    function onPointerMove(event: PointerEvent) {
-      if (!enabled || event.pointerType === "touch") return;
-      setNativeHidden(true);
-      targetX = event.clientX;
-      targetY = event.clientY;
-      if (!visible) {
-        ringX = glyphX = targetX;
-        ringY = glyphY = targetY;
-        paint();
-        setVisible(true);
-        lastTarget = event.target;
-        setMode(resolveMode(event.target));
-        setSurface(resolveSurface(event.target));
-        return;
-      }
+    function syncTarget(event: PointerEvent) {
       if (event.target !== lastTarget) {
         lastTarget = event.target;
         setMode(resolveMode(event.target));
@@ -155,11 +127,32 @@ export function GreenCursor() {
       }
     }
 
+    function onPointerMove(event: PointerEvent) {
+      if (!enabled || event.pointerType === "touch") return;
+      setNativeHidden(true);
+      paint(event.clientX, event.clientY);
+      if (!visible) setVisible(true);
+      syncTarget(event);
+    }
+
+    function onPointerOver(event: PointerEvent) {
+      if (!enabled || event.pointerType === "touch" || !visible) return;
+      syncTarget(event);
+    }
+
     function onPointerDown(event: PointerEvent) {
       if (!enabled || event.pointerType === "touch") return;
+      // Snap to the pressed point immediately, then resolve the control now
+      // so a click never borrows a stale mode from the previous hover.
+      paint(event.clientX, event.clientY);
+      setNativeHidden(true);
+      lastTarget = event.target;
+      const mode = resolveMode(event.target);
+      setMode(mode);
+      setSurface(resolveSurface(event.target));
       // Text fields already have the caret beam and the browser's own caret
       // feedback — spawning a ripple here would flash a second cursor.
-      if (layerEl.dataset.mode === "text") return;
+      if (mode === "text") return;
       layerEl.dataset.pressed = "true";
       rippleEl.style.left = `${event.clientX}px`;
       rippleEl.style.top = `${event.clientY}px`;
@@ -179,8 +172,6 @@ export function GreenCursor() {
     }
 
     function stop() {
-      cancelAnimationFrame(frame);
-      frame = 0;
       setVisible(false);
       setNativeHidden(false);
       delete layerEl.dataset.pressed;
@@ -188,31 +179,30 @@ export function GreenCursor() {
 
     function syncEnabled() {
       enabled = fineQuery.matches && !motionQuery.matches;
-      if (enabled) {
-        if (!frame) frame = requestAnimationFrame(loop);
-      } else {
-        stop();
-      }
+      if (!enabled) stop();
     }
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerover", onPointerOver, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     window.addEventListener("pointercancel", onPointerUp, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener("blur", onPointerLeave);
     fineQuery.addEventListener("change", syncEnabled);
     motionQuery.addEventListener("change", syncEnabled);
 
     syncEnabled();
 
     return () => {
-      cancelAnimationFrame(frame);
       setNativeHidden(false);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerover", onPointerOver);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("blur", onPointerLeave);
       fineQuery.removeEventListener("change", syncEnabled);
       motionQuery.removeEventListener("change", syncEnabled);
     };

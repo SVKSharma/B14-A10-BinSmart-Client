@@ -1,4 +1,5 @@
 import { MailIcon, PlusIcon } from "lucide-react";
+import { FieldBackdrop } from "@/components/fx/field-backdrop";
 import { PUBLIC_CONTACT } from "@/lib/public-config";
 import { PUBLIC_FAQ_ITEMS } from "@/lib/public-content";
 
@@ -13,9 +14,10 @@ export function HomeFaq() {
     <section
       id="faq"
       aria-labelledby="home-faq-title"
-      className="scroll-mt-24 border-t border-border/70 bg-muted/25 py-20 sm:py-24"
+      className="field-zone scroll-mt-24 overflow-hidden border-t border-border/70 bg-muted/25 py-20 sm:py-24"
     >
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+      <FieldBackdrop />
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <p className="metric text-xs font-medium tracking-[0.2em] text-primary uppercase">

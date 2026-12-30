@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
-import { useReducedMotion } from "motion/react";
+import { useHydratedReducedMotion } from "@/components/motion/use-hydrated-reduced-motion";
 
 const TRUCK_LOOP = "16s";
 const ROUTE_PATH =
@@ -251,7 +251,7 @@ function CollectionTruck() {
  * same loop; reduced-motion users get a calm, half-cleared still frame.
  */
 export function ClosingRouteScene() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const glowId = `closing-glow-${uid}`;
   const groundId = `closing-ground-${uid}`;

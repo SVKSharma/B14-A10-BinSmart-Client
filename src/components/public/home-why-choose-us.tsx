@@ -10,13 +10,14 @@ import {
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "motion/react";
 import { Reveal } from "@/components/motion/reveal";
+import { useHydratedReducedMotion } from "@/components/motion/use-hydrated-reduced-motion";
+import { FieldBackdrop } from "@/components/fx/field-backdrop";
 import { SectionIntro } from "@/components/public/section-intro";
 import { cn } from "cn";
 
@@ -261,14 +262,15 @@ function StaticBenefits() {
  * motion users get the same cards in a calm two-column grid.
  */
 export function HomeWhyChooseUs() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
 
   return (
     <section
       aria-labelledby="home-why-title"
-      className="why-choose-field scroll-mt-24 border-t border-border/60 py-20 sm:py-24"
+      className="field-zone field-zone--paper scroll-mt-24 border-t border-border/60"
     >
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+      <FieldBackdrop sticky />
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <SectionIntro
