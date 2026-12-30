@@ -211,7 +211,6 @@ function buildLiveAreas(areas: PublicArea[]) {
 /* -------------------------------------------------------------------------- */
 
 function MapCanvas({
-  phase,
   animate,
   breathing,
   selectedId,
@@ -221,7 +220,6 @@ function MapCanvas({
   onHover,
   onSelect,
 }: {
-  phase: 0 | 1 | 2;
   animate: boolean;
   /** Pause continuous halo/packet animations when the section is offscreen. */
   breathing: boolean;
@@ -234,10 +232,11 @@ function MapCanvas({
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const activeId = hoveredId ?? selectedId;
-  const webDrawn = phase >= 1 || !animate;
-  // Packets start travelling as soon as the web draws, so desktop and mobile
-  // both show the living request strings through the final phase.
-  const packetsOn = animate && phase >= 1;
+  // The network web, breathing edges, node halos and travelling request
+  // packets stay alive whenever the map is visible on both desktop and mobile;
+  // the scroll phase only drives copy and camera emphasis.
+  const webDrawn = true;
+  const packetsOn = animate;
   const glowId = `coverage-glow-${uid}`;
 
   const packetEdges = useMemo(
@@ -319,7 +318,7 @@ function MapCanvas({
         })}
       </g>
 
-      {/* Network web — always mounted so the scroll phase can draw it */}
+      {/* Network web — always drawn, with a slow breathing pulse on desktop and mobile */}
       <g>
         {NETWORK_EDGES.map((edge) => {
           const isHub = edge.kind === "hub";
@@ -328,26 +327,26 @@ function MapCanvas({
             PROJECTED_BY_ID.get(edge.from)?.division !== focusDivision &&
             PROJECTED_BY_ID.get(edge.to)?.division !== focusDivision;
           return (
-            <path
-              key={edge.id}
-              d={edge.d}
-              fill="none"
-              stroke={isHub ? "#C9F26B" : "#72C7D9"}
-              strokeWidth={isHub ? 1.6 : 1}
-              strokeLinecap="round"
-              pathLength={1}
-              style={{
-                strokeDasharray: 1,
-                strokeDashoffset: webDrawn ? 0 : 1,
-                opacity: webDrawn ? (dimmed ? 0.1 : isHub ? 0.6 : 0.34) : 0,
-                transition: animate
-                  ? `stroke-dashoffset 1.2s cubic-bezier(0.22,1,0.36,1) ${Math.min(
-                      edge.order * 0.022,
-                      1.1,
-                    )}s, opacity 0.5s ease`
-                  : "none",
-              }}
-            />
+            <g key={edge.id} style={{ opacity: dimmed ? 0.16 : 1 }}>
+              <path
+                d={edge.d}
+                fill="none"
+                stroke={isHub ? "#C9F26B" : "#72C7D9"}
+                strokeWidth={isHub ? 1.6 : 1}
+                strokeLinecap="round"
+                pathLength={1}
+                className={cn(
+                  animate && breathing && "coverage-edge-breathe",
+                )}
+                style={{
+                  strokeDasharray: 1,
+                  strokeDashoffset: 0,
+                  opacity: isHub ? 0.62 : 0.36,
+                  animationDelay: `${(edge.order % 9) * 0.45}s`,
+                  animationDuration: `${4.2 + (edge.order % 4) * 0.55}s`,
+                }}
+              />
+            </g>
           );
         })}
       </g>
@@ -623,7 +622,7 @@ export function BangladeshCoverageMap({
     if (!node || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: "120px 0px", threshold: 0.02 },
+      { rootMargin: "200px 0px", threshold: 0 },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -694,7 +693,7 @@ export function BangladeshCoverageMap({
       id="coverage"
       aria-labelledby="home-coverage-title"
       data-slot="coverage-section"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-[#0B1B15] py-20 text-[#F6F2E8] sm:py-24"
+      className="relative isolate scroll-mt-24 overflow-clip bg-[#0B1B15] py-20 text-[#F6F2E8] sm:py-24"
     >
       <div
         aria-hidden="true"
@@ -763,7 +762,7 @@ export function BangladeshCoverageMap({
         <div className="relative mx-auto mt-8 w-full max-w-7xl px-5 sm:px-8">
           <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-4 sm:p-6">
             <div className="mx-auto aspect-square w-full max-w-xl">
-              <MapCanvas phase={2} animate={false} breathing={false} {...mapProps} />
+              <MapCanvas animate={false} breathing={false} {...mapProps} />
             </div>
             <div className="mt-4 border-t border-[#F6F2E8]/10 pt-4">
               <NetworkLegend liveDistrictCount={liveDistrictCount} />
@@ -789,10 +788,10 @@ export function BangladeshCoverageMap({
           {/* Desktop scroll story */}
           <div
             ref={stageRef}
-            className="relative mt-8 hidden h-[260vh] lg:block"
+            className="relative mt-8 hidden h-[230vh] lg:block"
             data-coverage-stage
           >
-            <div className="sticky top-24 mx-auto h-[calc(100dvh-7.5rem)] max-h-[820px] min-h-[600px] w-full max-w-7xl px-8">
+            <div className="sticky top-24 mx-auto h-[calc(100dvh-7.5rem)] min-h-[540px] w-full max-w-7xl px-8">
               <div className="grid h-full grid-cols-12 gap-6">
                 {/* Left editorial rail */}
                 <div className="col-span-4 flex flex-col justify-between rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#0F251D]/70 p-7">
@@ -918,7 +917,7 @@ export function BangladeshCoverageMap({
                     style={{ scale: cameraScale, y: cameraY }}
                     className="relative h-full w-full"
                   >
-                    <MapCanvas phase={phase} animate breathing={inView} {...mapProps} />
+                    <MapCanvas animate breathing={inView} {...mapProps} />
                   </motion.div>
 
                   <div className="pointer-events-none absolute top-5 left-5 z-10 rounded-2xl border border-[#F6F2E8]/15 bg-[#0B1B15]/82 px-4 py-2.5 backdrop-blur-sm">
@@ -957,7 +956,7 @@ export function BangladeshCoverageMap({
           <div className="relative mx-auto mt-8 w-full max-w-7xl px-5 sm:px-8 lg:hidden">
             <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F6F2E8]/10 bg-[#07130F] p-3 sm:p-5">
               <div className="mx-auto aspect-square w-full max-w-xl">
-                <MapCanvas phase={2} animate breathing={inView} {...mapProps} />
+                <MapCanvas animate breathing={inView} {...mapProps} />
               </div>
               <div className="mt-3 border-t border-[#F6F2E8]/10 px-1 pt-3">
                 <NetworkLegend liveDistrictCount={liveDistrictCount} />

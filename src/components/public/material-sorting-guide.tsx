@@ -146,7 +146,7 @@ const DECK_THEMES: readonly DeckTheme[] = [
     accentText: "#10231B",
     softBg: "rgba(16, 35, 27, 0.055)",
     border: "rgba(16, 35, 27, 0.12)",
-    noteBg: "rgba(229, 107, 74, 0.16)",
+    noteBg: "rgba(214, 196, 145, 0.28)",
   },
   {
     bg: "#C9F26B",
@@ -156,7 +156,7 @@ const DECK_THEMES: readonly DeckTheme[] = [
     accentText: "#C9F26B",
     softBg: "rgba(16, 35, 27, 0.075)",
     border: "rgba(16, 35, 27, 0.16)",
-    noteBg: "rgba(229, 107, 74, 0.22)",
+    noteBg: "rgba(255, 253, 247, 0.34)",
   },
   {
     bg: "#72C7D9",
@@ -166,47 +166,47 @@ const DECK_THEMES: readonly DeckTheme[] = [
     accentText: "#72C7D9",
     softBg: "rgba(16, 35, 27, 0.075)",
     border: "rgba(16, 35, 27, 0.16)",
-    noteBg: "rgba(229, 107, 74, 0.2)",
+    noteBg: "rgba(255, 253, 247, 0.32)",
   },
   {
-    bg: "#F6F2E8",
+    bg: "#E7F2CB",
     text: "#10231B",
     subtle: "rgba(16, 35, 27, 0.68)",
     accentBg: "#155E43",
-    accentText: "#F6F2E8",
+    accentText: "#FFFDF7",
+    softBg: "rgba(21, 94, 67, 0.08)",
+    border: "rgba(16, 35, 27, 0.12)",
+    noteBg: "rgba(21, 94, 67, 0.1)",
+  },
+  {
+    bg: "#F3E8CF",
+    text: "#10231B",
+    subtle: "rgba(16, 35, 27, 0.68)",
+    accentBg: "#155E43",
+    accentText: "#FFFDF7",
     softBg: "rgba(16, 35, 27, 0.055)",
     border: "rgba(16, 35, 27, 0.12)",
-    noteBg: "rgba(229, 107, 74, 0.16)",
+    noteBg: "rgba(21, 94, 67, 0.1)",
   },
   {
-    bg: "#10231B",
-    text: "#F6F2E8",
-    subtle: "rgba(246, 242, 232, 0.68)",
-    accentBg: "#C9F26B",
-    accentText: "#10231B",
-    softBg: "rgba(246, 242, 232, 0.075)",
-    border: "rgba(246, 242, 232, 0.15)",
-    noteBg: "rgba(229, 107, 74, 0.2)",
-  },
-  {
-    bg: "#E56B4A",
+    bg: "#D7EBDD",
     text: "#10231B",
-    subtle: "rgba(16, 35, 27, 0.72)",
+    subtle: "rgba(16, 35, 27, 0.68)",
     accentBg: "#10231B",
-    accentText: "#E56B4A",
-    softBg: "rgba(16, 35, 27, 0.085)",
-    border: "rgba(16, 35, 27, 0.16)",
-    noteBg: "rgba(16, 35, 27, 0.14)",
+    accentText: "#C9F26B",
+    softBg: "rgba(16, 35, 27, 0.06)",
+    border: "rgba(16, 35, 27, 0.12)",
+    noteBg: "rgba(16, 35, 27, 0.08)",
   },
   {
-    bg: "#155E43",
-    text: "#F6F2E8",
-    subtle: "rgba(246, 242, 232, 0.72)",
-    accentBg: "#C9F26B",
-    accentText: "#10231B",
-    softBg: "rgba(246, 242, 232, 0.085)",
-    border: "rgba(246, 242, 232, 0.16)",
-    noteBg: "rgba(229, 107, 74, 0.24)",
+    bg: "#D9EEF2",
+    text: "#10231B",
+    subtle: "rgba(16, 35, 27, 0.68)",
+    accentBg: "#155E43",
+    accentText: "#FFFDF7",
+    softBg: "rgba(16, 35, 27, 0.06)",
+    border: "rgba(16, 35, 27, 0.12)",
+    noteBg: "rgba(21, 94, 67, 0.1)",
   },
 ];
 
@@ -307,15 +307,11 @@ function DeckCard({
     target: cardRef,
     offset: ["start 0.96", "start 0.36"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 44, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 0.95, 1]);
-  const opacity = useTransform(
-    scrollYProgress,
-    [0, 0.7],
-    [reduced ? 1 : 0.45, 1],
-  );
+  const y = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 32, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 0.96, 1]);
   const Icon = item.icon;
   const shownExamples = category.acceptedExamples.slice(0, 6);
+  const hiddenExamples = category.acceptedExamples.length - shownExamples.length;
   const cardNumber = String(index + 1).padStart(2, "0");
   const totalNumber = String(total).padStart(2, "0");
 
@@ -326,34 +322,29 @@ function DeckCard({
       data-guide-card={item.id}
       data-active={active ? "true" : "false"}
       className="deck-card scroll-mt-28"
-      style={{ "--deck-offset": `${index * 10}px` } as CSSProperties}
+      style={{ "--deck-offset": `${index * 6}px` } as CSSProperties}
     >
       <motion.article
-        style={{ y, scale, opacity }}
+        style={{ y, scale, backgroundColor: theme.bg, color: theme.text }}
         aria-labelledby={`guide-card-title-${item.id}`}
-        className="relative overflow-hidden rounded-[2.25rem] p-5 shadow-[0_28px_60px_-36px_rgba(16,35,27,0.65)] ring-1 ring-black/10 sm:p-7 lg:rounded-[2.5rem] lg:p-8"
+        className="relative overflow-hidden rounded-[2rem] p-4 shadow-[0_24px_50px_-32px_rgba(16,35,27,0.6)] ring-1 ring-black/10 sm:rounded-[2.25rem] sm:p-7 lg:rounded-[2.5rem] lg:p-8"
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10"
-          style={{ backgroundColor: theme.bg }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 -z-10 size-56 rounded-full border-[26px] opacity-60"
+          className="pointer-events-none absolute -top-20 -right-16 size-48 rounded-full border-[22px] opacity-60 sm:size-56 sm:border-[26px]"
           style={{ borderColor: theme.softBg }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-16 -z-10 size-48 rounded-full opacity-70 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -left-16 size-40 rounded-full opacity-70 blur-3xl sm:size-48"
           style={{ backgroundColor: theme.softBg }}
         />
 
-        <div className="relative" style={{ color: theme.text }}>
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <div className="relative z-10">
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-2.5">
               <span
-                className="metric rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase"
+                className="metric rounded-full px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] uppercase sm:px-3 sm:text-[10px] sm:tracking-[0.16em]"
                 style={{
                   backgroundColor: theme.accentBg,
                   color: theme.accentText,
@@ -362,7 +353,7 @@ function DeckCard({
                 Card {cardNumber} / {totalNumber}
               </span>
               <span
-                className="metric text-[10px] tracking-[0.14em] uppercase"
+                className="metric text-[9px] tracking-[0.12em] uppercase sm:text-[10px] sm:tracking-[0.14em]"
                 style={{ color: theme.subtle }}
               >
                 {category.name}
@@ -370,99 +361,96 @@ function DeckCard({
             </div>
             <span
               aria-hidden="true"
-              className="flex size-12 shrink-0 items-center justify-center rounded-2xl"
+              className="flex size-9 shrink-0 items-center justify-center rounded-xl sm:size-12 sm:rounded-2xl"
               style={{ backgroundColor: theme.softBg }}
             >
-              <Icon className="size-5" />
+              <Icon className="size-4 sm:size-5" />
             </span>
           </div>
 
-          <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="mt-3 grid gap-4 sm:mt-5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="flex flex-col lg:col-span-5">
               <p
-                className="metric text-[10px] font-semibold tracking-[0.16em] uppercase"
+                className="metric hidden text-[10px] font-semibold tracking-[0.16em] uppercase sm:block"
                 style={{ color: theme.subtle }}
               >
                 What are you clearing out?
               </p>
               <h3
                 id={`guide-card-title-${item.id}`}
-                className="mt-1.5 font-display text-3xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-4xl"
+                className="font-display text-2xl leading-[1.04] font-semibold tracking-[-0.04em] text-balance sm:mt-1.5 sm:text-4xl"
               >
                 {item.label}
               </h3>
 
               <div
-                className="mt-4 flex items-center gap-3.5 rounded-2xl border p-3"
+                className="mt-2 flex items-center gap-2.5 rounded-2xl border p-2 sm:mt-4 sm:gap-3.5 sm:p-3"
                 style={{
                   backgroundColor: theme.softBg,
                   borderColor: theme.border,
                 }}
               >
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#E8D9BE] ring-1 ring-black/10 sm:size-[4.5rem]">
+                <div className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-[#E8D9BE] ring-1 ring-black/10 sm:size-[4.5rem]">
                   <Image
                     src={category.image.url}
                     alt={`${category.name} illustration`}
                     fill
                     unoptimized
-                    sizes="72px"
+                    sizes="(min-width: 640px) 72px, 44px"
                     className="object-cover"
                   />
                 </div>
                 <div className="min-w-0">
                   <p
-                    className="metric text-[10px] tracking-[0.16em] uppercase"
+                    className="metric text-[9px] tracking-[0.14em] uppercase sm:text-[10px] sm:tracking-[0.16em]"
                     style={{ color: theme.subtle }}
                   >
                     This belongs with
                   </p>
-                  <p className="mt-1 font-display text-xl leading-tight font-semibold tracking-[-0.03em] sm:text-2xl">
+                  <p className="mt-0.5 font-display text-lg leading-tight font-semibold tracking-[-0.03em] sm:mt-1 sm:text-2xl">
                     {category.name}
                   </p>
                   <p
-                    className="metric mt-1.5 flex flex-wrap items-center gap-x-1.5 text-xs"
+                    className="metric mt-1 flex flex-wrap items-center gap-x-1.5 text-[10px] sm:mt-1.5 sm:text-xs"
                     style={{ color: theme.subtle }}
                   >
                     <span className="inline-flex items-center gap-1">
                       <Icon aria-hidden="true" className="size-3.5" />
-                      {item.label}
+                      <span className="hidden sm:inline">{item.label} · </span>
+                      {formatTakaFromPoisha(category.pricePerKgPoisha)} / kg
                     </span>
-                    <span aria-hidden="true" className="opacity-40">
-                      ·
-                    </span>
-                    {formatTakaFromPoisha(category.pricePerKgPoisha)} / kg
                   </p>
                 </div>
               </div>
 
               <p
-                className="mt-4 text-sm leading-relaxed"
+                className="mt-4 hidden text-sm leading-relaxed sm:block"
                 style={{ color: theme.subtle }}
               >
                 {category.description}
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:col-span-7">
               <div
-                className="rounded-2xl border p-4"
+                className="rounded-2xl border p-2.5 sm:p-4"
                 style={{
                   backgroundColor: theme.softBg,
                   borderColor: theme.border,
                 }}
               >
-                <p className="metric text-[10px] font-semibold tracking-[0.16em] uppercase">
+                <p className="metric text-[9px] font-semibold tracking-[0.14em] uppercase sm:text-[10px] sm:tracking-[0.16em]">
                   Before handover
                 </p>
-                <ol className="mt-2.5 space-y-2.5">
+                <ol className="mt-1.5 space-y-1.5 sm:mt-2.5 sm:space-y-2.5">
                   {item.prep.map((step, stepIndex) => (
                     <li
                       key={step}
-                      className="flex gap-2.5 text-sm leading-snug"
+                      className="flex gap-2 text-[11px] leading-snug sm:gap-2.5 sm:text-sm"
                     >
                       <span
                         aria-hidden="true"
-                        className="metric flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
+                        className="metric flex size-4 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold sm:size-5 sm:text-[10px]"
                         style={{
                           backgroundColor: theme.accentBg,
                           color: theme.accentText,
@@ -476,44 +464,45 @@ function DeckCard({
                 </ol>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 <div
-                  className="rounded-2xl border p-4"
+                  className="flex items-start gap-2 rounded-2xl border p-2.5 sm:block sm:p-4"
                   style={{
                     backgroundColor: theme.noteBg,
                     borderColor: theme.border,
                   }}
                 >
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase">
+                  <p className="flex shrink-0 items-center gap-1 text-[9px] font-semibold tracking-[0.12em] uppercase sm:gap-1.5 sm:text-[11px]">
                     <CircleAlertIcon
                       aria-hidden="true"
-                      className="size-4 shrink-0"
+                      className="size-3.5 shrink-0 sm:size-4"
                     />
                     Keep out
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed">
+                  <p className="text-[11px] leading-snug sm:mt-1.5 sm:text-sm sm:leading-relaxed">
                     {item.keepOut}
                   </p>
                 </div>
 
                 <div
-                  className="rounded-2xl border p-4"
+                  className="flex items-center gap-2 rounded-2xl border px-2.5 py-2 sm:block sm:p-4"
                   style={{
                     backgroundColor: theme.softBg,
                     borderColor: theme.border,
                   }}
                 >
                   <p
-                    className="metric text-[10px] font-semibold tracking-[0.16em] uppercase"
+                    className="metric shrink-0 text-[9px] font-semibold tracking-[0.12em] uppercase sm:text-[10px] sm:tracking-[0.16em]"
                     style={{ color: theme.subtle }}
                   >
-                    Accepted examples
+                    <span className="sm:hidden">Examples</span>
+                    <span className="hidden sm:inline">Accepted examples</span>
                   </p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                  <ul className="flex min-w-0 flex-1 flex-nowrap gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
                     {shownExamples.map((example, exampleIndex) => (
                       <li
                         key={`${example}-${exampleIndex}`}
-                        className="rounded-full border px-2.5 py-1 text-xs"
+                        className="whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] sm:px-2.5 sm:py-1 sm:text-xs"
                         style={{
                           backgroundColor: theme.bg,
                           borderColor: theme.border,
@@ -522,13 +511,12 @@ function DeckCard({
                         {example}
                       </li>
                     ))}
-                    {category.acceptedExamples.length > shownExamples.length ? (
+                    {hiddenExamples > 0 ? (
                       <li
-                        className="rounded-full px-2 py-1 text-xs"
+                        className="shrink-0 rounded-full px-1.5 py-0.5 text-[10px] sm:px-2 sm:py-1 sm:text-xs"
                         style={{ color: theme.subtle }}
                       >
-                        +{category.acceptedExamples.length - shownExamples.length}{" "}
-                        more
+                        +{hiddenExamples} more
                       </li>
                     ) : null}
                   </ul>
@@ -538,7 +526,7 @@ function DeckCard({
           </div>
 
           <div
-            className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs"
+            className="mt-5 hidden flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs sm:flex"
             style={{ borderColor: theme.border, color: theme.subtle }}
           >
             <p>
@@ -635,12 +623,9 @@ export function MaterialSortingGuide({
     if (!deck || !card) return;
     const index = availableItems.findIndex((item) => item.id === id);
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
-    const stickyTop = desktop ? 94 + Math.max(index, 0) * 10 : 88;
+    const stickyTop = (desktop ? 94 : 68) + Math.max(index, 0) * 6;
     const deckTop = deck.getBoundingClientRect().top + window.scrollY;
-    const targetTop = Math.max(
-      0,
-      deckTop + card.offsetTop - stickyTop,
-    );
+    const targetTop = Math.max(0, deckTop + card.offsetTop - stickyTop);
     window.scrollTo({
       top: targetTop,
       behavior: reduceMotion ? "auto" : "smooth",
@@ -648,7 +633,7 @@ export function MaterialSortingGuide({
   }
 
   return (
-    <div className="rounded-[2.5rem] bg-card p-4 text-card-foreground ring-1 ring-foreground/10 sm:p-6 lg:p-7">
+    <div className="rounded-[2.25rem] bg-card p-3 text-card-foreground ring-1 ring-foreground/10 sm:rounded-[2.5rem] sm:p-6 lg:p-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           <p className="metric text-[11px] font-semibold tracking-[0.18em] text-primary uppercase">
@@ -703,7 +688,7 @@ export function MaterialSortingGuide({
 
       <div
         ref={deckRef}
-        className="relative mt-6 space-y-5 lg:mt-8"
+        className="relative mt-5 space-y-4 sm:mt-6 sm:space-y-5 lg:mt-8"
         data-sorting-deck
       >
         {availableItems.map((item, index) => {
@@ -724,13 +709,14 @@ export function MaterialSortingGuide({
         })}
       </div>
 
-      <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground sm:mt-6">
         <span
           aria-hidden="true"
-          className="mt-1.5 size-1.5 shrink-0 rounded-full bg-clay"
+          className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary"
         />
-        The deck follows active materials only, so you won&apos;t see a category
-        that isn&apos;t open for collection yet.
+        General guidance only — the collector&apos;s final check at handover
+        decides what is accepted. The deck follows active materials only, so
+        you won&apos;t see a category that isn&apos;t open for collection yet.
       </p>
     </div>
   );

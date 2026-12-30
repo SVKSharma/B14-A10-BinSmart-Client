@@ -46,13 +46,6 @@ export function HomeClosingCta() {
         <circle cx="1180" cy="228" r="5" fill="#72C7D9" />
       </svg>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -bottom-10 hidden font-display text-[11rem] leading-none font-semibold tracking-[-0.07em] text-[#F6F2E8]/[0.04] select-none lg:block"
-      >
-        Bin Smart
-      </div>
-
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
         <div className="max-w-3xl">
           <p className="metric inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.2em] text-[#C9F26B] uppercase">
