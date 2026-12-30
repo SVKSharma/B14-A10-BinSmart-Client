@@ -1,15 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="Waste category illustration">
-  <rect width="512" height="384" rx="32" fill="#E8E4F5"/>
-  <circle cx="430" cy="70" r="46" fill="#5673F5" opacity=".35"/>
-  <path d="M0 330c90-26 180-16 270 0s160 12 242-10v64H0z" fill="#10231B" opacity=".08"/>
-  <g stroke="#10231B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="180" y="110" width="112" height="182" rx="20" fill="#10231B"/>
-    <rect x="196" y="132" width="80" height="126" rx="8" fill="#5673F5"/>
-    <circle cx="236" cy="274" r="7" fill="#C9F26B"/>
-    <path d="M214 164h44M214 190h30" fill="none" stroke="#F6F2E8" stroke-width="6"/>
-    <rect x="326" y="174" width="94" height="92" rx="12" fill="#F6F2E8"/>
-    <path d="M348 196h50v48h-50z" fill="#C9F26B"/>
-    <path d="M356 174v-24M384 174v-24M356 266v24M384 266v24M326 200h-22M326 240h-22M420 200h22M420 240h22" fill="none" stroke-width="7"/>
-    <path d="M112 250c28-18 52-10 66 16" fill="none" stroke="#E56B4A" stroke-width="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="3D illustration of a smartphone, circuit board, battery and cable ready for e-waste recycling">
+  <defs>
+    <linearGradient id="ew-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E2236"/>
+      <stop offset="1" stop-color="#071211"/>
+    </linearGradient>
+    <radialGradient id="ew-glow" cx="50%" cy="46%" r="56%">
+      <stop offset="0" stop-color="#72C7D9" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#72C7D9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ew-screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A5DCFF"/>
+      <stop offset=".55" stop-color="#5A8DF5"/>
+      <stop offset="1" stop-color="#2742A8"/>
+    </linearGradient>
+    <linearGradient id="ew-board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#258260"/>
+      <stop offset="1" stop-color="#0B3A2D"/>
+    </linearGradient>
+    <linearGradient id="ew-chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#364654"/>
+      <stop offset="1" stop-color="#111A22"/>
+    </linearGradient>
+    <linearGradient id="ew-lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4FFA6"/>
+      <stop offset="1" stop-color="#9FD63E"/>
+    </linearGradient>
+    <pattern id="ew-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#F6F2E8" opacity=".14"/>
+    </pattern>
+    <filter id="ew-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="384" rx="32" fill="url(#ew-bg)"/>
+  <rect width="512" height="384" rx="32" fill="url(#ew-dots)"/>
+  <circle cx="256" cy="186" r="170" fill="url(#ew-glow)"/>
+  <ellipse cx="256" cy="316" rx="154" ry="32" fill="#030708" opacity=".68"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="#0E1D24" stroke="#F6F2E8" stroke-opacity=".1" stroke-width="2"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="none" stroke="#C9F26B" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 9"/>
+
+  <!-- Circuit board leaning at right -->
+  <g transform="rotate(7 356 220)" filter="url(#ew-shadow)">
+    <rect x="286" y="128" width="144" height="158" rx="18" fill="url(#ew-board)" stroke="#C9F26B" stroke-opacity=".4" stroke-width="2.5"/>
+    <path d="M306 154h30l16 16h24M306 178h22l14 14v24M306 244h26l16-16h26M414 154h-22l-14 14v18M414 252h-28l-16-16h-22M350 286v-16M316 286v-10h20" fill="none" stroke="#C9F26B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".78"/>
+    <circle cx="350" cy="170" r="4.5" fill="#C9F26B"/>
+    <circle cx="382" cy="168" r="4.5" fill="#72C7D9"/>
+    <circle cx="340" cy="252" r="4.5" fill="#72C7D9"/>
+    <circle cx="406" cy="252" r="4.5" fill="#C9F26B"/>
+    <rect x="330" y="196" width="58" height="58" rx="10" fill="url(#ew-chip)" stroke="#72C7D9" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M340 190v-8M350 190v-8M360 190v-8M370 190v-8M380 190v-8M340 260v8M350 260v8M360 260v8M370 260v8M380 260v8M324 206h-8M324 216h-8M324 226h-8M324 236h-8M324 246h-8M394 206h8M394 216h8M394 226h8M394 236h8M394 246h8" stroke="#DCE8F0" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    <rect x="348" y="214" width="22" height="22" rx="5" fill="#C9F26B"/>
+    <path d="M354 225h10M359 220v10" stroke="#0B2A22" stroke-width="3" stroke-linecap="round"/>
+    <rect x="322" y="270" width="76" height="6" rx="3" fill="#E8C878" opacity=".7"/>
+  </g>
+
+  <!-- Smartphone with cracked screen -->
+  <g transform="rotate(-7 168 190)" filter="url(#ew-shadow)">
+    <rect x="108" y="82" width="118" height="224" rx="24" fill="#0A141D" stroke="#D7F2FF" stroke-opacity=".5" stroke-width="2.5"/>
+    <rect x="118" y="94" width="98" height="196" rx="16" fill="url(#ew-screen)"/>
+    <rect x="150" y="98" width="34" height="8" rx="4" fill="#0A141D"/>
+    <path d="M132 112l22 34 20-12-14 46 26 14-18 62M186 130l-16 28 24 18-14 42 24 26M118 228l34-18 14 20 26-16" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
+    <rect x="142" y="172" width="50" height="44" rx="12" fill="#07130F" opacity=".42"/>
+    <rect x="153" y="182" width="26" height="16" rx="4" fill="#C9F26B"/>
+    <path d="M180 186h5v8h-5" fill="none" stroke="#C9F26B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M165 198h10" stroke="#0B2A22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M165 218c8 6 16 6 24 0" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+    <rect x="150" y="278" width="34" height="5" rx="2.5" fill="#FFFFFF" opacity=".55"/>
+    <path d="M122 116v122" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".32"/>
+  </g>
+
+  <!-- Foreground battery and cable -->
+  <g filter="url(#ew-shadow)">
+    <path d="M282 308c34 22 76 22 96 2 14-15 2-34-18-32-13 1-19 10-15 18 5 10 22 9 30 1" fill="none" stroke="#D7E4EC" stroke-width="7" stroke-linecap="round"/>
+    <rect x="208" y="278" width="82" height="42" rx="13" fill="url(#ew-chip)" stroke="#72C7D9" stroke-opacity=".45" stroke-width="2.5"/>
+    <rect x="290" y="290" width="9" height="18" rx="4" fill="#C9F26B"/>
+    <rect x="208" y="286" width="30" height="26" rx="9" fill="#C9F26B" opacity=".86"/>
+    <path d="M223 292v14M216 299h14" stroke="#0B2A22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M250 288h34M250 298h22M250 308h28" stroke="#E8F0F4" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  </g>
+
+  <!-- Floating bolt and sparkles -->
+  <path d="M94 112l-20 34h18l-8 28 26-38h-18Z" fill="url(#ew-lime)" stroke="#0B1B15" stroke-opacity=".25" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#C9F26B">
+    <circle cx="444" cy="144" r="5" opacity=".75"/>
+    <circle cx="436" cy="288" r="5" opacity=".65"/>
+    <circle cx="88" cy="228" r="4" opacity=".65"/>
+  </g>
+  <g fill="none" stroke="#72C7D9" stroke-width="2.5" opacity=".55">
+    <circle cx="286" cy="92" r="10"/>
+    <circle cx="100" cy="286" r="7"/>
   </g>
 </svg>

@@ -1,13 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="Waste category illustration">
-  <rect width="512" height="384" rx="32" fill="#E4F2D5"/>
-  <circle cx="430" cy="70" r="46" fill="#8FBF6A" opacity=".35"/>
-  <path d="M0 330c90-26 180-16 270 0s160 12 242-10v64H0z" fill="#10231B" opacity=".08"/>
-  <g stroke="#10231B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M256 112c-54 42-74 92-58 140 26 12 74 8 96-18 22-28 8-82-38-122z" fill="#8FBF6A"/>
-    <path d="M256 140v150M256 196l-40-34M256 228l44-38" fill="none" stroke-width="7"/>
-    <path d="M150 260c0-24 20-42 44-42s44 18 44 42v38h-88z" fill="#E56B4A"/>
-    <path d="M336 228c20-18 48-16 62 4 12 18 8 48-12 62-22 14-52 4-60-18-6-16 0-36 10-48z" fill="#FFD36B"/>
-    <path d="M352 244l28 28M380 244l-28 28" fill="none" stroke-width="6"/>
-    <path d="M118 196c18-10 38-4 46 12" fill="none" stroke="#155E43" stroke-width="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="3D illustration of an open compost caddy filled with fruit peels and leafy scraps">
+  <defs>
+    <linearGradient id="or-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17301C"/>
+      <stop offset="1" stop-color="#08130B"/>
+    </linearGradient>
+    <radialGradient id="or-glow" cx="50%" cy="46%" r="56%">
+      <stop offset="0" stop-color="#C9F26B" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#C9F26B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="or-bin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F9668"/>
+      <stop offset=".45" stop-color="#1A6B4B"/>
+      <stop offset="1" stop-color="#0C3B2B"/>
+    </linearGradient>
+    <linearGradient id="or-lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4FFA6"/>
+      <stop offset="1" stop-color="#9FD63E"/>
+    </linearGradient>
+    <linearGradient id="or-banana" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4A8"/>
+      <stop offset="1" stop-color="#D9B63C"/>
+    </linearGradient>
+    <linearGradient id="or-apple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF9E8"/>
+      <stop offset=".55" stop-color="#F1DBAE"/>
+      <stop offset="1" stop-color="#C9A870"/>
+    </linearGradient>
+    <linearGradient id="or-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9F26B"/>
+      <stop offset="1" stop-color="#3E8F4C"/>
+    </linearGradient>
+    <linearGradient id="or-carrot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC38A"/>
+      <stop offset="1" stop-color="#E56B4A"/>
+    </linearGradient>
+    <pattern id="or-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#F6F2E8" opacity=".14"/>
+    </pattern>
+    <filter id="or-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000000" flood-opacity=".42"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="384" rx="32" fill="url(#or-bg)"/>
+  <rect width="512" height="384" rx="32" fill="url(#or-dots)"/>
+  <circle cx="256" cy="186" r="170" fill="url(#or-glow)"/>
+  <ellipse cx="256" cy="316" rx="154" ry="32" fill="#030805" opacity=".66"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="#112615" stroke="#F6F2E8" stroke-opacity=".1" stroke-width="2"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="none" stroke="#C9F26B" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 9"/>
+
+  <!-- Organic scraps rising from the caddy -->
+  <g filter="url(#or-shadow)">
+    <!-- Leaves at right -->
+    <path d="M318 214c4-38 28-66 66-76-2 38-28 66-66 76Z" fill="url(#or-leaf)"/>
+    <path d="M326 206c16-24 34-46 52-62" fill="none" stroke="#0B3B2B" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+    <path d="M338 224c14-28 40-46 70-48-8 32-34 52-70 48Z" fill="#8FBF6A"/>
+    <path d="M346 220c18-18 38-32 56-38" fill="none" stroke="#155E43" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+
+    <!-- Carrot top -->
+    <path d="M184 220c-4-26 4-46 22-62 12 20 10 42-6 66Z" fill="url(#or-carrot)"/>
+    <path d="M186 194c-16-12-28-14-42-12 8 14 22 22 40 22Z" fill="#55A85C"/>
+    <path d="M196 174c-2-16 4-28 14-38 6 14 2 28-8 40Z" fill="#7FC96A"/>
+
+    <!-- Banana peel -->
+    <path d="M206 226c-24-26-44-46-70-54 4 24 24 44 62 58Z" fill="url(#or-banana)"/>
+    <path d="M202 230c-32-10-58-8-82 8 22 14 50 12 84-4Z" fill="url(#or-banana)"/>
+    <path d="M208 230c-22 8-36 24-42 48 22-8 36-24 46-46Z" fill="#E8CB5C"/>
+    <path d="M148 180c16 10 32 24 46 40M130 238c20-6 44-8 70-8" fill="none" stroke="#8F7424" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+
+    <!-- Apple core -->
+    <ellipse cx="266" cy="150" rx="26" ry="10" fill="#FFF6DF" stroke="#B6935E" stroke-width="2.5"/>
+    <path d="M246 154c0 16 8 22 8 34s-8 20-8 34c12 6 36 6 48 0 0-14-8-22-8-34s8-18 8-34Z" fill="url(#or-apple)"/>
+    <ellipse cx="270" cy="224" rx="24" ry="9" fill="#E2C690" stroke="#B6935E" stroke-width="2.5"/>
+    <path d="M270 150c-2-12 2-20 8-28" fill="none" stroke="#4E3B22" stroke-width="4" stroke-linecap="round"/>
+    <path d="M277 132c10-8 20-8 28-2-8 10-18 12-28 2Z" fill="#8FBF6A" stroke="#155E43" stroke-width="2"/>
+    <path d="M260 174c2 4 2 8 0 12M260 200c-2 4-2 8 0 12" fill="none" stroke="#6E5330" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </g>
+
+  <!-- Open compost caddy -->
+  <g filter="url(#or-shadow)">
+    <ellipse cx="256" cy="220" rx="102" ry="32" fill="#0A2B1E"/>
+    <ellipse cx="256" cy="222" rx="88" ry="25" fill="#05110B"/>
+    <path d="M158 224c0 12 44 25 98 25s98-13 98-25l-15 76c-4 20-38 32-83 32s-79-12-83-32Z" fill="url(#or-bin)"/>
+    <path d="M266 249c32 0 60-6 78-18l-8 68c-4 18-32 29-70 31Z" fill="#082A1F" opacity=".38"/>
+    <path d="M158 224c20 20 58 30 98 30s78-10 98-30" fill="none" stroke="url(#or-lime)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M174 248c0 24 4 44 10 56" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".2"/>
+    <circle cx="256" cy="292" r="25" fill="#07130F" opacity=".38"/>
+    <circle cx="256" cy="292" r="25" fill="none" stroke="#C9F26B" stroke-opacity=".45" stroke-width="2.5"/>
+    <path d="M256 276c14 9 14 24 0 34-14-10-14-25 0-34Z" fill="#C9F26B"/>
+    <path d="M256 284v22" stroke="#155E43" stroke-width="3" stroke-linecap="round"/>
+    <path d="M193 288c9 14 26 22 44 25M319 288c-9 14-26 22-44 25" fill="none" stroke="#F6F2E8" stroke-width="3" stroke-linecap="round" opacity=".16"/>
+  </g>
+
+  <!-- Fallen leaf on the plinth -->
+  <path d="M98 292c-4-22 10-38 34-42 2 22-12 38-34 42Z" fill="#8FBF6A" stroke="#0B3B2B" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M104 286c8-12 16-22 24-30" fill="none" stroke="#155E43" stroke-width="3" stroke-linecap="round"/>
+
+  <g fill="#C9F26B">
+    <circle cx="106" cy="156" r="6" opacity=".78"/>
+    <circle cx="426" cy="164" r="5" opacity=".65"/>
+    <circle cx="406" cy="108" r="9" fill="none" stroke="#C9F26B" stroke-width="3" opacity=".45"/>
+  </g>
+  <g fill="#F3E27A" opacity=".6">
+    <circle cx="68" cy="232" r="4"/>
+    <circle cx="446" cy="242" r="4"/>
   </g>
 </svg>

@@ -283,6 +283,163 @@
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 20%, transparent 75%);
 }
 
+/* Subtle technical grid used behind the dashboard sidebar. */
+@utility sidebar-field {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--sidebar-foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--sidebar-foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+/* ---------- Hero collection loop motion ---------- */
+@keyframes hero-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-orbit-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-orbit 52s linear infinite;
+}
+
+.hero-orbit-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-orbit 38s linear infinite reverse;
+}
+
+@keyframes hero-dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.hero-dash-flow {
+  animation: hero-dash-flow 2.2s linear infinite;
+}
+
+.hero-route-flow {
+  animation: hero-dash-flow 3.2s linear infinite;
+}
+
+@keyframes hero-route-packet {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.hero-route-packet {
+  stroke-dasharray: 10 90;
+  stroke-dashoffset: 0;
+  animation: hero-route-packet 3.4s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(201, 242, 107, 0.75));
+}
+
+.hero-route-packet-delayed {
+  animation-delay: 1.7s;
+}
+
+@keyframes hero-token-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.hero-token-float {
+  animation: hero-token-float 5s ease-in-out infinite;
+}
+
+@keyframes hero-truck-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.hero-truck-bob {
+  animation: hero-truck-bob 1.5s ease-in-out infinite;
+}
+
+@keyframes hero-wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-wheel-spin 1.2s linear infinite;
+}
+
+@keyframes hero-puff {
+  0% {
+    transform: translate(0, 0) scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-18px, -28px) scale(1.45);
+    opacity: 0;
+  }
+}
+
+.hero-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-puff 2.4s ease-out infinite;
+}
+
+.hero-puff-delayed {
+  animation-delay: 1.2s;
+}
+
+@keyframes hero-hub-pulse {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.04);
+  }
+}
+
+.hero-hub-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-hub-pulse 4.6s ease-in-out infinite;
+}
+
+@keyframes hero-sprout-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.hero-sprout-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: hero-sprout-sway 5.5s ease-in-out infinite;
+}
+
 /* Masked line rise for the hero headline. */
 @keyframes hero-rise {
   from {
@@ -534,7 +691,18 @@
   .animate-turn-slow,
   .animate-route-dash,
   .animate-wordmark-drift,
-  .animate-cta-glow {
+  .animate-cta-glow,
+  .hero-orbit-slow,
+  .hero-orbit-reverse,
+  .hero-dash-flow,
+  .hero-route-flow,
+  .hero-route-packet,
+  .hero-token-float,
+  .hero-truck-bob,
+  .hero-wheel-spin,
+  .hero-puff,
+  .hero-hub-pulse,
+  .hero-sprout-sway {
     animation: none !important;
   }
 

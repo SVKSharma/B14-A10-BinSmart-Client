@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDownIcon,
@@ -12,6 +11,7 @@ import {
 } from "lucide-react";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
+import { HeroCollectionLoop } from "@/components/public/hero-collection-loop";
 import { PickupCtaButton } from "@/components/public/pickup-cta-button";
 
 const HERO_CUES = [
@@ -159,27 +159,18 @@ export function HomeHero() {
             />
             <div className="relative overflow-hidden rounded-[2.5rem] bg-[#10231B] shadow-[0_30px_70px_-38px_rgba(16,35,27,0.7)] ring-1 ring-foreground/10">
               <div className="relative aspect-[4/5] w-full sm:aspect-[6/5] lg:aspect-[4/5]">
-                <Image
-                  src="/images/public/hero-collection-loop.svg"
-                  alt="Houses in a Bangladesh neighbourhood send sorted plastic, paper, glass, metal, organic and e-waste past a central collection bin to a recycling truck."
-                  fill
-                  unoptimized
-                  preload
-                  fetchPriority="high"
-                  sizes="(min-width: 1024px) 38vw, (min-width: 640px) 36rem, 100vw"
-                  className="object-cover"
-                />
+                <HeroCollectionLoop />
               </div>
 
-              <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl bg-[#F6F2E8]/95 px-4 py-3 text-[#10231B] shadow-lg ring-1 ring-[#10231B]/10 backdrop-blur-xs">
-                <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
+              <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl bg-[#F6F2E8]/95 px-3.5 py-2.5 text-[#10231B] shadow-lg ring-1 ring-[#10231B]/10 backdrop-blur-xs sm:inset-x-4 sm:bottom-4 sm:gap-3 sm:px-4 sm:py-3">
+                <span className="flex min-w-0 items-center gap-2 text-[13px] font-medium sm:text-sm">
                   <RecycleIcon
                     aria-hidden="true"
                     className="size-4 shrink-0 text-[#155E43]"
                   />
-                  <span className="truncate">Doorstep to second life</span>
+                  <span>Doorstep to second life</span>
                 </span>
-                <span className="metric shrink-0 text-[10px] tracking-[0.16em] text-[#10231B]/70 uppercase">
+                <span className="metric hidden shrink-0 text-[10px] tracking-[0.16em] text-[#10231B]/70 uppercase sm:inline">
                   Bin Smart pickup
                 </span>
               </div>

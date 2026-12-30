@@ -313,34 +313,36 @@ export const ACCENT_STYLES: Record<
     railMarker: string;
   }
 > = {
+  // Role accents intentionally share the brand's forest/lime palette so every
+  // workspace chrome, badge and rail marker stays inside one color system.
   signal: {
     activeNav:
       "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
     activeIcon: "text-sidebar-primary-foreground",
-    avatarRing: "ring-signal",
-    chip: "bg-signal text-signal-foreground",
-    headerWash: "from-signal/35",
-    eyebrow: "bg-signal text-signal-foreground",
-    railMarker: "bg-signal",
+    avatarRing: "ring-primary/70",
+    chip: "bg-primary/15 text-primary ring-1 ring-primary/25",
+    headerWash: "from-primary/40",
+    eyebrow: "bg-primary/15 text-primary ring-1 ring-primary/25",
+    railMarker: "bg-primary",
   },
   clay: {
     activeNav:
       "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
     activeIcon: "text-sidebar-primary-foreground",
-    avatarRing: "ring-clay",
-    chip: "bg-clay text-clay-foreground",
-    headerWash: "from-clay/30",
-    eyebrow: "bg-clay text-clay-foreground",
-    railMarker: "bg-clay",
+    avatarRing: "ring-primary/70",
+    chip: "bg-primary/15 text-primary ring-1 ring-primary/25",
+    headerWash: "from-primary/40",
+    eyebrow: "bg-primary/15 text-primary ring-1 ring-primary/25",
+    railMarker: "bg-primary",
   },
   sky: {
     activeNav:
       "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
     activeIcon: "text-sidebar-primary-foreground",
-    avatarRing: "ring-sky",
-    chip: "bg-sky text-sky-foreground",
-    headerWash: "from-sky/30",
-    eyebrow: "bg-sky text-sky-foreground",
-    railMarker: "bg-sky",
+    avatarRing: "ring-primary/70",
+    chip: "bg-primary/15 text-primary ring-1 ring-primary/25",
+    headerWash: "from-primary/40",
+    eyebrow: "bg-primary/15 text-primary ring-1 ring-primary/25",
+    railMarker: "bg-primary",
   },
 };

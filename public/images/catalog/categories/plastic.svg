@@ -1,16 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="Waste category illustration">
-  <rect width="512" height="384" rx="32" fill="#DFF5D8"/>
-  <circle cx="430" cy="70" r="46" fill="#C9F26B" opacity=".35"/>
-  <path d="M0 330c90-26 180-16 270 0s160 12 242-10v64H0z" fill="#10231B" opacity=".08"/>
-  <g stroke="#10231B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="208" y="104" width="96" height="36" rx="12" fill="#F6F2E8"/>
-    <path d="M220 140h72l12 34v124a20 20 0 0 1-20 20h-56a20 20 0 0 1-20-20V174z" fill="#A8D5FF"/>
-    <path d="M220 188h72M220 248h72" fill="none" stroke="#5673F5" stroke-width="6"/>
-    <path d="M256 140V106" fill="none"/>
-    <rect x="320" y="220" width="76" height="98" rx="14" fill="#F6F2E8"/>
-    <rect x="336" y="196" width="44" height="24" rx="8" fill="#C9F26B"/>
-    <path d="M336 252h44" fill="none" stroke-width="6"/>
-    <path d="M112 226l34-56 34 56z" fill="#C9F26B"/>
-    <path d="M124 226h44l-10 72h-24z" fill="#F6F2E8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="3D isometric illustration of plastic bottles, jugs and tubs ready for recycling">
+  <defs>
+    <linearGradient id="p-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12362A"/>
+      <stop offset="1" stop-color="#07130F"/>
+    </linearGradient>
+    <radialGradient id="p-glow" cx="50%" cy="46%" r="56%">
+      <stop offset="0" stop-color="#72C7D9" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#72C7D9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p-bottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D6F3FF"/>
+      <stop offset=".45" stop-color="#8FD2FF"/>
+      <stop offset="1" stop-color="#3F8FE2"/>
+    </linearGradient>
+    <linearGradient id="p-cap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8FFA7"/>
+      <stop offset="1" stop-color="#9FD63E"/>
+    </linearGradient>
+    <linearGradient id="p-jug" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset=".55" stop-color="#CDEBF9"/>
+      <stop offset="1" stop-color="#7EBDE6"/>
+    </linearGradient>
+    <pattern id="p-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#F6F2E8" opacity=".15"/>
+    </pattern>
+    <filter id="p-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000000" flood-opacity=".42"/>
+    </filter>
+  </defs>
+  <rect width="512" height="384" rx="32" fill="url(#p-bg)"/>
+  <rect width="512" height="384" rx="32" fill="url(#p-dots)"/>
+  <circle cx="256" cy="190" r="164" fill="url(#p-glow)"/>
+  <ellipse cx="256" cy="312" rx="144" ry="34" fill="#04100C" opacity=".6"/>
+  <path d="M256 276 396 316 256 356 116 316Z" fill="#102B21" stroke="#F6F2E8" stroke-opacity=".1" stroke-width="2"/>
+  <path d="M256 276 396 316 256 356 116 316Z" fill="none" stroke="#C9F26B" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 9"/>
+
+  <g filter="url(#p-shadow)">
+    <!-- small tub -->
+    <rect x="130" y="246" width="70" height="58" rx="14" fill="#E9F6FF"/>
+    <rect x="130" y="246" width="70" height="58" rx="14" fill="url(#p-jug)" opacity=".65"/>
+    <rect x="124" y="232" width="82" height="20" rx="9" fill="#FFFDF7"/>
+    <rect x="124" y="232" width="82" height="20" rx="9" fill="none" stroke="#0B1B15" stroke-opacity=".12" stroke-width="2"/>
+    <circle cx="165" cy="274" r="13" fill="#C9F26B"/>
+    <path d="M165 267v14M158 274h14" stroke="#155E43" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- main bottle -->
+    <rect x="238" y="72" width="44" height="30" rx="11" fill="url(#p-cap)"/>
+    <ellipse cx="260" cy="75" rx="17" ry="5" fill="#F3FFD0" opacity=".7"/>
+    <rect x="246" y="100" width="28" height="30" fill="#BFE8FF"/>
+    <rect x="262" y="100" width="12" height="30" fill="#4E9EE8" opacity=".35"/>
+    <path d="M214 146c0-22 18-30 38-30h16c20 0 38 8 38 30v128c0 17-13 29-31 32h-30c-18-3-31-15-31-32Z" fill="url(#p-bottle)"/>
+    <path d="M276 116c18 2 30 11 30 30v128c0 17-13 29-31 32h-5c15-5 24-16 24-32V148c0-16-8-27-18-32Z" fill="#1E5DA8" opacity=".33"/>
+    <path d="M221 188c27 10 53 10 78 0v58c-26 10-52 10-78 0Z" fill="#F6F2E8" opacity=".93"/>
+    <path d="M282 192c7 0 13-1 17-4v58c-5 3-11 4-17 4Z" fill="#0B1B15" opacity=".1"/>
+    <path d="M254 240c0-20 13-35 31-43 0 20-11 37-31 43Z" fill="#155E43"/>
+    <path d="M259 233c8-13 15-21 23-28" fill="none" stroke="#C9F26B" stroke-width="3" stroke-linecap="round"/>
+    <rect x="230" y="154" width="13" height="126" rx="6.5" fill="#FFFDF7" opacity=".42"/>
+    <path d="M246 128c9-4 19-4 28 0" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+
+    <!-- jug -->
+    <path d="M336 226c0-10 8-18 18-18h20c6 0 11 5 11 11v11c0 8-6 14-14 14h-17c-10 0-18-8-18-18Z" fill="url(#p-jug)"/>
+    <rect x="348" y="206" width="34" height="16" rx="7" fill="#72C7D9"/>
+    <path d="M362 258c22 0 38 16 38 38v6c0 8-6 14-14 14h-48c-8 0-14-6-14-14v-6c0-22 16-38 38-38Z" fill="url(#p-jug)"/>
+    <path d="M376 258c15 5 24 19 24 38v6c0 8-6 14-14 14h-8c8-2 12-7 12-14v-6c0-17-5-30-14-38Z" fill="#2C6E9E" opacity=".3"/>
+    <circle cx="361" cy="282" r="11" fill="#72C7D9" opacity=".55"/>
+    <path d="M356 282h10M361 277v10" stroke="#07130F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M340 256v54" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity=".45"/>
   </g>
+
+  <g fill="#C9F26B">
+    <circle cx="118" cy="126" r="8" opacity=".85"/>
+    <circle cx="408" cy="112" r="5" opacity=".6"/>
+    <circle cx="432" cy="186" r="10" fill="none" stroke="#C9F26B" stroke-width="3" opacity=".45"/>
+  </g>
+  <g fill="#72C7D9" opacity=".55">
+    <circle cx="392" cy="152" r="4"/>
+    <circle cx="110" cy="190" r="5"/>
+  </g>
+  <path d="M88 300c34-12 68-14 96-8M392 300c-22-10-44-13-62-11" fill="none" stroke="#F6F2E8" stroke-width="3" stroke-linecap="round" opacity=".22"/>
 </svg>

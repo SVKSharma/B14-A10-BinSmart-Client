@@ -1,15 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="Waste category illustration">
-  <rect width="512" height="384" rx="32" fill="#F8ECD7"/>
-  <circle cx="430" cy="70" r="46" fill="#E56B4A" opacity=".35"/>
-  <path d="M0 330c90-26 180-16 270 0s160 12 242-10v64H0z" fill="#10231B" opacity=".08"/>
-  <g stroke="#10231B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="132" y="232" width="190" height="66" rx="8" fill="#F6F2E8"/>
-    <path d="M132 232l34-34h190l-34 34z" fill="#FFE2B8"/>
-    <path d="M322 232l34-34v66l-34 34z" fill="#E8C99B"/>
-    <rect x="150" y="162" width="156" height="70" rx="8" fill="#FFF7E8"/>
-    <path d="M150 162l28-28h156l-28 28z" fill="#FFD9A8"/>
-    <path d="M180 190h92M180 208h68" fill="none" stroke-width="6"/>
-    <path d="M348 128h72v118l-36-22-36 22z" fill="#C9F26B"/>
-    <path d="M364 168h40M364 188h28" fill="none" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="3D illustration of stacked cardboard boxes and a paper roll ready for recycling">
+  <defs>
+    <linearGradient id="pa-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C2115"/>
+      <stop offset="1" stop-color="#0F0C08"/>
+    </linearGradient>
+    <radialGradient id="pa-glow" cx="50%" cy="48%" r="54%">
+      <stop offset="0" stop-color="#E8B36B" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#E8B36B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pa-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7D7A8"/>
+      <stop offset="1" stop-color="#D9A468"/>
+    </linearGradient>
+    <linearGradient id="pa-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3B177"/>
+      <stop offset="1" stop-color="#B77D47"/>
+    </linearGradient>
+    <linearGradient id="pa-side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B47A44"/>
+      <stop offset="1" stop-color="#7C4F29"/>
+    </linearGradient>
+    <linearGradient id="pa-roll" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D9BE96"/>
+      <stop offset=".42" stop-color="#FFF8E8"/>
+      <stop offset=".78" stop-color="#F1DFC2"/>
+      <stop offset="1" stop-color="#BFA074"/>
+    </linearGradient>
+    <linearGradient id="pa-lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4FFA6"/>
+      <stop offset="1" stop-color="#9FD63E"/>
+    </linearGradient>
+    <pattern id="pa-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#F6F2E8" opacity=".15"/>
+    </pattern>
+    <filter id="pa-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000000" flood-opacity=".42"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="384" rx="32" fill="url(#pa-bg)"/>
+  <rect width="512" height="384" rx="32" fill="url(#pa-dots)"/>
+  <circle cx="256" cy="186" r="170" fill="url(#pa-glow)"/>
+  <ellipse cx="256" cy="316" rx="154" ry="32" fill="#050403" opacity=".62"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="#1D160E" stroke="#F6F2E8" stroke-opacity=".1" stroke-width="2"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="none" stroke="#C9F26B" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 9"/>
+
+  <!-- Bottom cardboard box -->
+  <g filter="url(#pa-shadow)">
+    <path d="M110 246h180l44-42H154Z" fill="url(#pa-top)"/>
+    <path d="M110 246h180v70H110Z" fill="url(#pa-front)"/>
+    <path d="M290 246l44-42v70l-44 70Z" fill="url(#pa-side)"/>
+    <path d="M196 246h18l44-42h-18Z" fill="#F6E5C8" opacity=".82"/>
+    <rect x="196" y="246" width="18" height="70" fill="#F6E5C8" opacity=".82"/>
+    <path d="M110 260h180M110 302h180" stroke="#7C4F29" stroke-width="2" opacity=".18"/>
+    <rect x="128" y="270" width="42" height="16" rx="4" fill="#FFFDF7" opacity=".78"/>
+    <path d="M135 275h28M135 281h18" stroke="#7C4F29" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+  </g>
+
+  <!-- Top cardboard box -->
+  <g filter="url(#pa-shadow)">
+    <path d="M144 180h132l38-38H182Z" fill="url(#pa-top)"/>
+    <path d="M144 180h132v58H144Z" fill="url(#pa-front)"/>
+    <path d="M276 180l38-38v58l-38 58Z" fill="url(#pa-side)"/>
+    <path d="M203 180h14l38-38h-14Z" fill="#F6E5C8" opacity=".82"/>
+    <rect x="203" y="180" width="14" height="58" fill="#F6E5C8" opacity=".82"/>
+    <path d="M240 198c0-10 8-18 18-18s18 8 18 18-8 18-18 18-18-8-18-18Z" fill="none" stroke="#155E43" stroke-width="3.5" opacity=".75"/>
+    <path d="M249 195c4-5 14-5 18 0M258 188v17" fill="none" stroke="#155E43" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+  </g>
+
+  <!-- Paper roll and loose sheet -->
+  <g filter="url(#pa-shadow)">
+    <path d="M356 250c-26 10-48 24-66 42l28 14c18-16 34-28 44-36Z" fill="#FFF8E8"/>
+    <path d="M318 274c12-10 25-18 40-24M326 282c10-10 20-17 32-22" fill="none" stroke="#BFA074" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>
+    <path d="M358 232v70c0 11 19 20 43 20s43-9 43-20v-70Z" fill="url(#pa-roll)"/>
+    <ellipse cx="401" cy="232" rx="43" ry="17" fill="#FFF8E8"/>
+    <ellipse cx="401" cy="232" rx="29" ry="10" fill="none" stroke="#C9A675" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <ellipse cx="401" cy="232" rx="12" ry="4.5" fill="#B58D5B"/>
+    <path d="M372 244v60" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+    <path d="M420 240c10 4 16 10 16 18v40" fill="none" stroke="#8B6238" stroke-width="4" stroke-linecap="round" opacity=".22"/>
+  </g>
+
+  <!-- Recycling seal -->
+  <g filter="url(#pa-shadow)">
+    <circle cx="342" cy="264" r="24" fill="url(#pa-lime)" stroke="#0B1B15" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M331 264a11 11 0 0 1 18-8M353 266a11 11 0 0 1-18 8" fill="none" stroke="#0B3B2B" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M349 251l4 6-7 1M334 277l-3-6 7-1" fill="none" stroke="#0B3B2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Floating sheet note and sparkles -->
+  <g transform="rotate(-8 124 120)">
+    <rect x="86" y="92" width="82" height="60" rx="10" fill="#FFF8E8" stroke="#0B1B15" stroke-opacity=".15" stroke-width="2"/>
+    <path d="M99 108h44M99 120h56M99 132h34" stroke="#B58D5B" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="150" cy="137" r="7" fill="#C9F26B"/>
+  </g>
+  <g fill="#C9F26B">
+    <circle cx="106" cy="198" r="6" opacity=".8"/>
+    <circle cx="444" cy="174" r="5" opacity=".65"/>
+    <circle cx="426" cy="118" r="9" fill="none" stroke="#C9F26B" stroke-width="3" opacity=".45"/>
+  </g>
+  <g fill="#E8B36B" opacity=".6">
+    <circle cx="66" cy="282" r="4"/>
+    <circle cx="462" cy="250" r="4"/>
   </g>
 </svg>

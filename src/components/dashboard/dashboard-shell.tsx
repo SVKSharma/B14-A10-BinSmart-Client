@@ -106,10 +106,19 @@ function SidebarBody({
   const responsive = mode === "responsive";
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="relative flex h-full min-h-0 flex-col overflow-hidden bg-sidebar">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_75%_at_10%_0%,color-mix(in_srgb,var(--sidebar-primary)_16%,transparent),transparent_58%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="sidebar-field pointer-events-none absolute inset-0 opacity-70"
+      />
+
       <div
         className={cn(
-          "flex h-16 shrink-0 items-center border-b border-sidebar-border px-4",
+          "relative flex h-[4.25rem] shrink-0 items-center border-b border-sidebar-border/70 px-4",
           responsive && "md:justify-center md:px-2 lg:justify-start lg:px-5",
         )}
       >
@@ -117,50 +126,56 @@ function SidebarBody({
           href={landing}
           onClick={onNavigate}
           aria-label={`Bin Smart — ${config.workspaceLabel} overview`}
-          className="inline-flex items-center gap-2.5 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
+          className="inline-flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
         >
           <BrandMark className="size-9 sm:size-10" />
           <span
             className={cn(
-              "font-display text-[1.2rem] leading-none font-semibold tracking-[-0.035em]",
-              responsive && "md:hidden lg:inline",
+              "flex min-w-0 flex-col",
+              responsive && "md:hidden lg:flex",
             )}
           >
-            Bin <span className="text-primary">Smart</span>
+            <span className="font-display text-[1.2rem] leading-none font-semibold tracking-[-0.035em] text-sidebar-foreground">
+              Bin <span className="text-sidebar-primary">Smart</span>
+            </span>
+            <span className="metric mt-1 block text-[9px] leading-none font-medium tracking-[0.2em] text-sidebar-foreground/40 uppercase">
+              {ROLE_LABELS[role]} workspace
+            </span>
           </span>
         </Link>
       </div>
 
       <div
         className={cn(
-          "px-5 pt-5",
+          "relative px-3.5 pt-5",
           responsive && "md:hidden lg:block",
         )}
       >
-        <p
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide uppercase",
-            accent.chip,
-          )}
-        >
-          <ShieldCheckIcon aria-hidden="true" className="size-3.5" />
-          {ROLE_LABELS[role]} workspace
-        </p>
-        <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
-          {config.items[0]?.description}
-        </p>
+        <div className="rounded-2xl border border-sidebar-border/80 bg-sidebar-accent/45 p-3.5">
+          <div className="flex items-center gap-2">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary/15 text-sidebar-primary ring-1 ring-sidebar-primary/25">
+              <ShieldCheckIcon aria-hidden="true" className="size-3.5" />
+            </span>
+            <span className="metric text-[10px] font-semibold tracking-[0.14em] text-sidebar-primary uppercase">
+              {ROLE_LABELS[role]} workspace
+            </span>
+          </div>
+          <p className="mt-2.5 text-xs leading-relaxed text-sidebar-foreground/60">
+            {config.items[0]?.description}
+          </p>
+        </div>
       </div>
 
       <nav
         aria-label={`${ROLE_LABELS[role]} workspace navigation`}
         className={cn(
-          "flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-4",
+          "relative flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-5",
           mode === "mobile" ? "px-4" : "lg:px-4",
         )}
       >
         <span
           className={cn(
-            "px-3 pb-2 text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase",
+            "metric px-3 pb-2 text-[10px] font-medium tracking-[0.18em] text-sidebar-foreground/40 uppercase",
             responsive && "md:sr-only lg:not-sr-only",
           )}
         >
@@ -177,21 +192,21 @@ function SidebarBody({
               aria-current={isActive ? "page" : undefined}
               title={responsive ? item.label : undefined}
               className={cn(
-                "group/nav relative flex h-11 items-center gap-3 rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar motion-reduce:transition-none",
+                "group/nav relative flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium whitespace-nowrap transition-[background-color,color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar motion-reduce:transition-none",
                 responsive &&
                   "md:justify-center md:px-0 lg:justify-start lg:px-3",
                 isActive
-                  ? accent.activeNav
-                  : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                  ? cn(accent.activeNav, "shadow-[0_14px_30px_-18px_var(--sidebar-primary)]")
+                  : "text-sidebar-foreground/70 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
               )}
             >
               <Icon
                 aria-hidden="true"
                 className={cn(
-                  "size-[1.15rem] shrink-0",
+                  "size-[1.15rem] shrink-0 transition-colors motion-reduce:transition-none",
                   isActive
                     ? accent.activeIcon
-                    : "text-muted-foreground transition-colors group-hover/nav:text-sidebar-accent-foreground",
+                    : "text-sidebar-foreground/45 group-hover/nav:text-sidebar-foreground/80",
                 )}
               />
               <span className={cn("truncate", responsive && "md:sr-only lg:not-sr-only")}>
@@ -209,28 +224,30 @@ function SidebarBody({
             </Link>
           );
         })}
-        <p
-          className={cn(
-            "mt-4 px-3 text-xs leading-relaxed text-muted-foreground",
-            responsive && "md:hidden lg:block",
-          )}
-        >
-          More tools appear here as your workspace grows.
-        </p>
       </nav>
 
       {user ? (
-        <div className="shrink-0 border-t border-sidebar-border p-3 lg:p-4">
+        <div className="relative shrink-0 border-t border-sidebar-border/70 p-3 lg:p-4">
           <div
             className={cn(
-              "flex items-center gap-3 rounded-2xl bg-muted/60 px-3 py-2.5",
-              responsive && "md:hidden lg:flex",
+              "rounded-2xl border border-sidebar-border/70 bg-sidebar-accent/40 p-2.5",
+              responsive && "md:hidden lg:block",
             )}
           >
-            <UserAvatar user={user} role={role} className="ring-offset-muted" />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-foreground">{user.name}</p>
-              <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+            <div className="flex items-center gap-3">
+              <UserAvatar
+                user={user}
+                role={role}
+                className="ring-2 ring-sidebar-primary/50 ring-offset-2 ring-offset-sidebar"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-sidebar-foreground">
+                  {user.name}
+                </p>
+                <p className="truncate text-xs text-sidebar-foreground/50">
+                  {user.email}
+                </p>
+              </div>
             </div>
           </div>
           <div

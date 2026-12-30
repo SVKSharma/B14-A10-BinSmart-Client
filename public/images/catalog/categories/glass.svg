@@ -1,14 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="Waste category illustration">
-  <rect width="512" height="384" rx="32" fill="#E2F1F4"/>
-  <circle cx="430" cy="70" r="46" fill="#7CC8C0" opacity=".35"/>
-  <path d="M0 330c90-26 180-16 270 0s160 12 242-10v64H0z" fill="#10231B" opacity=".08"/>
-  <g stroke="#10231B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M196 112h72v40l22 40v112a18 18 0 0 1-18 18h-80a18 18 0 0 1-18-18V192l22-40z" fill="#DDF4EF"/>
-    <rect x="194" y="102" width="76" height="24" rx="10" fill="#E56B4A"/>
-    <path d="M200 214h64v68a12 12 0 0 1-12 12h-40a12 12 0 0 1-12-12z" fill="#8ED6C8"/>
-    <rect x="304" y="170" width="86" height="142" rx="18" fill="#F6F2E8"/>
-    <rect x="316" y="150" width="62" height="26" rx="10" fill="#5673F5"/>
-    <path d="M332 228h30M332 252h18" fill="none" stroke-width="6"/>
-    <path d="M120 250l28-28 28 28-28 28z" fill="#C9F26B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="3D illustration of glass bottles and jars with bright reflections ready for recycling">
+  <defs>
+    <linearGradient id="gl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A313B"/>
+      <stop offset="1" stop-color="#071517"/>
+    </linearGradient>
+    <radialGradient id="gl-glow" cx="50%" cy="48%" r="55%">
+      <stop offset="0" stop-color="#72C7D9" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#72C7D9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gl-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F4FEFF" stop-opacity=".86"/>
+      <stop offset=".38" stop-color="#A9E9F2" stop-opacity=".62"/>
+      <stop offset=".76" stop-color="#47A8BB" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#1A7287" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="gl-jar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F6FFFC" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#BEEFE4" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#3D9C9A" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="gl-lid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7EFD9"/>
+      <stop offset="1" stop-color="#B6A480"/>
+    </linearGradient>
+    <linearGradient id="gl-lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4FFA6"/>
+      <stop offset="1" stop-color="#9FD63E"/>
+    </linearGradient>
+    <pattern id="gl-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#F6F2E8" opacity=".15"/>
+    </pattern>
+    <filter id="gl-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000000" flood-opacity=".42"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="384" rx="32" fill="url(#gl-bg)"/>
+  <rect width="512" height="384" rx="32" fill="url(#gl-dots)"/>
+  <circle cx="256" cy="188" r="170" fill="url(#gl-glow)"/>
+  <ellipse cx="256" cy="316" rx="154" ry="32" fill="#031012" opacity=".66"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="#0A2328" stroke="#F6F2E8" stroke-opacity=".1" stroke-width="2"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="none" stroke="#C9F26B" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 9"/>
+
+  <!-- Small round flask -->
+  <g filter="url(#gl-shadow)">
+    <rect x="104" y="184" width="30" height="34" rx="7" fill="url(#gl-body)" stroke="#E8FDFF" stroke-opacity=".6" stroke-width="2.5"/>
+    <rect x="100" y="172" width="38" height="16" rx="7" fill="url(#gl-lid)"/>
+    <circle cx="119" cy="248" r="46" fill="url(#gl-body)" stroke="#E8FDFF" stroke-opacity=".6" stroke-width="2.5"/>
+    <path d="M76 256a43 43 0 0 0 86 0Z" fill="#C9F26B" opacity=".55"/>
+    <ellipse cx="119" cy="256" rx="42" ry="9" fill="#E4FFA6" opacity=".38"/>
+    <path d="M90 234c5-14 16-24 30-28" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".62"/>
+    <circle cx="132" cy="275" r="4" fill="#FFFFFF" opacity=".55"/>
+    <circle cx="102" cy="266" r="3" fill="#FFFFFF" opacity=".45"/>
+  </g>
+
+  <!-- Tall bottle -->
+  <g filter="url(#gl-shadow)">
+    <rect x="196" y="70" width="44" height="26" rx="9" fill="url(#gl-lime)"/>
+    <ellipse cx="218" cy="73" rx="17" ry="5" fill="#F4FFD2" opacity=".7"/>
+    <rect x="203" y="94" width="30" height="34" fill="url(#gl-body)" opacity=".92"/>
+    <path d="M172 160c0-24 18-36 40-36h12c22 0 40 12 40 36v116c0 18-13 31-32 35h-28c-19-4-32-17-32-35Z" fill="url(#gl-body)" stroke="#E8FDFF" stroke-opacity=".62" stroke-width="2.5"/>
+    <path d="M250 124c14 5 22 15 22 36v116c0 18-13 31-32 35h-5c16-6 25-18 25-35V160c0-17-5-29-10-36Z" fill="#0B5668" opacity=".38"/>
+    <path d="M183 164v108" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+    <path d="M186 196c24 9 46 9 64 0v58c-18 9-40 9-64 0Z" fill="#FFFDF7" opacity=".92"/>
+    <path d="M248 198c3-1 5-2 7-3v58c-2 1-4 2-7 3Z" fill="#07130F" opacity=".12"/>
+    <path d="M218 242c0-19 13-34 30-42 0 19-11 35-30 42Z" fill="#155E43"/>
+    <path d="M223 235c8-12 14-20 22-27" fill="none" stroke="#C9F26B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M208 140c6-4 13-5 20-2" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity=".55"/>
+    <circle cx="203" cy="276" r="5" fill="#FFFFFF" opacity=".42"/>
+    <circle cx="235" cy="288" r="3.5" fill="#C9F26B" opacity=".7"/>
+  </g>
+
+  <!-- Mason jar -->
+  <g filter="url(#gl-shadow)">
+    <rect x="322" y="190" width="108" height="28" rx="11" fill="url(#gl-lid)"/>
+    <path d="M332 198v12M346 198v12M360 198v12M374 198v12M388 198v12M402 198v12M416 198v12" stroke="#7D6C4C" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+    <path d="M330 232c0-9 6-14 14-14h64c8 0 14 5 14 14v66c0 16-11 27-27 27h-38c-16 0-27-11-27-27Z" fill="url(#gl-jar)" stroke="#E8FDFF" stroke-opacity=".6" stroke-width="2.5"/>
+    <path d="M340 270h72v24c0 13-9 22-22 22h-28c-13 0-22-9-22-22Z" fill="#C9F26B" opacity=".35"/>
+    <path d="M342 238v56" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".52"/>
+    <circle cx="376" cy="268" r="20" fill="#72C7D9" opacity=".65"/>
+    <circle cx="376" cy="268" r="20" fill="none" stroke="#F6FEFF" stroke-opacity=".65" stroke-width="2.5"/>
+    <path d="M368 268h16M376 260v16" stroke="#07130F" stroke-width="3.2" stroke-linecap="round" opacity=".72"/>
+    <circle cx="358" cy="242" r="4" fill="#FFFFFF" opacity=".5"/>
+    <circle cx="400" cy="286" r="3" fill="#FFFFFF" opacity=".45"/>
+  </g>
+
+  <!-- Floating bubbles and sparkles -->
+  <g fill="none" stroke="#72C7D9" stroke-width="2.5">
+    <circle cx="92" cy="136" r="10" opacity=".6"/>
+    <circle cx="304" cy="96" r="7" opacity=".5"/>
+    <circle cx="446" cy="150" r="12" opacity=".45"/>
+  </g>
+  <g fill="#C9F26B">
+    <circle cx="302" cy="150" r="5" opacity=".8"/>
+    <circle cx="450" cy="276" r="5" opacity=".65"/>
+    <circle cx="72" cy="204" r="4" opacity=".6"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".65">
+    <circle cx="326" cy="130" r="3"/>
+    <circle cx="156" cy="116" r="3"/>
   </g>
 </svg>

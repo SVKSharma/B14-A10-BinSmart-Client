@@ -1,15 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="Waste category illustration">
-  <rect width="512" height="384" rx="32" fill="#E9ECF2"/>
-  <circle cx="430" cy="70" r="46" fill="#B8C4D6" opacity=".35"/>
-  <path d="M0 330c90-26 180-16 270 0s160 12 242-10v64H0z" fill="#10231B" opacity=".08"/>
-  <g stroke="#10231B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="208" cy="148" rx="62" ry="20" fill="#F6F2E8"/>
-    <path d="M146 148v118a62 20 0 0 0 124 0V148" fill="#C9D4E2"/>
-    <path d="M146 184a62 20 0 0 0 124 0M146 220a62 20 0 0 0 124 0" fill="none" stroke-width="6"/>
-    <path d="M320 196h84l-8 112a14 14 0 0 1-14 12h-40a14 14 0 0 1-14-12z" fill="#F6F2E8"/>
-    <ellipse cx="362" cy="196" rx="42" ry="14" fill="#FFD36B"/>
-    <path d="M330 250h64" fill="none" stroke-width="6"/>
-    <path d="M112 204l42-22 14 42-42 20z" fill="#C9F26B"/>
-    <path d="M110 230l50 30" fill="none" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384" role="img" aria-label="3D illustration of steel cans and metal scraps ready for recycling">
+  <defs>
+    <linearGradient id="me-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B272A"/>
+      <stop offset="1" stop-color="#090F10"/>
+    </linearGradient>
+    <radialGradient id="me-glow" cx="50%" cy="48%" r="55%">
+      <stop offset="0" stop-color="#C9F26B" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#C9F26B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="me-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8D9CA8"/>
+      <stop offset=".22" stop-color="#F2F7FA"/>
+      <stop offset=".52" stop-color="#BCC8D1"/>
+      <stop offset=".8" stop-color="#6D7E8A"/>
+      <stop offset="1" stop-color="#D6E0E8"/>
+    </linearGradient>
+    <linearGradient id="me-metal-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#53636E"/>
+      <stop offset=".35" stop-color="#B8C5CE"/>
+      <stop offset=".7" stop-color="#6A7B87"/>
+      <stop offset="1" stop-color="#3B4A54"/>
+    </linearGradient>
+    <linearGradient id="me-label" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E7A57"/>
+      <stop offset="1" stop-color="#0E4A34"/>
+    </linearGradient>
+    <linearGradient id="me-coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB39B"/>
+      <stop offset="1" stop-color="#D95838"/>
+    </linearGradient>
+    <linearGradient id="me-lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4FFA6"/>
+      <stop offset="1" stop-color="#9FD63E"/>
+    </linearGradient>
+    <pattern id="me-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#F6F2E8" opacity=".14"/>
+    </pattern>
+    <filter id="me-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="384" rx="32" fill="url(#me-bg)"/>
+  <rect width="512" height="384" rx="32" fill="url(#me-dots)"/>
+  <circle cx="256" cy="188" r="170" fill="url(#me-glow)"/>
+  <ellipse cx="256" cy="316" rx="154" ry="32" fill="#030607" opacity=".68"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="#121D20" stroke="#F6F2E8" stroke-opacity=".1" stroke-width="2"/>
+  <path d="M256 270 426 314 256 360 86 314Z" fill="none" stroke="#C9F26B" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 9"/>
+
+  <!-- Large steel can -->
+  <g filter="url(#me-shadow)">
+    <path d="M236 162v136c0 15 27 26 62 26s62-11 62-26V162Z" fill="url(#me-metal)"/>
+    <ellipse cx="298" cy="162" rx="62" ry="21" fill="#E7EEF3"/>
+    <ellipse cx="298" cy="162" rx="51" ry="15" fill="#788894"/>
+    <ellipse cx="298" cy="165" rx="42" ry="11" fill="#46545F"/>
+    <ellipse cx="306" cy="163" rx="16" ry="5" fill="#8494A0" opacity=".8"/>
+    <ellipse cx="298" cy="162" rx="62" ry="21" fill="none" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="2"/>
+    <path d="M236 184c36 14 87 14 124 0M236 206c36 14 87 14 124 0" fill="none" stroke="#3D4C57" stroke-width="3" opacity=".32"/>
+    <path d="M236 220c36 14 87 14 124 0v60c-37 14-88 14-124 0Z" fill="url(#me-label)"/>
+    <path d="M236 220c36 14 87 14 124 0" fill="none" stroke="#C9F26B" stroke-opacity=".55" stroke-width="3"/>
+    <circle cx="298" cy="266" r="21" fill="#07130F" opacity=".35"/>
+    <path d="M288 266a10 10 0 0 1 16-8M308 268a10 10 0 0 1-16 8" fill="none" stroke="#C9F26B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M305 255l4 5-6 1M291 279l-3-5 6-1" fill="none" stroke="#C9F26B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M254 166v130" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".38"/>
+    <path d="M330 170c8 4 12 9 12 16v110" fill="none" stroke="#26323A" stroke-width="6" stroke-linecap="round" opacity=".28"/>
+    <path d="M238 322c16 8 36 12 60 12s44-4 60-12" fill="none" stroke="#C9F26B" stroke-opacity=".25" stroke-width="2"/>
+  </g>
+
+  <!-- Smaller coral-labelled tin -->
+  <g transform="rotate(-8 152 256)" filter="url(#me-shadow)">
+    <path d="M108 226v82c0 10 19 18 42 18s42-8 42-18v-82Z" fill="url(#me-metal-dark)"/>
+    <ellipse cx="150" cy="226" rx="42" ry="14" fill="#DCE6EC"/>
+    <ellipse cx="150" cy="226" rx="33" ry="10" fill="#6F7F8B"/>
+    <path d="M108 240c24 9 60 9 84 0v44c-24 9-60 9-84 0Z" fill="url(#me-coral)"/>
+    <path d="M108 240c24 9 60 9 84 0" fill="none" stroke="#FFF1EA" stroke-opacity=".6" stroke-width="2.5"/>
+    <path d="M132 262c9-7 20-7 28 0M132 268h28" fill="none" stroke="#FFF8EF" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+    <path d="M122 230v82" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+    <path d="M150 220v-10" stroke="#C9F26B" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Metal ring, bolt and sparkles -->
+  <g filter="url(#me-shadow)">
+    <circle cx="392" cy="112" r="20" fill="none" stroke="url(#me-lime)" stroke-width="7"/>
+    <path d="M392 96v32M380 104l24 16" stroke="#0B1B15" stroke-width="2.5" stroke-linecap="round" opacity=".22"/>
+  </g>
+  <g filter="url(#me-shadow)">
+    <path d="M88 138h24v-10l18 18-18 18v-10H88Z" fill="url(#me-lime)" stroke="#0B1B15" stroke-opacity=".25" stroke-width="2"/>
+  </g>
+  <g fill="#C9F26B">
+    <circle cx="424" cy="206" r="6" opacity=".75"/>
+    <circle cx="72" cy="196" r="4" opacity=".65"/>
+    <circle cx="342" cy="84" r="4" opacity=".6"/>
+  </g>
+  <g fill="none" stroke="#B8C5CE" stroke-width="2.5" opacity=".5">
+    <circle cx="430" cy="272" r="9"/>
+    <circle cx="92" cy="312" r="6"/>
   </g>
 </svg>
