@@ -431,22 +431,19 @@ function MapCanvas({
         fontFamily="var(--font-geist-mono), monospace"
         fontSize="10"
         fontWeight="500"
+        fill="#F6F2E8"
         pointerEvents="none"
       >
         {Array.from(HUB_IDS.entries()).map(([division, hubId]) => {
           const district = PROJECTED_BY_ID.get(hubId);
           if (!district) return null;
           const offset = HUB_LABEL_OFFSETS[hubId] ?? [9, -8];
-          // Live districts are filled lime, so their labels need dark ink to
-          // stay readable; non-live districts keep the warm paper label.
-          const labelFill = liveByDistrict.has(hubId) ? "#10231B" : "#F6F2E8";
           return (
             <text
               key={`label-${hubId}`}
               x={district.center.x + offset[0]}
               y={district.center.y + offset[1]}
-              fill={labelFill}
-              opacity={focusDivision === "all" || division === focusDivision ? 0.92 : 0.28}
+              opacity={focusDivision === "all" || division === focusDivision ? 0.9 : 0.25}
               className="tracking-[0.06em] uppercase"
             >
               {division}
@@ -693,7 +690,9 @@ export function BangladeshCoverageMap({
       id="coverage"
       aria-labelledby="home-coverage-title"
       data-slot="coverage-section"
-      className="relative isolate scroll-mt-24 overflow-clip bg-[#0B1B15] py-20 text-[#F6F2E8] sm:py-24"
+      // Section 07 is intentionally a dark band in both themes: the map art and
+      // its native controls keep dark tokens even when the page is in light mode.
+      className="dark relative isolate scroll-mt-24 overflow-clip bg-[#0B1B15] py-20 text-[#F6F2E8] [color-scheme:dark] sm:py-24"
     >
       <div
         aria-hidden="true"

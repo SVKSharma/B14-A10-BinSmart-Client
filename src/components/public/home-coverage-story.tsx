@@ -7,7 +7,7 @@ function CoverageSkeleton() {
     <section
       id="coverage"
       aria-label="Loading national coverage map"
-      className="scroll-mt-24 bg-[#0B1B15] py-20 text-[#F6F2E8] sm:py-24"
+      className="dark scroll-mt-24 bg-[#0B1B15] py-20 text-[#F6F2E8] [color-scheme:dark] sm:py-24"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div
