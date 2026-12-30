@@ -67,11 +67,11 @@ export function WasteCategoriesCatalog() {
             eyebrow="01 · Active waste categories"
             title={
               <>
-                What&apos;s collected, what it accepts and{" "}
-                <span className="marker-highlight">what it pays.</span>
+                What we collect, what it accepts and{" "}
+                <span className="marker-highlight">the rate per kg.</span>
               </>
             }
-            description="Every card below is an active category from the same catalog the Admin dashboard manages. Open details for the full accepted list and Request Pickup."
+            description="Every card below is an active category from the live catalog. Open details for accepted examples and Request Pickup."
           />
           <div className="flex max-w-sm shrink-0 items-start gap-3 rounded-2xl bg-card p-4 ring-1 ring-foreground/10">
             <span

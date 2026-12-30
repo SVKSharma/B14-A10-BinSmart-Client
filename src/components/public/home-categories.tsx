@@ -64,7 +64,7 @@ function CategoryCard({
               href={getCategoryHref(category.slug)}
               className="group/link inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-primary underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
             >
-              Learn More
+              View details
               <ArrowRightIcon
                 aria-hidden="true"
                 className="size-4 transition-transform group-hover/link:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
@@ -135,8 +135,8 @@ async function HomeCategoriesContent() {
             No categories are open for collection yet
           </h3>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            Active materials will appear here as soon as operations publish them.
-            In the meantime, explore the services we&apos;re building.
+            Active materials will appear here as soon as operations publishes
+            them. In the meantime, explore our services.
           </p>
         </div>
         <Link
@@ -181,15 +181,15 @@ export function HomeCategoriesSection() {
                 <span className="marker-highlight">next stop.</span>
               </>
             }
-            eyebrow="04 · Dynamic waste categories"
-            description="These are the waste categories open for collection right now. Rates and accepted materials are live from the Bin Smart catalog."
+            eyebrow="04 · What we collect"
+            description="Choose from the materials we collect today. Rates and accepted items update live from the Bin Smart catalog."
           />
           <div className="flex shrink-0 flex-col items-start gap-3 lg:items-end">
             <Link
               href="/waste-categories"
               className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}
             >
-              View all categories
+              Browse all categories
               <ArrowUpRightIcon aria-hidden="true" />
             </Link>
             <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">

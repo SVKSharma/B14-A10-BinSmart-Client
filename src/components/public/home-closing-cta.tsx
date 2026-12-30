@@ -56,18 +56,18 @@ export function HomeClosingCta() {
               <span className="absolute inline-flex size-full rounded-full bg-[#C9F26B]/50 animate-live-ping" />
               <span className="relative inline-flex size-2.5 rounded-full bg-[#C9F26B]" />
             </span>
-            14 · Join the loop
+            14 · Get started
           </p>
           <h2
             id="home-closing-title"
             className="mt-4 font-display text-4xl leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-[#F6F2E8] sm:text-5xl lg:text-6xl"
           >
-            Join us to make your city clean —{" "}
-            <span className="text-[#C9F26B]">one doorstep at a time.</span>
+            Clear the clutter.{" "}
+            <span className="text-[#C9F26B]">Keep materials in use.</span>
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#F6F2E8]/70 sm:text-lg">
-            Your waste has a next stop. Request a pickup, follow every handover
-            and watch what leaves your door return as material.
+            Request a pickup in minutes, follow every step and see exactly
+            where your materials go next.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -82,7 +82,7 @@ export function HomeClosingCta() {
               )}
             >
               <ArrowDownIcon aria-hidden="true" />
-              Check your area
+              Find your area
             </a>
             <Link
               href={`mailto:${PUBLIC_CONTACT.email}?subject=Partner%20with%20Bin%20Smart`}

@@ -29,7 +29,7 @@ const SERVICE_PROMISES = [
     icon: TruckIcon,
     title: "Built from the live catalog",
     description:
-      "Every service card is an active waste category, so descriptions, accepted examples and rates stay in step with what operations actually collects.",
+      "Every service card is an active material category, so descriptions, accepted examples and rates stay in step with what operations collects.",
     tile: "bg-signal text-signal-foreground",
   },
   {
@@ -37,7 +37,7 @@ const SERVICE_PROMISES = [
     icon: ScaleIcon,
     title: "Weight first, then price",
     description:
-      "The catalog shows the rate per kilogram. The final amount follows the verified weight recorded at handover — not an estimate.",
+      "The catalog shows the rate per kilogram. The final amount follows the verified weight recorded at pickup — never an estimate.",
     tile: "bg-sky text-sky-foreground",
   },
   {
@@ -45,7 +45,7 @@ const SERVICE_PROMISES = [
     icon: ClipboardCheckIcon,
     title: "One visible status trail",
     description:
-      "Requests move through approval, pickup, payment and processing. Each step is recorded so you know where your material went next.",
+      "Requests move through confirmation, pickup, payment and processing. Every step is recorded so you know where your material goes next.",
     tile: "bg-clay text-clay-foreground",
   },
 ] as const;
@@ -65,10 +65,10 @@ function ServicesHeroCard() {
       <div className="relative">
         <p className="metric inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
           <ShieldCheckIcon aria-hidden="true" className="size-4" />
-          Field note · Pickup service
+          Doorstep pickup service
         </p>
         <h2 className="mt-4 max-w-xs font-display text-3xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance">
-          A simple service, start to second life.
+          From your door to its next life.
         </h2>
 
         <div className="relative mt-6 rounded-[1.75rem] bg-[#F6F2E8] p-4 text-[#10231B] shadow-lg ring-1 ring-[#10231B]/10 sm:p-5">
@@ -77,9 +77,9 @@ function ServicesHeroCard() {
           </p>
           <ul className="mt-3 space-y-3">
             {[
-              "Choose the active material streams you have ready.",
-              "Check that your neighbourhood is an active pickup area.",
-              "Pay for the verified weight recorded at handover.",
+              "Choose the active materials you have ready.",
+              "Confirm your pickup area.",
+              "Pay for the verified weight recorded at pickup.",
             ].map((line) => (
               <li key={line} className="flex items-start gap-2.5 text-sm leading-snug">
                 <span
@@ -97,7 +97,7 @@ function ServicesHeroCard() {
             className="mt-4 inline-flex items-center gap-1.5 rounded-full text-xs font-semibold text-[#155E43] underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-[#155E43] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F2E8] focus-visible:outline-none"
           >
             <MapPinIcon aria-hidden="true" className="size-3.5" />
-            Check active pickup areas
+            Find your pickup area
             <ArrowRightIcon aria-hidden="true" className="size-3.5" />
           </Link>
         </div>
@@ -115,14 +115,14 @@ export default function ServicesPage() {
   return (
     <div data-slot="services-page">
       <PublicPageHero
-        eyebrow="Services · Circular City Field Notes"
+        eyebrow="Services · Doorstep collection"
         title={
           <>
             Doorstep collection for every{" "}
             <span className="marker-highlight">active material.</span>
           </>
         }
-        description="Bin Smart turns each active waste category into a clear pickup service: you request it, a verified operator collects it and the material moves on to sorting and recycling."
+        description="Every active material in our catalog becomes a simple pickup service: request it, a verified operator collects it and the material moves on to sorting and recycling."
         actions={
           <>
             <PickupCtaButton label="Request Pickup" />
@@ -150,8 +150,8 @@ export default function ServicesPage() {
             eyebrow="02 · How our service works"
             title={
               <>
-                Clear rules, recorded{" "}
-                <span className="marker-highlight">at every handover.</span>
+                Clear pricing, recorded{" "}
+                <span className="marker-highlight">at every pickup.</span>
               </>
             }
             description="The same three promises sit behind every collection service in the catalog."
@@ -197,11 +197,11 @@ export default function ServicesPage() {
         eyebrow="Ready for a pickup?"
         title={
           <>
-            Pick a material stream and{" "}
-            <span className="text-[#C9F26B]">start the handover.</span>
+            Pick your materials and{" "}
+            <span className="text-[#C9F26B]">book a pickup.</span>
           </>
         }
-        description="Choose Request Pickup to continue from your role dashboard — guests register first, then head straight to the customer pickup flow."
+        description="Select Request Pickup to continue from your dashboard — guests register first, then go straight to the pickup form."
         secondary={{ href: "/waste-categories", label: "Compare categories" }}
       />
     </div>

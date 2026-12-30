@@ -16,15 +16,14 @@ import { HomeWhyChooseUs } from "@/components/public/home-why-choose-us";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Bin Smart — Smart Waste Collection & Recycling in Dhaka",
+    absolute: "Bin Smart — Doorstep Waste Pickup & Recycling in Bangladesh",
   },
   description:
-    "Bin Smart connects Dhaka households with verified collectors and recycling centres. Request a pickup, follow every handover, pay for verified weight and see waste return as material across Bangladesh.",
+    "Bin Smart connects households across Bangladesh with verified collectors and recycling centres. Request a doorstep pickup, track every step, pay for verified weight and keep valuable materials in circulation.",
 };
 
 /**
- * Public home page, composed in the approved "Circular City Field Notes"
- * narrative order:
+ * Public home page, composed in the landing narrative order:
  * 01 Hero → 02 Live Signal Marquee → 03 Impact Wall → 04 Waste Categories →
  * 05 Why Choose Us → 06 Follow the Truck → 07 Coverage → 08 Service Area Finder
  * → 09 Recycling Awareness → 10 Sorting Guide → 11 Trusted Network →

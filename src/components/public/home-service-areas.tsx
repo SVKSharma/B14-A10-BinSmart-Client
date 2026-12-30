@@ -47,11 +47,11 @@ export function HomeServiceAreasSection() {
             eyebrow="08 · Service area finder"
             title={
               <>
-                Check if pickups are live{" "}
-                <span className="marker-highlight">on your street.</span>
+                Find pickup coverage{" "}
+                <span className="marker-highlight">across Bangladesh.</span>
               </>
             }
-            description="Search the neighbourhoods where Bin Smart currently schedules collection. Every area below is live from the public catalog — nothing hidden, nothing guessed."
+            description="Search every district, upazila and neighbourhood we serve, then start a pickup request for your area in one click."
             className="lg:col-span-7"
           />
           <div className="lg:col-span-5">
@@ -74,10 +74,10 @@ export function HomeServiceAreasSection() {
               </div>
               <div className="relative mt-4 grid grid-cols-2 gap-2.5">
                 {[
-                  { icon: SearchIcon, label: "Search by area" },
-                  { icon: MapPinnedIcon, label: "Filter by city" },
+                  { icon: SearchIcon, label: "Search district or upazila" },
+                  { icon: MapPinnedIcon, label: "Filter by division" },
                   { icon: ShieldCheckIcon, label: "Active areas only" },
-                  { icon: TruckIcon, label: "Doorstep pickup" },
+                  { icon: TruckIcon, label: "Request pickup in one click" },
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
@@ -99,9 +99,8 @@ export function HomeServiceAreasSection() {
                 })}
               </div>
               <p className="relative mt-4 text-xs leading-relaxed text-muted-foreground">
-                Only active pickup areas are listed. If your neighbourhood
-                isn&apos;t here yet, pickups aren&apos;t open there — new areas
-                appear as operations expand.
+                Every area listed is active and accepting pickup requests.
+                Choose your area to begin a request with it already selected.
               </p>
             </div>
           </div>

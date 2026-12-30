@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type FormEvent,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -19,6 +25,7 @@ import {
   ArrowRightIcon,
   CalendarDaysIcon,
   CheckIcon,
+  ChevronDownIcon,
   CircleAlertIcon,
   CircleCheckIcon,
   ClockIcon,
@@ -198,6 +205,30 @@ interface SelectFieldProps {
   error?: string;
   disabled?: boolean;
   required?: boolean;
+}
+
+function AreaSelect({
+  className,
+  children,
+  ...props
+}: ComponentProps<"select">) {
+  return (
+    <div className="relative">
+      <select
+        {...props}
+        className={cn(
+          "h-11 w-full cursor-pointer appearance-none rounded-xl border border-input bg-card py-2 pr-10 pl-3.5 text-base text-foreground transition-[border-color,box-shadow] duration-200 outline-none hover:border-foreground/25 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/25 motion-reduce:transition-none",
+          className,
+        )}
+      >
+        {children}
+      </select>
+      <ChevronDownIcon
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+      />
+    </div>
+  );
 }
 
 function SelectField({
@@ -579,10 +610,17 @@ function DetailsStep({
 }) {
   const addressValue = useWatch({ control, name: "addressLine" }) ?? "";
   const instructionsValue = useWatch({ control, name: "instructions" }) ?? "";
-  const areaOptions = areas.map((area) => ({
-    value: area.id,
-    label: `${area.name} · ${area.city}`,
-  }));
+  const groupedAreas = new Map<string, PublicArea[]>();
+  for (const area of areas) {
+    const group = groupedAreas.get(area.city) ?? [];
+    group.push(area);
+    groupedAreas.set(area.city, group);
+  }
+  const areaGroups = Array.from(groupedAreas.entries()).sort(([left], [right]) => {
+    if (left === "Dhaka") return -1;
+    if (right === "Dhaka") return 1;
+    return left.localeCompare(right);
+  });
   const timeSlotOptions = PICKUP_TIME_SLOT_OPTIONS.map((option) => ({
     value: option.value,
     label: option.label,
@@ -615,20 +653,35 @@ function DetailsStep({
         control={control}
         name="serviceAreaId"
         render={({ field }) => (
-          <SelectField
+          <FormField
             id="pickup-area"
-            label="City or service area"
-            value={typeof field.value === "string" ? field.value : ""}
-            onChange={(value) => {
-              field.onChange(value);
-              onClearFieldError("serviceAreaId");
-            }}
-            options={areaOptions}
-            placeholder="Choose your service area"
-            description="Only active service areas managed by Admin are listed. If yours isn't here, pickup isn't available in that zone yet."
+            label="City, upazila or neighbourhood"
+            required
             error={errors.serviceAreaId?.message}
-            disabled={pending}
-          />
+            description="Doorstep pickup is available across all 64 districts. Pick your area from the list; the district groups make long lists easier to browse."
+          >
+            <AreaSelect
+              value={typeof field.value === "string" ? field.value : ""}
+              onChange={(event) => {
+                field.onChange(event.target.value);
+                onClearFieldError("serviceAreaId");
+              }}
+              disabled={pending}
+            >
+              <option value="" disabled>
+                Select your pickup area
+              </option>
+              {areaGroups.map(([city, items]) => (
+                <optgroup key={city} label={`${city} district`}>
+                  {items.map((area) => (
+                    <option key={area.id} value={area.id}>
+                      {area.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </AreaSelect>
+          </FormField>
         )}
       />
 
@@ -1242,35 +1295,48 @@ export function RequestPickupWizard() {
   const hasMissingSelected = selectedIds.length > selectedCategories.length;
   const today = dhakaDateString();
 
-  // Optional `?category=<slug>` preselect: only active categories match; an
-  // unknown or inactive slug is silently ignored (never an error state).
+  // Optional `?category=<slug>` and `?area=<id>` preselection: only active
+  // catalog rows match; unknown values are silently ignored.
   useEffect(() => {
     if (!catalogQuery.data || preselectedRef.current) return;
     preselectedRef.current = true;
     if (typeof window === "undefined") return;
-    const slug = new URLSearchParams(window.location.search)
-      .get("category")
-      ?.trim()
-      .toLowerCase();
-    if (!slug) return;
-    const match = catalogQuery.data.categories.find(
-      (category) => category.slug.toLowerCase() === slug,
-    );
-    if (!match) return;
-    const current = getValues("selectedCategoryIds");
-    if (current.includes(match.id) || current.length >= REQUEST_MAX_ITEMS) {
-      return;
-    }
-    setValue("selectedCategoryIds", [...current, match.id], {
-      shouldDirty: true,
-    });
-    const quantities = getValues("quantities");
-    if (!quantities[match.id]) {
-      setValue(
-        "quantities",
-        { ...quantities, [match.id]: createEmptyQuantityEntry() },
-        { shouldDirty: true },
+    const params = new URLSearchParams(window.location.search);
+
+    const slug = params.get("category")?.trim().toLowerCase();
+    if (slug) {
+      const match = catalogQuery.data.categories.find(
+        (category) => category.slug.toLowerCase() === slug,
       );
+      if (match) {
+        const current = getValues("selectedCategoryIds");
+        if (
+          !current.includes(match.id) &&
+          current.length < REQUEST_MAX_ITEMS
+        ) {
+          setValue("selectedCategoryIds", [...current, match.id], {
+            shouldDirty: true,
+          });
+          const quantities = getValues("quantities");
+          if (!quantities[match.id]) {
+            setValue(
+              "quantities",
+              { ...quantities, [match.id]: createEmptyQuantityEntry() },
+              { shouldDirty: true },
+            );
+          }
+        }
+      }
+    }
+
+    const areaId = params.get("area")?.trim();
+    if (areaId) {
+      const match = catalogQuery.data.areas.find(
+        (area) => area.id === areaId,
+      );
+      if (match) {
+        setValue("serviceAreaId", match.id, { shouldDirty: true });
+      }
     }
   }, [catalogQuery.data, getValues, setValue]);
 

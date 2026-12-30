@@ -12,33 +12,33 @@ const BENEFITS = [
   {
     number: "01",
     icon: TruckIcon,
-    title: "Doorstep pickup, on your terms",
+    title: "Pickup at your door",
     description:
-      "Choose the materials in your bag, your neighbourhood and a time that suits your household. No queues and no carrying sacks across town.",
+      "Choose your materials, pickup area and a time that fits your household. No queues and no hauling sacks across town.",
     tile: "bg-signal text-signal-foreground",
   },
   {
     number: "02",
     icon: ScaleIcon,
-    title: "Prices tied to verified weight",
+    title: "Rates tied to real weight",
     description:
-      "Each material has a clear per-kilogram rate. Every amount is calculated from the weight recorded at handover, so the number at the door is the number you see.",
+      "Every material has a clear per-kilogram rate, and every amount is based on the verified weight recorded at pickup.",
     tile: "bg-sky text-sky-foreground",
   },
   {
     number: "03",
     icon: ClipboardCheckIcon,
-    title: "A handover you can follow",
+    title: "Every step is visible",
     description:
-      "Requests, approvals, collections and payments each have a visible status. You always know what has happened and what comes next.",
+      "From request to confirmation, collection and payment, each stage has a clear status in your dashboard. You always know what comes next.",
     tile: "bg-clay text-clay-foreground",
   },
   {
     number: "04",
     icon: RecycleIcon,
-    title: "A second life in view",
+    title: "A second life, recorded",
     description:
-      "Sorted material moves on to recycling, and the outcome is recorded. The loop stays honest from your doorstep to its next use.",
+      "Sorted material moves on to recycling, and the outcome is logged on your request — from your doorstep to its next use.",
     tile: "bg-accent text-accent-foreground",
   },
 ] as const;
@@ -65,7 +65,7 @@ export function HomeWhyChooseUs() {
                   <span className="marker-highlight">Clearer handovers.</span>
                 </>
               }
-              description="In a dense city, waste doesn't disappear at the kerb. Bin Smart turns every pickup into a traceable handover — from your door to its next use."
+              description="Waste shouldn't disappear at the kerb. Bin Smart makes every pickup simple, transparent and traceable — from your door to its next use."
             />
 
             <Reveal delay={0.08} className="mt-8">
@@ -75,15 +75,15 @@ export function HomeWhyChooseUs() {
                   className="pointer-events-none absolute -top-12 -right-10 size-36 rounded-full border-[14px] border-foreground/10"
                 />
                 <p className="metric text-[11px] font-medium tracking-[0.2em] uppercase opacity-70">
-                  Field note / 001
+                  Our promise
                 </p>
                 <blockquote className="mt-3 max-w-sm font-display text-2xl leading-[1.12] font-semibold tracking-[-0.03em] text-balance">
                   &ldquo;Waste isn&apos;t the end of the line. It&apos;s a
-                  handover.&rdquo;
+                  resource.&rdquo;
                 </blockquote>
                 <figcaption className="mt-5 flex items-center gap-2 text-sm font-medium">
                   <RecycleIcon aria-hidden="true" className="size-4" />
-                  Every pickup leaves a record.
+                  Every pickup is tracked end to end.
                 </figcaption>
               </figure>
             </Reveal>

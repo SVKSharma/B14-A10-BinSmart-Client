@@ -25,7 +25,7 @@ import { SectionIntro } from "@/components/public/section-intro";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Bin Smart is a Dhaka-first smart waste collection and recycling platform built around traceable handovers, verified weights, clear per-kg rates and a visible circular loop.",
+    "Bin Smart is a smart waste collection and recycling platform for households across Bangladesh — built around clear pricing, verified weights and a traceable circular loop.",
 };
 
 const PRINCIPLES = [
@@ -34,15 +34,15 @@ const PRINCIPLES = [
     icon: EyeIcon,
     title: "Visibility over guesswork",
     description:
-      "Every request carries a status from submission through approval, collection, payment and final processing. Nobody has to guess what happened to the bag.",
+      "Every request has a clear status from submission to collection, payment and processing. You never have to guess what happened.",
     tile: "bg-signal text-signal-foreground",
   },
   {
     number: "02",
     icon: ScaleIcon,
-    title: "Fairness by verified weight",
+    title: "Fair pricing by verified weight",
     description:
-      "Rates are published per kilogram in the active catalog. The amount charged follows the weight recorded at handover — not a rough visual estimate.",
+      "Rates are published per kilogram in the live catalog. What you pay follows the weight recorded at pickup — not a rough estimate.",
     tile: "bg-sky text-sky-foreground",
   },
   {
@@ -50,15 +50,15 @@ const PRINCIPLES = [
     icon: RecycleIcon,
     title: "Material honesty",
     description:
-      "Accepted examples, sorting guidance and processing outcomes are written around what actually happens to each stream after collection.",
+      "Accepted examples, sorting guidance and processing outcomes reflect what actually happens to each material after collection.",
     tile: "bg-accent text-accent-foreground",
   },
   {
     number: "04",
     icon: MapPinIcon,
-    title: "Neighbourhood first",
+    title: "Coverage you can trust",
     description:
-      "We list only active pickup areas and active material categories. If something isn't open yet, the platform says so instead of pretending.",
+      "We show only active pickup areas and active materials. If something isn't available yet, the platform says so.",
     tile: "bg-clay text-clay-foreground",
   },
 ] as const;
@@ -68,25 +68,25 @@ const CAPABILITIES = [
     icon: TruckIcon,
     title: "Doorstep collection",
     description:
-      "Customers request a pickup for the active materials they have ready, in a neighbourhood where collection is live. Requests are reviewed before an operator is sent.",
+      "Customers request a pickup for the active materials they have ready, in any active pickup area. Every request is reviewed before an operator is assigned.",
   },
   {
     icon: ListChecksIcon,
     title: "One live catalog",
     description:
-      "Waste categories drive the public Home, Services and Waste Categories pages. There is no second hardcoded service list to drift out of date.",
+      "Waste categories power the public pages and pickup flow from one catalog, so descriptions and rates never drift out of date.",
   },
   {
     icon: ScaleIcon,
-    title: "Weighted, transparent fees",
+    title: "Clear, weight-based pricing",
     description:
-      "Each category has a rate per kilogram. Verified weights at handover are what turn that rate into the final amount a customer pays.",
+      "Each material has a rate per kilogram. Verified weight at pickup is what turns that rate into the final amount.",
   },
   {
     icon: RecycleIcon,
     title: "Sorted and recovered",
     description:
-      "Operators record how collected material was processed, per category, so every request can close with a visible recovery outcome.",
+      "Operators record how collected material was processed, per category, so every request closes with a clear recovery outcome.",
   },
 ] as const;
 
@@ -97,7 +97,7 @@ const ROLES = [
     tile: "bg-signal text-signal-foreground",
     eyebrow: "Requests a pickup",
     description:
-      "Registers, keeps profile and phone details current, requests one or more active material categories, tracks every status and pays the verified collection fee.",
+      "Creates an account, requests pickups for active materials, tracks every status and pays for verified weight.",
   },
   {
     role: "Operator",
@@ -105,7 +105,7 @@ const ROLES = [
     tile: "bg-clay text-clay-foreground",
     eyebrow: "Collects and records",
     description:
-      "Sees assigned pickups, records arrival, verified weights and processing outcomes for each material so the handover trail stays complete.",
+      "Sees assigned pickups, records verified weights and processing outcomes so every pickup has a complete record.",
   },
   {
     role: "Admin",
@@ -113,7 +113,7 @@ const ROLES = [
     tile: "bg-sky text-sky-foreground",
     eyebrow: "Runs the platform",
     description:
-      "Reviews and approves pickup requests, creates operator accounts, manages waste categories and active service areas, and oversees requests through to completion.",
+      "Reviews pickup requests, creates operator accounts, manages materials and service areas, and oversees requests through to completion.",
   },
 ] as const;
 
@@ -139,7 +139,7 @@ function AboutHeroArt() {
           <span className="truncate">From doorstep to next use</span>
         </span>
         <span className="metric shrink-0 text-[10px] tracking-[0.16em] text-[#10231B]/70 uppercase">
-          Field note 02
+          Our circular loop
         </span>
       </div>
     </div>
@@ -148,20 +148,20 @@ function AboutHeroArt() {
 
 /**
  * `/about`: concise original story of Bin Smart — mission, platform
- * capabilities, the three working roles and our Dhaka-first starting point.
+ * capabilities, the three working roles and our nationwide coverage.
  */
 export default function AboutPage() {
   return (
     <div data-slot="about-page">
       <PublicPageHero
-        eyebrow="About Bin Smart · Circular City Field Notes"
+        eyebrow="About Bin Smart"
         title={
           <>
             Waste isn&apos;t the end of the line.{" "}
-            <span className="marker-highlight">It&apos;s a handover.</span>
+            <span className="marker-highlight">It&apos;s a resource.</span>
           </>
         }
-        description="Bin Smart is a smart waste collection and recycling platform being built for Dhaka neighbourhoods — connecting households, verified collection operators and recycling operations through one traceable loop."
+        description="Bin Smart is a smart waste collection and recycling platform for households across Bangladesh — connecting customers, verified collection operators and recycling partners through one traceable loop."
         actions={
           <>
             <PickupCtaButton label="Request Pickup" />
@@ -191,11 +191,11 @@ export default function AboutPage() {
                   eyebrow="01 · Our starting point"
                   title={
                     <>
-                      A dense city needs a{" "}
+                      Cleaner cities need a{" "}
                       <span className="marker-highlight">clearer loop.</span>
                     </>
                   }
-                  description="In Dhaka, waste changes hands several times between a kitchen and its next useful life. Each handover is a chance for material to leak out of the loop — or to be weighed, sorted and recovered properly."
+                  description="Across Bangladesh, waste changes hands several times between a kitchen and its next useful life. Each handover is a chance for material to leak away — or to be weighed, sorted and recovered properly."
                 />
 
                 <Reveal delay={0.06} className="mt-7">
@@ -320,14 +320,14 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <SectionIntro
             id="roles-title"
-            eyebrow="03 · Three roles, one handover"
+            eyebrow="03 · Three roles, one shared record"
             title={
               <>
                 Everyone sees the part they{" "}
                 <span className="marker-highlight">need to act on.</span>
               </>
             }
-            description="Bin Smart has exactly three account roles. Each one gets the tools and visibility for its job — nothing more, nothing confusing."
+            description="Bin Smart has three account roles. Each gets the tools and visibility for its job — nothing more, nothing complicated."
           />
 
           <ul className="mt-10 grid gap-4 lg:grid-cols-3">
@@ -379,20 +379,18 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground">
                 <MapPinIcon aria-hidden="true" className="size-3.5 text-primary" />
-                Dhaka-first · Active areas only
+                Nationwide coverage · Active areas only
               </p>
               <h2
                 id="where-we-start-title"
                 className="mt-4 font-display text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-4xl"
               >
-                We&apos;d rather list real neighbourhoods than claim the whole
-                city.
+                Real pickup areas, listed district by district.
               </h2>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Bin Smart starts in Dhaka, and the Service Area Finder only
-                shows neighbourhoods that are actually open for collection.
-                New areas and materials appear as operations adds them — the
-                catalog stays honest about coverage.
+                Bin Smart covers all 64 districts of Bangladesh. The Service
+                Area Finder lists only areas that are active and accepting
+                requests, so coverage always reflects live operations.
               </p>
               <div className="mt-6 flex flex-col gap-2 sm:flex-row">
                 <Link
@@ -401,7 +399,7 @@ export default function AboutPage() {
                     buttonVariants({ variant: "outline", size: "default" }),
                   )}
                 >
-                  Check active pickup areas
+                  Find your pickup area
                   <ArrowRightIcon aria-hidden="true" />
                 </Link>
               </div>
@@ -414,8 +412,8 @@ export default function AboutPage() {
                 <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[#F6F2E8]/80">
                   {[
                     "Open a material stream in the live waste catalog.",
-                    "Activate a neighbourhood in the pickup area list.",
-                    "Keep every price, example and outcome visible in the same place.",
+                    "Activate districts, upazilas and neighbourhoods as pickup areas.",
+                    "Keep every price, example and outcome visible in one place.",
                   ].map((line, index) => (
                     <li key={line} className="flex items-start gap-3">
                       <span className="metric mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#C9F26B] text-[10px] font-semibold text-[#10231B]">

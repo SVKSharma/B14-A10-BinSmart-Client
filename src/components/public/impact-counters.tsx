@@ -63,7 +63,7 @@ export function ImpactCounters({
       <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <p className="metric text-xs font-medium tracking-[0.2em] text-primary uppercase">
-            03 · The receipt so far
+            03 · Live impact
           </p>
           <h2
             id="home-impact-title"
@@ -73,9 +73,8 @@ export function ImpactCounters({
             <span className="marker-highlight">actually weighed.</span>
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            No vanity numbers. These totals are counted from real requests and
-            recycling records — from our first collection in{" "}
-            {foundingYear} to today.
+            These totals come straight from completed requests and recycling
+            records — from our first collection in {foundingYear} to today.
           </p>
         </div>
 
@@ -95,7 +94,7 @@ export function ImpactCounters({
             />
             <div className="relative flex items-start justify-between gap-4">
               <span className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
-                Waste collected
+                Total collected
               </span>
               <span
                 aria-hidden="true"
@@ -124,8 +123,8 @@ export function ImpactCounters({
                 <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#C9F26B] to-[#72C7D9]" />
               </div>
               <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#F6F2E8]/65">
-                Sum of verified actual weights recorded at the doorstep — never
-                estimated.
+                Verified weight recorded at the doorstep across completed
+                pickups.
               </p>
             </div>
           </div>
@@ -146,7 +145,7 @@ export function ImpactCounters({
               </dd>
               <dt className="mt-3 text-sm font-semibold">Back in circulation</dt>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                Processed recyclable weight recorded at recycling centres.
+                Recyclable weight confirmed by recycling partners.
               </p>
             </div>
 
@@ -162,7 +161,8 @@ export function ImpactCounters({
               </dd>
               <dt className="mt-3 text-sm font-semibold">Pickups completed</dt>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                Requests fully closed after collection, payment and recycling.
+                Requests fully completed after collection, payment and
+                recycling.
               </p>
             </div>
 
@@ -178,7 +178,7 @@ export function ImpactCounters({
               </dd>
               <dt className="mt-3 text-sm font-semibold">Households served</dt>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                Distinct customers with at least one completed pickup.
+                Customers with at least one completed pickup.
               </p>
             </div>
 
@@ -188,14 +188,14 @@ export function ImpactCounters({
                   {impact.activePickupAreas}
                 </span>{" "}
                 active pickup{" "}
-                {impact.activePickupAreas === 1 ? "area" : "areas"} open right
-                now.
+                {impact.activePickupAreas === 1 ? "area" : "areas"} accepting
+                requests right now.
               </p>
               <a
                 href="#service-area-finder"
                 className="inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
               >
-                Check your area
+                Find your area
                 <ArrowUpRightIcon aria-hidden="true" className="size-4" />
               </a>
             </div>

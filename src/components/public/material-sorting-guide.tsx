@@ -60,7 +60,7 @@ const GUIDE_ITEMS: readonly GuideItem[] = [
     prep: [
       "Peel off tape, labels and bubble wrap.",
       "Flatten the box so it stacks neatly.",
-      "Keep it dry until handover.",
+      "Keep it dry until pickup.",
     ],
     keepOut: "Keep out greasy food boxes and wet or mouldy paper.",
   },
@@ -72,7 +72,7 @@ const GUIDE_ITEMS: readonly GuideItem[] = [
     prep: [
       "Empty and rinse the jar.",
       "Put metal lids with metal, not glass.",
-      "Wrap chipped glass in paper before handover.",
+      "Wrap chipped glass in paper before pickup.",
     ],
     keepOut: "Never mix in mirrors, light bulbs or window panes.",
   },
@@ -118,7 +118,7 @@ const GUIDE_ITEMS: readonly GuideItem[] = [
     slug: "textile",
     icon: ShirtIcon,
     prep: [
-      "Wash and dry the item before handover.",
+      "Wash and dry the item before pickup.",
       "Bag pairs of shoes together.",
       "Keep damp or oily rags out.",
     ],
@@ -217,8 +217,8 @@ function GuideEmptyState() {
         No sorting notes for the active categories yet
       </h3>
       <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
-        Our field guide follows the categories open for collection. As soon as
-        active materials are available, their sorting notes will appear here.
+        Sorting notes follow the materials open for collection. They&apos;ll
+        appear here as soon as a category is active.
       </p>
     </div>
   );
@@ -374,7 +374,7 @@ function DeckCard({
                 className="metric hidden text-[10px] font-semibold tracking-[0.16em] uppercase sm:block"
                 style={{ color: theme.subtle }}
               >
-                What are you clearing out?
+                Item guide
               </p>
               <h3
                 id={`guide-card-title-${item.id}`}
@@ -405,7 +405,7 @@ function DeckCard({
                     className="metric text-[9px] tracking-[0.14em] uppercase sm:text-[10px] sm:tracking-[0.16em]"
                     style={{ color: theme.subtle }}
                   >
-                    This belongs with
+                    Belongs with
                   </p>
                   <p className="mt-0.5 font-display text-lg leading-tight font-semibold tracking-[-0.03em] sm:mt-1 sm:text-2xl">
                     {category.name}
@@ -440,7 +440,7 @@ function DeckCard({
                 }}
               >
                 <p className="metric text-[9px] font-semibold tracking-[0.14em] uppercase sm:text-[10px] sm:tracking-[0.16em]">
-                  Before handover
+                  Before pickup
                 </p>
                 <ol className="mt-1.5 space-y-1.5 sm:mt-2.5 sm:space-y-2.5">
                   {item.prep.map((step, stepIndex) => (
@@ -531,16 +531,16 @@ function DeckCard({
           >
             <p>
               General guidance only — the collector&apos;s final check at
-              handover decides what is accepted.
+              pickup decides what is accepted.
             </p>
             <span className="metric inline-flex items-center gap-1.5 text-[10px] tracking-[0.12em] uppercase">
               {index < total - 1 ? (
                 <>
-                  Next card stacks below
+                  Next material
                   <ArrowDownIcon aria-hidden="true" className="size-3.5" />
                 </>
               ) : (
-                "End of the deck"
+                "End of guide"
               )}
             </span>
           </div>
@@ -637,14 +637,14 @@ export function MaterialSortingGuide({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           <p className="metric text-[11px] font-semibold tracking-[0.18em] text-primary uppercase">
-            Field guide deck
+            Sorting guide
           </p>
           <h3 className="mt-1.5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-3xl">
-            Flip through {availableItems.length} everyday items.
+            Sorting notes for {availableItems.length} everyday items.
           </h3>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            Scroll to deal the cards one by one, or jump straight to the item
-            you&apos;re holding.
+            Scroll through the cards one by one, or jump straight to the item
+            you need.
           </p>
         </div>
         <p className="metric inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-accent px-3.5 py-2 text-[10px] font-semibold tracking-[0.12em] text-accent-foreground uppercase ring-1 ring-foreground/10 sm:self-end">
@@ -652,14 +652,14 @@ export function MaterialSortingGuide({
             aria-hidden="true"
             className="size-1.5 rounded-full bg-primary"
           />
-          Scroll to deal the deck
+          Scroll to browse
           <ArrowDownIcon aria-hidden="true" className="size-3.5" />
         </p>
       </div>
 
       <div
         role="group"
-        aria-label="Jump to a field guide card"
+        aria-label="Jump to a sorting guide card"
         className="mt-5 flex flex-wrap gap-2"
       >
         {availableItems.map((item) => {
@@ -714,9 +714,9 @@ export function MaterialSortingGuide({
           aria-hidden="true"
           className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary"
         />
-        General guidance only — the collector&apos;s final check at handover
-        decides what is accepted. The deck follows active materials only, so
-        you won&apos;t see a category that isn&apos;t open for collection yet.
+        General guidance only — the collector&apos;s final check at pickup
+        decides what is accepted. Cards follow active materials only, so
+        you&apos;ll never see a category that isn&apos;t open yet.
       </p>
     </div>
   );

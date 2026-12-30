@@ -13,12 +13,15 @@ import { buttonVariants } from "@/components/ui/button";
 
 /** Logged-out visitors register then continue to the pickup wizard. */
 const GUEST_PICKUP_HREF = "/register?next=/dashboard/request-pickup";
+const PICKUP_WIZARD_PATH = "/dashboard/request-pickup";
 
 interface PickupCtaButtonProps {
   className?: string;
   label?: string;
   size?: "sm" | "default" | "lg";
   variant?: "default" | "outline" | "secondary";
+  /** Optional internal wizard path (for example area-prefilled pickup). */
+  nextPath?: string;
 }
 
 /**
@@ -32,14 +35,20 @@ export function PickupCtaButton({
   label = "Request Waste Pickup",
   size = "lg",
   variant = "default",
+  nextPath,
 }: PickupCtaButtonProps) {
   const { status, user } = useAuth();
   const signedIn = status === "authenticated" && user !== null;
+  const wizardPath = nextPath ?? PICKUP_WIZARD_PATH;
+  const guestHref =
+    wizardPath === PICKUP_WIZARD_PATH
+      ? GUEST_PICKUP_HREF
+      : `/register?next=${encodeURIComponent(wizardPath)}`;
 
   const href = !signedIn || !user
-    ? GUEST_PICKUP_HREF
+    ? guestHref
     : user.role === "customer"
-      ? "/dashboard/request-pickup"
+      ? wizardPath
       : getRoleLandingPath(user.role);
 
   const destination = signedIn && user ? user.role : "guest";

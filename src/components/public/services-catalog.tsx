@@ -254,7 +254,7 @@ export function ServicesCatalogSection() {
                 <span className="marker-highlight">active material.</span>
               </>
             }
-            description="These are the waste streams open for collection right now. Pick a material to see accepted examples and its live per-kilogram rate."
+            description="These materials are open for collection right now. Pick one to see accepted examples and its live per-kilogram rate."
           />
           <div className="flex max-w-sm shrink-0 items-start gap-3 rounded-2xl bg-card p-4 ring-1 ring-foreground/10">
             <span
@@ -264,8 +264,8 @@ export function ServicesCatalogSection() {
               <RecycleIcon className="size-4" />
             </span>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Your admin team controls the catalog. If a material is paused or
-              removed, its service disappears here automatically.
+              If a material is paused or removed from the catalog, its service
+              disappears here automatically.
             </p>
           </div>
         </div>

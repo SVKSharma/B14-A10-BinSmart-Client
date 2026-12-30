@@ -333,7 +333,7 @@ function CategoryCatalog({
                       </span>
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                      Applied to the verified weight recorded at handover.
+                      Applied to the verified weight recorded at pickup.
                     </p>
                   </div>
                   <div className="rounded-2xl bg-muted/55 p-4 ring-1 ring-foreground/5">
@@ -387,7 +387,7 @@ function CategoryCatalog({
                     Drain liquids, remove loose food residue where practical
                     and keep sharp or hazardous items out of every stream.
                     Not sure about an item? Check the sorting guide before
-                    handover.
+                    pickup.
                   </p>
                 </div>
               </div>

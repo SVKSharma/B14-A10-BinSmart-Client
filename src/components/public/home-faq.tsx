@@ -19,26 +19,26 @@ export function HomeFaq() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <p className="metric text-xs font-medium tracking-[0.2em] text-primary uppercase">
-              13 · Questions, answered
+              13 · Frequently asked questions
             </p>
             <h2
               id="home-faq-title"
               className="mt-3 font-display text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-4xl lg:text-5xl"
             >
-              Questions, answered{" "}
+              Everything you need to know{" "}
               <span className="marker-highlight">before pickup day.</span>
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Everything about materials, coverage, payment and joining the
-              crew — in plain language, with no hidden steps.
+              Clear answers on materials, coverage, payment and joining the
+              crew — with no hidden steps.
             </p>
 
             <div className="mt-7 rounded-[2rem] bg-card p-5 ring-1 ring-foreground/10 sm:p-6">
               <p className="metric text-[11px] font-medium tracking-[0.18em] text-primary uppercase">
-                Still curious?
+                Still have a question?
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Ask us about pickups, partnerships, or joining the collection
+                Ask about pickups, partnerships or joining the collection
                 crew. We usually reply within one working day.
               </p>
               <a

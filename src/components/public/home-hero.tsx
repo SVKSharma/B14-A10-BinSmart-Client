@@ -16,8 +16,8 @@ import { PickupCtaButton } from "@/components/public/pickup-cta-button";
 
 const HERO_CUES = [
   { icon: ScaleIcon, label: "Weighed, then priced" },
-  { icon: ShieldCheckIcon, label: "Verified handovers" },
-  { icon: MapPinIcon, label: "Local Dhaka pickups" },
+  { icon: ShieldCheckIcon, label: "Verified weights" },
+  { icon: MapPinIcon, label: "Pickup nationwide" },
 ] as const;
 
 const FIELD_TAGS = [
@@ -75,7 +75,7 @@ export function HomeHero() {
               <span className="absolute inline-flex size-full rounded-full bg-primary/45 animate-live-ping" />
               <span className="relative inline-flex size-2.5 rounded-full bg-primary ring-1 ring-foreground/20" />
             </span>
-            01 · Circular City Field Notes · Dhaka
+            01 · Smart waste collection · Bangladesh
           </p>
 
           <h1
@@ -93,9 +93,9 @@ export function HomeHero() {
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Bin Smart connects Dhaka households with verified collectors and
-            recycling centres. Request a pickup, follow every handover, and see
-            how your waste is weighed, paid for and returned to use.
+            Bin Smart connects households across Bangladesh with verified
+            collectors and recycling centres. Book a doorstep pickup, track
+            every step, and see the exact amount before you pay.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -108,7 +108,7 @@ export function HomeHero() {
               )}
             >
               <RecycleIcon aria-hidden="true" />
-              Explore Services
+              Explore services
             </Link>
           </div>
 
@@ -117,7 +117,7 @@ export function HomeHero() {
               href="#how-it-works"
               className="inline-flex items-center gap-1.5 rounded-full font-medium text-primary underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none motion-reduce:transition-none"
             >
-              See how a pickup works
+              See how pickup works
               <ArrowDownIcon aria-hidden="true" className="size-4" />
             </a>
             <span className="hidden h-4 w-px bg-border sm:inline" aria-hidden="true" />
@@ -126,7 +126,7 @@ export function HomeHero() {
               className="inline-flex items-center gap-1.5 rounded-full text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none motion-reduce:transition-none"
             >
               <MapPinIcon aria-hidden="true" className="size-4" />
-              See the national coverage map
+              Explore coverage
             </a>
           </div>
 
@@ -155,13 +155,13 @@ export function HomeHero() {
           <div className="relative mx-auto max-w-[30rem] lg:max-w-none">
             <div
               aria-hidden="true"
-              className="absolute -inset-3 rounded-[3rem] border border-dashed border-primary/30"
+              className="absolute -inset-2 rounded-[2.75rem] border border-dashed border-primary/30 sm:-inset-3 sm:rounded-[3rem]"
             />
             <div className="relative overflow-hidden rounded-[2.5rem] bg-[#10231B] shadow-[0_30px_70px_-38px_rgba(16,35,27,0.7)] ring-1 ring-foreground/10">
               <div className="relative aspect-[4/5] w-full sm:aspect-[6/5] lg:aspect-[4/5]">
                 <Image
                   src="/images/public/hero-collection-loop.svg"
-                  alt="Houses in a Dhaka neighbourhood send sorted plastic, paper, glass, metal, organic and e-waste past a central collection bin to a recycling truck."
+                  alt="Houses in a Bangladesh neighbourhood send sorted plastic, paper, glass, metal, organic and e-waste past a central collection bin to a recycling truck."
                   fill
                   unoptimized
                   preload
@@ -180,17 +180,17 @@ export function HomeHero() {
                   <span className="truncate">Doorstep to second life</span>
                 </span>
                 <span className="metric shrink-0 text-[10px] tracking-[0.16em] text-[#10231B]/70 uppercase">
-                  Field note 01
+                  Bin Smart pickup
                 </span>
               </div>
             </div>
 
             <div
               aria-hidden="true"
-              className="absolute -top-5 -right-5 hidden size-24 items-center justify-center rounded-full bg-signal text-signal-foreground shadow-md ring-4 ring-background sm:flex"
+              className="absolute top-4 right-4 z-10 hidden size-16 items-center justify-center rounded-full bg-signal text-signal-foreground shadow-md ring-4 ring-background sm:flex lg:-top-5 lg:-right-5 lg:size-24"
             >
               <span className="absolute inset-1.5 rounded-full border border-dashed border-[#10231B]/30 animate-turn-slow" />
-              <LeafIcon className="size-8" />
+              <LeafIcon className="size-6 lg:size-8" />
             </div>
 
             {FIELD_TAGS.map((tag) => {

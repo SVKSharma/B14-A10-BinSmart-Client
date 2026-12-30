@@ -35,10 +35,10 @@ function CategoriesHeroCard() {
       <div className="relative">
         <p className="metric inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
           <BookOpenCheckIcon aria-hidden="true" className="size-4" />
-          Field note · Read before you sort
+          Sorting guide · Read before you sort
         </p>
         <h2 className="mt-4 max-w-sm font-display text-3xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance">
-          A catalog you can actually sort with.
+          Know what goes where.
         </h2>
 
         <div className="mt-6 rounded-[1.75rem] bg-[#F6F2E8] p-4 text-[#10231B] shadow-lg ring-1 ring-[#10231B]/10 sm:p-5">
@@ -47,9 +47,9 @@ function CategoriesHeroCard() {
           </p>
           <ul className="mt-3 space-y-2.5 text-sm leading-snug">
             {[
-              "A live description and illustration from the catalog.",
-              "Accepted waste examples for that stream.",
-              "The collection price per kilogram, updated by operations.",
+              "A live description and illustration for each material.",
+              "Accepted examples for that material.",
+              "The current rate per kilogram, set by operations.",
             ].map((line) => (
               <li key={line} className="flex items-start gap-2.5">
                 <RecycleIcon
@@ -92,7 +92,7 @@ export default function WasteCategoriesPage() {
             <span className="marker-highlight">before pickup day.</span>
           </>
         }
-        description="Browse every active material category, see the accepted waste examples and collection price per kilogram, then open details or request a pickup without leaving the catalog."
+        description="Browse every active material, see accepted examples and the current rate per kilogram, then open details or request a pickup without leaving the page."
         actions={
           <>
             <PickupCtaButton label="Request Pickup" />
@@ -124,9 +124,9 @@ export default function WasteCategoriesPage() {
                 Not sure whether something belongs in a stream?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Test everyday items with the interactive Material Sorting Guide
-                on Home, or ask the Bin Smart team before putting questionable
-                material out for handover.
+                Check everyday items in the interactive sorting guide on Home,
+                or ask the Bin Smart team before putting questionable material
+                out for pickup.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-2 sm:flex-row">

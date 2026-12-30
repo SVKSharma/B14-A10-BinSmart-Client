@@ -309,16 +309,13 @@ function MapCanvas({
               onMouseLeave={() => onHover(null)}
               onClick={() => onSelect(district.id)}
               data-coverage-district={district.id}
-            >
-              <title>
-                {district.name} — {isLive ? "Live pickup district" : "Network district"}
-              </title>
-            </path>
+              aria-label={`${district.name} — ${isLive ? "Active pickup district" : "Network district"}`}
+            />
           );
         })}
       </g>
 
-      {/* Network web — always drawn, with a slow breathing pulse on desktop and mobile */}
+      {/* Collection network links — always drawn with a gentle pulse */}
       <g>
         {NETWORK_EDGES.map((edge) => {
           const isHub = edge.kind === "hub";
@@ -351,7 +348,7 @@ function MapCanvas({
         })}
       </g>
 
-      {/* Travelling request packets (breathing web) */}
+      {/* Collection route highlights */}
       {packetsOn && breathing ? (
         <g>
           {packetEdges.map((edge, index) => (
@@ -514,8 +511,8 @@ function DistrictOverlay({
       </div>
       <p className="mt-3 text-xs leading-relaxed text-[#F6F2E8]/70">
         {live
-          ? `${areas.length} active pickup ${areas.length === 1 ? "area" : "areas"} open now.`
-          : "Network node connected — pickups are not open in this district yet."}
+          ? `${areas.length} active pickup ${areas.length === 1 ? "area" : "areas"} accepting requests.`
+          : "No active pickup area in this district yet."}
       </p>
       {areas.length > 0 ? (
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -536,7 +533,7 @@ function DistrictOverlay({
       ) : null}
       <p className="metric mt-3 border-t border-[#F6F2E8]/10 pt-2.5 text-[10px] tracking-wide text-[#F6F2E8]/45 uppercase">
         {info.upazilas.length} upazilas ·{" "}
-        {isOverlay ? "Click to pin below" : "Tap the map or list to switch"}
+        {isOverlay ? "Select to view details" : "Choose a district to switch"}
       </p>
     </div>
   );
@@ -547,18 +544,18 @@ function NetworkLegend({ liveDistrictCount }: { liveDistrictCount: number }) {
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] tracking-[0.08em] text-[#F6F2E8]/60 uppercase">
       <span className="inline-flex items-center gap-1.5">
         <span aria-hidden="true" className="size-2 rounded-full bg-[#C9F26B]" />
-        Live pickup
+        Active pickup
       </span>
       <span className="inline-flex items-center gap-1.5">
         <span aria-hidden="true" className="size-2 rounded-full bg-[#F6F2E8]/70" />
-        Network node
+        Growth district
       </span>
       <span className="inline-flex items-center gap-1.5">
         <span aria-hidden="true" className="h-px w-4 border-t border-dashed border-[#FFFDF7]/80" />
-        Request line
+        Collection link
       </span>
       <span className="metric text-[#C9F26B]">
-        8 divisions · 64 districts · {liveDistrictCount} live today
+        8 divisions · 64 districts · {liveDistrictCount} live now
       </span>
     </div>
   );
@@ -567,24 +564,24 @@ function NetworkLegend({ liveDistrictCount }: { liveDistrictCount: number }) {
 const PHASES = [
   {
     id: "dhaka",
-    label: "01 · Dhaka live",
-    title: "Dhaka is live.",
+    label: "01 · Nationwide network",
+    title: "Built across Bangladesh.",
     description:
-      "The map rises on the districts where Bin Smart already runs — starting with every active pickup neighbourhood in Dhaka.",
+      "Every division and district is on the map, with Dhaka at the centre of the collection network.",
   },
   {
     id: "web",
-    label: "02 · Lines come alive",
-    title: "Lines come alive.",
+    label: "02 · Connected coverage",
+    title: "One connected network.",
     description:
-      "The web draws outward from Dhaka to all 8 division hubs, then branches to every one of the 64 districts.",
+      "Collection links join households, neighbourhood crews and recycling partners across all 64 districts.",
   },
   {
     id: "breath",
-    label: "03 · The web breathes",
-    title: "The web breathes.",
+    label: "03 · Live pickup areas",
+    title: "Coverage you can see.",
     description:
-      "Signals keep moving across the country. Active pickup districts glow lime; every other district stays ready as a connected node.",
+      "Lime districts have active pickup areas in the live catalog. Select any district to see the upazilas and neighbourhoods we serve.",
   },
 ] as const;
 
@@ -708,7 +705,7 @@ export function BangladeshCoverageMap({
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="metric text-xs font-medium tracking-[0.2em] text-[#C9F26B] uppercase">
-              07 · National coverage
+              07 · Coverage across Bangladesh
             </p>
             <h2
               id="home-coverage-title"
@@ -718,9 +715,9 @@ export function BangladeshCoverageMap({
               <span className="text-[#C9F26B]">Every district.</span>
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#F6F2E8]/72 sm:text-lg">
-              Every corner of Bangladesh has a node on the map. Active pickup
-              zones light up from live operations data — and the web keeps
-              breathing as the network grows.
+              From Dhaka neighbourhoods to upazilas in every division, Bin
+              Smart is built to collect across the country. Active pickup
+              areas update straight from the live service-area catalog.
             </p>
           </div>
 
@@ -778,9 +775,8 @@ export function BangladeshCoverageMap({
             ) : null}
           </div>
           <p className="mt-3 text-center text-xs text-[#F6F2E8]/50">
-            Network lines show Bin Smart&apos;s national collection web. Live
-            pickup zones are highlighted from the current service-area catalog.
-            Map is stylised — not to scale.
+            Map is stylised and not to scale. Active pickup areas come from the
+            current service-area catalog.
           </p>
         </div>
       ) : (
@@ -802,7 +798,7 @@ export function BangladeshCoverageMap({
                         className="size-4 text-[#C9F26B]"
                       />
                       <p className="metric text-[11px] tracking-[0.18em] text-[#C9F26B] uppercase">
-                        Coverage story
+                        Coverage overview
                       </p>
                     </div>
                     <ol className="mt-7 space-y-6">
@@ -901,7 +897,7 @@ export function BangladeshCoverageMap({
                     </div>
                     <p className="text-xs leading-relaxed text-[#F6F2E8]/55">
                       {areasOk
-                        ? "Lime districts come from the live service-area catalog. Click a district to inspect it."
+                        ? "Lime districts have active pickup areas in the live catalog. Select a district to inspect it."
                         : "Live service areas are unavailable right now — showing the national network only."}
                     </p>
                   </div>
@@ -925,7 +921,7 @@ export function BangladeshCoverageMap({
                       {activePhase.title}
                     </p>
                     <p className="metric mt-1 text-[10px] tracking-[0.08em] text-[#C9F26B]">
-                      8 divisions · 64 districts · {liveDistrictCount} live today
+                      8 divisions · 64 districts · {liveDistrictCount} active now
                     </p>
                   </div>
 
@@ -977,9 +973,8 @@ export function BangladeshCoverageMap({
               </div>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-[#F6F2E8]/50">
-              Network lines show Bin Smart&apos;s national collection web. Live
-              pickup zones are highlighted from the current service-area
-              catalog. Map is stylised — not to scale.
+              Map is stylised and not to scale. Active pickup areas come from
+              the current service-area catalog.
             </p>
           </div>
         </>
@@ -998,9 +993,8 @@ export function BangladeshCoverageMap({
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#F6F2E8]/65">
                 Search all {BANGLADESH_DISTRICTS.length} districts and{" "}
-                {BANGLADESH_TOTAL_UPAZILAS} upazilas. Live districts have
-                active pickup zones; every other district shows as the next
-                node on our network.
+                {BANGLADESH_TOTAL_UPAZILAS} upazilas. Active pickup areas are
+                highlighted on the map and listed for every district.
               </p>
             </div>
 
@@ -1021,7 +1015,7 @@ export function BangladeshCoverageMap({
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Try Dhaka, Sylhet or Dhanmondi…"
+                  placeholder="Try Dhaka, Sylhet or Savar…"
                   autoComplete="off"
                   spellCheck={false}
                   className="h-12 w-full rounded-2xl border border-[#F6F2E8]/15 bg-[#07130F] pr-10 pl-10 text-sm text-[#F6F2E8] placeholder:text-[#F6F2E8]/35 focus-visible:border-[#C9F26B] focus-visible:ring-2 focus-visible:ring-[#C9F26B]/40 focus-visible:outline-none"
@@ -1235,7 +1229,7 @@ export function BangladeshCoverageMap({
                   {selectedDistrict.liveAreas.length > 0 ? (
                     <div className="mt-6">
                       <p className="metric text-[10px] font-semibold tracking-[0.16em] text-[#C9F26B] uppercase">
-                        Active pickup neighbourhoods
+                        Active pickup areas
                       </p>
                       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                         {selectedDistrict.liveAreas.map((area) => (
@@ -1260,10 +1254,9 @@ export function BangladeshCoverageMap({
                   ) : (
                     <div className="mt-6 rounded-2xl border border-dashed border-[#F6F2E8]/15 p-4">
                       <p className="text-sm leading-relaxed text-[#F6F2E8]/70">
-                        {selectedDistrict.name} is part of the national network
-                        map, but no pickup area is active here yet. As soon as
-                        operations opens a neighbourhood, it will appear here
-                        and light up on the map automatically.
+                        No active pickup area in {selectedDistrict.name} yet.
+                        As soon as one opens, it will appear here and light up
+                        on the map automatically.
                       </p>
                     </div>
                   )}
@@ -1308,7 +1301,7 @@ export function BangladeshCoverageMap({
                   </p>
                   <p className="mt-1 max-w-sm text-sm text-[#F6F2E8]/60">
                     Choose a district from the list, search for an upazila, or
-                    click a node on the map to see its active pickup areas.
+                    select a district on the map to see its active pickup areas.
                   </p>
                 </div>
               )}
@@ -1318,9 +1311,8 @@ export function BangladeshCoverageMap({
 
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed text-[#F6F2E8]/50">
           <span>
-            Network lines show Bin Smart&apos;s national collection web. Live
-            pickup zones are highlighted from the current service-area catalog.
-            Map is stylised — not to scale.
+            Map is stylised and not to scale. Active pickup areas come from the
+            current service-area catalog.
           </span>
         </p>
 
@@ -1329,14 +1321,14 @@ export function BangladeshCoverageMap({
             href="#service-area-finder"
             className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#C9F26B] px-5 text-sm font-semibold text-[#10231B] transition-colors hover:bg-[#D8FA8A] focus-visible:ring-2 focus-visible:ring-[#F6F2E8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none"
           >
-            Check your pickup area
+            Find your pickup area
             <ArrowDownIcon aria-hidden="true" className="size-4" />
           </a>
           <a
-            href="mailto:hello@binsmart.example?subject=Bring%20Bin%20Smart%20to%20my%20city"
+            href="mailto:hello@binsmart.example?subject=Partnership%20enquiry%20with%20Bin%20Smart"
             className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#F6F2E8]/20 px-5 text-sm font-semibold text-[#F6F2E8] transition-colors hover:border-[#C9F26B] hover:text-[#C9F26B] focus-visible:ring-2 focus-visible:ring-[#C9F26B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1B15] focus-visible:outline-none"
           >
-            Bring Bin Smart to your city
+            Partner with us
             <ArrowUpRightIcon aria-hidden="true" className="size-4" />
           </a>
         </div>

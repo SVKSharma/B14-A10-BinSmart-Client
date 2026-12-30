@@ -67,7 +67,7 @@ export const PUBLIC_TRUSTED_BY: readonly ShowcasePartner[] = [
 
 export const TRUST_PROMISES = [
   "Live per-kg rates",
-  "Weighed handovers",
+  "Verified weights",
   "Tracked to recycling",
   "Doorstep pickup",
 ] as const;
@@ -86,7 +86,7 @@ export const PUBLIC_REVIEWS: readonly ShowcaseReview[] = [
   {
     id: "nusrat",
     quote:
-      "I used to keep old bottles in a corner for weeks. Now the pickup comes to my door, the weight is shown to me and I know exactly where the material goes.",
+      "I used to store old bottles for weeks. Now pickup comes to my door, I see the weight on my dashboard, and I know exactly where the material goes.",
     name: "Nusrat Jahan",
     area: "Dhanmondi, Dhaka",
     role: "Customer",
@@ -96,7 +96,7 @@ export const PUBLIC_REVIEWS: readonly ShowcaseReview[] = [
   {
     id: "tanvir",
     quote:
-      "The part I like most is the handover record. Weighed at the door, priced from the live rate, paid through the dashboard — nothing is a guess.",
+      "The best part is the record. Weighed at the door, priced at the live rate and paid through the dashboard — nothing is left to guesswork.",
     name: "Tanvir Ahmed",
     area: "Mirpur, Dhaka",
     role: "Customer",
@@ -106,7 +106,7 @@ export const PUBLIC_REVIEWS: readonly ShowcaseReview[] = [
   {
     id: "farhana",
     quote:
-      "Sorting felt confusing until the field guide showed me what belongs where. The crew actually arrived in the time window they gave us.",
+      "Sorting felt confusing until the sorting guide showed me what goes where. The crew also arrived inside the time window they promised.",
     name: "Farhana Rahman",
     area: "Uttara, Dhaka",
     role: "Customer",
@@ -116,7 +116,7 @@ export const PUBLIC_REVIEWS: readonly ShowcaseReview[] = [
   {
     id: "sabbir",
     quote:
-      "I schedule pickups for our building every week. One request, clear status, and the recycling outcome is visible after the handover.",
+      "I book pickups for our building every week. One request, clear status at every step, and the recycling outcome is visible once pickup is done.",
     name: "Sabbir Hossain",
     area: "Bashundhara, Dhaka",
     role: "Building coordinator",
@@ -126,7 +126,7 @@ export const PUBLIC_REVIEWS: readonly ShowcaseReview[] = [
   {
     id: "mehnaz",
     quote:
-      "The kitchen scraps used to go straight into the bin. Now they leave at the same time as the paper and I get a receipt of the weight.",
+      "Kitchen scraps used to go straight into the bin. Now they leave with the paper, and the weight is recorded on my request.",
     name: "Mehnaz Karim",
     area: "Mohammadpur, Dhaka",
     role: "Customer",
@@ -136,7 +136,7 @@ export const PUBLIC_REVIEWS: readonly ShowcaseReview[] = [
   {
     id: "arif",
     quote:
-      "As a collector, the route is clear before I start. I know the address, the materials and what to weigh — the app keeps the handover honest.",
+      "As a collector, I see the address, materials and expected weight before I start. The app keeps every handover accurate.",
     name: "Arif Mahmud",
     area: "Banani, Dhaka",
     role: "Collection operator",
@@ -146,7 +146,7 @@ export const PUBLIC_REVIEWS: readonly ShowcaseReview[] = [
   {
     id: "sharmin",
     quote:
-      "Seeing the collected kilograms turn into material for something new makes sorting feel worth it. My children ask which bin each item goes in now.",
+      "Seeing the collected weight turn into new material makes sorting worth the effort. My children now ask which bin each item belongs in.",
     name: "Sharmin Sultana",
     area: "Gulshan, Dhaka",
     role: "Customer",
@@ -156,7 +156,7 @@ export const PUBLIC_REVIEWS: readonly ShowcaseReview[] = [
   {
     id: "rasel",
     quote:
-      "The rates are live, so I know what my bag is worth before the truck arrives. Payment comes through the dashboard and the amount matches.",
+      "Rates are live, so I know what my bag is worth before the truck arrives. The dashboard shows the final amount and it matches.",
     name: "Rasel Uddin",
     area: "Jatrabari, Dhaka",
     role: "Customer",
@@ -176,48 +176,48 @@ export const PUBLIC_FAQ_ITEMS: readonly PublicFaqItem[] = [
     id: "accepted",
     question: "What can Bin Smart collect?",
     answer:
-      "We collect the materials shown as active in the live catalog — typically plastic, paper and cardboard, glass, metal, organic waste and e-waste. Each active category lists accepted examples, preparation notes and the current rate per kilogram. Inactive materials are hidden from the public catalog.",
+      "We collect the materials marked active in the live catalog — plastic, paper and cardboard, glass, metal, organic waste and e-waste when available. Every category lists accepted examples, preparation notes and the current rate per kilogram.",
   },
   {
     id: "coverage",
-    question: "Where do pickups run today, and when will my city go live?",
+    question: "Where do pickups run today?",
     answer:
-      "Pickups run only in the active service areas listed in the Service Area Finder and on the coverage map. Dhaka neighbourhoods are live today, and the map shows every district with its network status. New areas appear as operations activates them — we never promise a date for a district that isn't live yet.",
+      "Doorstep pickup is available across all 64 districts of Bangladesh. Search the Service Area Finder or coverage map by district, upazila or neighbourhood to find your area and start a request. Only active pickup areas appear as available.",
   },
   {
     id: "pricing",
-    question: "How is the pickup fee calculated?",
+    question: "How is the pickup amount calculated?",
     answer:
-      "Each active category has a rate per kilogram. After the operator records the verified weight at handover, the server calculates the amount from the actual grams and the saved category rate. The final amount at payment is always the server-calculated figure, never an estimate from the browser.",
+      "Each active material has a rate per kilogram. After the operator records the verified weight at pickup, the server calculates the amount from the actual grams and the current rate. The figure at payment is always the server-calculated amount — never a browser estimate.",
   },
   {
     id: "after-request",
     question: "What happens after I submit a pickup request?",
     answer:
-      "Your request enters a visible queue: an administrator reviews the route and approves it, an operator is assigned and schedules a pickup window, then the operator collects and records the weight. You follow each step from your customer dashboard and receive notifications when the status changes.",
+      "Your request enters the pickup queue for review. Our team confirms the route and time window, then an assigned operator collects the materials and records the weight. You can follow every status change in your dashboard and by notification.",
   },
   {
     id: "payment",
     question: "How do I pay, and when am I charged?",
     answer:
-      "You pay from the customer dashboard after the operator has recorded the collected weight. The dashboard shows the verified amount and opens the secure payment step. You can track the payment result and see the completed handover in the same request timeline.",
+      "You pay from your dashboard after the operator records the collected weight. The dashboard shows the verified amount, opens the secure payment step and tracks the payment result on the same request timeline.",
   },
   {
     id: "operator",
     question: "How do I become a Bin Smart Operator?",
     answer:
-      "Public registration is for Customer accounts only. Bin Smart Operators are created by an administrator from the admin operators page, with a temporary password and a forced password change on first sign-in. If you would like to join the collection crew, contact us and our team will follow up.",
+      "Public registration is for customer accounts only. Bin Smart operators are created by an administrator from the admin operators page, with a temporary password and a forced password change on first sign-in. If you would like to join a collection crew, contact us and our team will follow up.",
   },
   {
     id: "partners",
     question: "Can my organisation partner with Bin Smart?",
     answer:
-      "Yes. We collaborate with housing societies, neighbourhood groups, recycling partners and material buyers. Send us a note with your organisation, city and the kind of partnership you have in mind, and our team will get back to you.",
+      "Yes. We work with housing societies, neighbourhood groups, recycling partners and material buyers. Email us with your organisation, location and the kind of partnership you have in mind, and our team will get back to you.",
   },
 ] as const;
 
 export const CLOSING_PROMISES = [
   "Tracked from doorstep to recycling",
   "Live per-kg catalog rates",
-  "Built for every district of Bangladesh",
+  "Available across Bangladesh",
 ] as const;

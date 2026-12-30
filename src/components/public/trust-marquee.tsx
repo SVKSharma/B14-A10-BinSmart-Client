@@ -55,7 +55,7 @@ function AreaChip({ area }: { area: PublicArea }) {
   return (
     <span className="mx-2.5 inline-flex items-center gap-1.5 rounded-full bg-card px-3.5 py-2.5 text-xs font-medium whitespace-nowrap text-foreground ring-1 ring-foreground/10">
       <MapPinIcon aria-hidden="true" className="size-3.5 text-primary" />
-      Live in {area.name}, {area.city}
+      Pickup in {area.name}, {area.city}
     </span>
   );
 }

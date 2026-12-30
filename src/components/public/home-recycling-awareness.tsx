@@ -16,21 +16,21 @@ const PREP_NOTES = [
     icon: DropletsIcon,
     title: "Rinse and drain",
     description:
-      "Empty bottles, jars and cans, then give them a quick rinse. Keeping food and liquid out of dry recycling protects the whole load.",
+      "Empty and rinse bottles, jars and cans. Keeping food and liquid out of dry recycling protects the whole load.",
     tile: "bg-sky text-sky-foreground",
   },
   {
     icon: LayersIcon,
     title: "Keep streams apart",
     description:
-      "Plastic, paper, glass, metal, organic and e-waste each take a different route. Sort at the kerb, not at the sorting line.",
+      "Plastic, paper, glass, metal, organic and e-waste each follow a different route. Keeping them separate at home protects their value.",
     tile: "bg-signal text-signal-foreground",
   },
   {
     icon: ShoppingBagIcon,
     title: "Reuse before you recycle",
     description:
-      "Refill, repair and pass things on first. Recycling is the last step of a circular habit, not a license to consume more.",
+      "Recycling is the last step, not the first. Refill, repair and pass things on before you recycle.",
     tile: "bg-clay text-clay-foreground",
   },
 ] as const;
@@ -39,17 +39,17 @@ const AFTER_HANDOVER = [
   {
     icon: TruckIcon,
     label: "Doorstep collection",
-    detail: "Your sorted material is picked up from your area.",
+    detail: "Your sorted material is picked up from your address.",
   },
   {
     icon: ScaleIcon,
     label: "Weighed & recorded",
-    detail: "Weight is captured per material before the truck moves on.",
+    detail: "Each material is weighed and logged on your request.",
   },
   {
     icon: LayersIcon,
     label: "Sorted by material",
-    detail: "Clean streams are separated so each can take its best route.",
+    detail: "Clean streams are separated so every material takes its best route.",
   },
   {
     icon: RecycleIcon,
@@ -98,9 +98,9 @@ export function HomeRecyclingAwareness() {
                 arrives.
               </h2>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-[#F6F2E8]/85 sm:text-lg">
-                The cleanest load is the one sorted at the source. A few
-                minutes at the kitchen bin can keep a whole bag of material in
-                circulation instead of sending it to landfill.
+                The cleanest load is the one sorted at home. A few minutes at
+                the kitchen bin keep more material in circulation and out of
+                landfill.
               </p>
               <p className="mt-5 border-l-2 border-[#C9F26B]/70 pl-4 font-display text-lg leading-snug font-medium tracking-[-0.02em] text-[#F6F2E8] sm:text-xl">
                 The city we leave behind is the one we sort for today.
@@ -110,7 +110,7 @@ export function HomeRecyclingAwareness() {
             <Reveal delay={0.06} className="mt-8">
               <div className="rounded-[2rem] border border-[#F6F2E8]/15 bg-[#0F4A35] p-5 sm:p-6">
                 <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
-                  Three habits that travel well
+                  Three habits that make a difference
                 </p>
                 <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#F6F2E8]/80">
                   <li className="flex items-start gap-3">
@@ -182,14 +182,14 @@ export function HomeRecyclingAwareness() {
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <p className="metric text-[11px] font-medium tracking-[0.18em] text-[#C9F26B] uppercase">
-                      After the handover
+                      After pickup
                     </p>
                     <h3 className="mt-1.5 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-[#F6F2E8]">
-                      What happens to the bag you leave out
+                      What happens to your materials after pickup
                     </h3>
                   </div>
                   <p className="metric shrink-0 text-[11px] tracking-[0.12em] text-[#F6F2E8]/80 uppercase">
-                    The loop, in four moves
+                    From doorstep to new material
                   </p>
                 </div>
 

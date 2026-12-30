@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowRightIcon,
@@ -58,10 +58,10 @@ function ArtFrame({
 const STEPS = [
   {
     number: "01",
-    eyebrow: "Submit request",
-    title: "Tell us what's ready",
+    eyebrow: "Request pickup",
+    title: "Tell us what needs to go",
     description:
-      "Pick your materials, your pickup area and a preferred time window from your customer dashboard.",
+      "Choose your materials, select your pickup area and pick a preferred time window from your dashboard.",
     art: (
       <ArtFrame label="A phone form for a pickup request with a plus sign">
         <circle cx="24" cy="24" r="10" fill={SKY} stroke={INK} strokeWidth="3" />
@@ -77,10 +77,10 @@ const STEPS = [
   },
   {
     number: "02",
-    eyebrow: "Admin approves",
-    title: "A human checks the route",
+    eyebrow: "We confirm",
+    title: "We check the route",
     description:
-      "An administrator reviews the request against active areas and capacity, then approves or suggests a new time.",
+      "Our team reviews your request against active pickup areas and capacity, then confirms the schedule.",
     art: (
       <ArtFrame label="A clipboard with an approval check mark">
         <rect x="31" y="13" width="56" height="62" rx="9" fill={CARD} stroke={INK} strokeWidth="3.4" />
@@ -94,10 +94,10 @@ const STEPS = [
   },
   {
     number: "03",
-    eyebrow: "Operator collects",
-    title: "The pickup comes to you",
+    eyebrow: "We collect",
+    title: "Pickup at your door",
     description:
-      "Your assigned operator arrives in the scheduled window, checks the material and records the handover.",
+      "Your assigned operator arrives in the confirmed window, checks the materials and records the verified weight.",
     art: (
       <ArtFrame label="A collection truck carrying a lime waste bin">
         <path d="M10 33h-5M10 43h-7M10 53h-4" fill="none" stroke={INK} strokeWidth="2.8" strokeLinecap="round" opacity="0.45" />
@@ -116,10 +116,10 @@ const STEPS = [
   },
   {
     number: "04",
-    eyebrow: "Customer pays",
-    title: "Weight becomes a clear amount",
+    eyebrow: "You pay",
+    title: "A clear, final amount",
     description:
-      "The fee is calculated on the verified weight for each material. Review it and pay securely from your dashboard.",
+      "The amount is calculated from the verified weight at each material\'s live rate. Review it and pay securely from your dashboard.",
     art: (
       <ArtFrame label="A receipt beside a taka coin">
         <rect x="24" y="13" width="44" height="63" rx="9" fill={CARD} stroke={INK} strokeWidth="3.4" />
@@ -134,10 +134,10 @@ const STEPS = [
   },
   {
     number: "05",
-    eyebrow: "Sorted & recycled",
-    title: "Waste returns as material",
+    eyebrow: "Recycled",
+    title: "Back into circulation",
     description:
-      "Collected material moves to sorting and recycling, where its outcome is recorded so the loop stays visible.",
+      "Collected material moves to sorting and recycling, and the outcome is recorded on your request.",
     art: (
       <ArtFrame label="A circular recycling loop around a leaf">
         <circle cx="60" cy="43" r="31" fill={LIME} stroke={INK} strokeWidth="3.4" />
@@ -304,281 +304,75 @@ function TruckScene({
 }
 
 /* -------------------------------------------------------------------------- */
-/* Mobile truck story                                                          */
+/* Mobile route                                                               */
 /* -------------------------------------------------------------------------- */
 
-const MOBILE_ROAD_PATH = "M 28 86 Q 180 78 332 86";
-const MOBILE_STOP_X = [28, 104, 180, 256, 332] as const;
-
-function MobileTruckScene({
-  progress,
-  stepIndex,
-}: {
-  progress: ReturnType<typeof useScroll>["scrollYProgress"];
-  stepIndex: number;
-}) {
-  const glowId = `mobile-truck-glow-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  const targetCenter = MOBILE_STOP_X[stepIndex] ?? MOBILE_STOP_X[0];
-  const previousCenter =
-    stepIndex > 0
-      ? (MOBILE_STOP_X[stepIndex - 1] ?? MOBILE_STOP_X[0])
-      : targetCenter;
-  const truckX = useTransform(
-    progress,
-    [0, 1],
-    [previousCenter - 32, targetCenter - 32],
-  );
-  const truckY = useTransform(progress, [0, 0.5, 1], [1.5, -2.5, 0]);
-  const routeProgress = useTransform(
-    progress,
-    [0, 1],
-    [stepIndex / 5, (stepIndex + 1) / 5],
-  );
-
+function MobileRoute() {
   return (
-    <svg
-      viewBox="0 0 360 150"
-      role="img"
-      aria-label={`A compact Bin Smart collection truck arriving at the ${stepIndex + 1} of 5 route checkpoints.`}
-      className="h-full w-full overflow-visible"
-    >
-      <defs>
-        <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={LIME} stopOpacity="0.35" />
-          <stop offset="100%" stopColor={LIME} stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      {/* faint skyline */}
-      <g opacity="0.3" fill={PAPER}>
-        <rect x="22" y="34" width="18" height="35" rx="2" />
-        <rect x="46" y="24" width="14" height="45" rx="2" />
-        <rect x="294" y="30" width="20" height="39" rx="2" />
-        <rect x="322" y="20" width="14" height="49" rx="2" />
-      </g>
-      <g opacity="0.55" fill={LIME}>
-        <rect x="27" y="40" width="3" height="4" rx="0.6" />
-        <rect x="34" y="48" width="3" height="4" rx="0.6" />
-        <rect x="51" y="32" width="3" height="4" rx="0.6" />
-        <rect x="300" y="38" width="3" height="4" rx="0.6" />
-        <rect x="327" y="28" width="3" height="4" rx="0.6" />
-        <rect x="327" y="40" width="3" height="4" rx="0.6" />
-      </g>
-
-      {/* route */}
-      <ellipse cx="180" cy="104" rx="170" ry="24" fill={`url(#${glowId})`} />
-      <path
-        d={MOBILE_ROAD_PATH}
-        fill="none"
-        stroke={PAPER}
-        strokeOpacity="0.16"
-        strokeWidth="14"
-        strokeLinecap="round"
-      />
-      <path
-        d={MOBILE_ROAD_PATH}
-        fill="none"
-        stroke={PAPER}
-        strokeOpacity="0.42"
-        strokeWidth="1.6"
-        strokeDasharray="3 8"
-        strokeLinecap="round"
-      />
-      <motion.path
-        d={MOBILE_ROAD_PATH}
-        fill="none"
-        stroke={LIME}
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        style={{ pathLength: routeProgress }}
-      />
-
-      {/* stop markers */}
-      {MOBILE_STOP_X.map((x, index) => {
-        const active = index === stepIndex;
-        const passed = index <= stepIndex;
-        return (
-          <g key={x}>
-            {active ? (
-              <circle cx={x} cy="86" r="11" fill={LIME} opacity="0.18">
-                <animate
-                  attributeName="r"
-                  values="8;14;8"
-                  dur="2.4s"
-                  repeatCount="indefinite"
-                />
-              </circle>
-            ) : null}
-            <circle
-              cx={x}
-              cy="86"
-              r={active ? 6 : 4.2}
-              fill={passed ? LIME : INK}
-              stroke={active ? PAPER : passed ? INK : PAPER}
-              strokeOpacity={active ? 0.75 : 0.35}
-              strokeWidth="1.6"
-            />
-            {passed ? (
-              <path
-                d={`M ${x - 2.1} 86 l 1.7 1.8 l 2.8 -3.6`}
-                fill="none"
-                stroke={INK}
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            ) : null}
-          </g>
-        );
-      })}
-
-      {/* waypoint labels */}
-      <g
-        fontFamily="var(--font-geist-mono), monospace"
-        fontSize="7.2"
-        fontWeight="500"
-        textAnchor="middle"
-      >
-        {(["HOME", "APPROVE", "COLLECT", "PAY", "RECYCLE"] as const).map(
-          (label, index) => (
-            <text
-              key={label}
-              x={MOBILE_STOP_X[index]}
-              y="112"
-              fill={index === stepIndex ? LIME : PAPER}
-              opacity={index === stepIndex ? 1 : 0.58}
-            >
-              {label}
-            </text>
-          ),
-        )}
-      </g>
-
-      {/* origin house + destination centre */}
-      <g transform="translate(18 62)">
-        <path d="M0 14 L10 4 L20 14 Z" fill={SKY} stroke={PAPER} strokeOpacity="0.4" strokeWidth="1.2" strokeLinejoin="round" />
-        <rect x="3" y="14" width="14" height="11" rx="1.4" fill={PAPER} />
-        <rect x="8" y="18" width="4" height="7" rx="0.8" fill={INK} />
-      </g>
-      <g transform="translate(322 62)">
-        <path d="M0 16 L10 2 L20 16 Z" fill={FOREST} stroke={PAPER} strokeOpacity="0.4" strokeWidth="1.2" strokeLinejoin="round" />
-        <path d="M7 16 V10 H13 V16" fill={LIME} stroke={INK} strokeWidth="1" />
-      </g>
-
-      {/* compact truck */}
-      <motion.g style={{ x: truckX, y: truckY }}>
-        <g transform="translate(0 49)">
-          <ellipse cx="32" cy="38" rx="32" ry="3.2" fill={INK} opacity="0.55" />
-          <rect x="2" y="9" width="39" height="25" rx="5" fill={FOREST} stroke={PAPER} strokeOpacity="0.55" strokeWidth="1.6" />
-          <rect x="11" y="1" width="17" height="12" rx="3" fill={LIME} stroke={INK} strokeWidth="1.5" />
-          <path d="M15 3v8M19.5 3v8M24 3v8" fill="none" stroke={INK} strokeWidth="1" opacity="0.45" />
-          <path d="M43 18h10l8 9v7H43Z" fill={PAPER} stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="M47 21h6l5 5h-11Z" fill={SKY} stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
-          <circle cx="14" cy="35" r="6" fill={INK} stroke={PAPER} strokeWidth="1.8" />
-          <circle cx="14" cy="35" r="1.8" fill={LIME} />
-          <circle cx="52" cy="35" r="6" fill={INK} stroke={PAPER} strokeWidth="1.8" />
-          <circle cx="52" cy="35" r="1.8" fill={LIME} />
-          <path d="M-5 18h-6M-4 25h-8M-3 32h-4" fill="none" stroke={LIME} strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
-        </g>
-      </motion.g>
-    </svg>
-  );
-}
-
-function MobileStepCard({
-  step,
-  index,
-}: {
-  step: (typeof STEPS)[number];
-  index: number;
-}) {
-  const cardRef = useRef<HTMLLIElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start 0.9", "start 0.3"],
-  });
-
-  return (
-    <li ref={cardRef} data-how-step={step.number}>
-      <article className="overflow-hidden rounded-[2rem] bg-card text-card-foreground shadow-[0_22px_48px_-34px_rgba(16,35,27,0.5)] ring-1 ring-foreground/10">
-        <div className="relative bg-[#10231B] px-4 pt-4 pb-1 text-[#F6F2E8]">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="metric text-[10px] font-medium tracking-[0.16em] text-[#C9F26B] uppercase">
-                Step {step.number}
-              </span>
-              <span
-                aria-hidden="true"
-                className="size-1 shrink-0 rounded-full bg-[#F6F2E8]/35"
-              />
-              <span className="truncate text-xs font-medium text-[#F6F2E8]/80">
-                {step.eyebrow}
-              </span>
-            </div>
-            <span className="metric shrink-0 rounded-full border border-[#F6F2E8]/15 bg-[#F6F2E8]/8 px-2.5 py-1 text-[9px] tracking-[0.14em] text-[#F6F2E8]/70 uppercase">
-              {step.number} / 05
-            </span>
-          </div>
-
-          <div className="mt-1 h-[8.75rem] w-full sm:h-[10rem]">
-            <MobileTruckScene progress={scrollYProgress} stepIndex={index} />
-          </div>
-        </div>
-
-        <div className="p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="font-display text-2xl leading-[1.06] font-semibold tracking-[-0.035em] text-balance">
-              {step.title}
-            </h3>
+    <div className="mt-8 px-5 sm:px-8 lg:hidden" data-mobile-route>
+      <div className="relative mx-auto w-full max-w-2xl">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-8 bottom-8 left-[1.375rem] w-px border-l border-dashed border-primary/25"
+        />
+        <ol className="relative space-y-4">
+        {STEPS.map((step) => (
+          <li
+            key={step.number}
+            data-how-step={step.number}
+            className="relative flex gap-3 sm:gap-4"
+          >
             <span
               aria-hidden="true"
-              className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent text-primary"
+              className="metric relative z-10 mt-4 flex size-11 shrink-0 items-center justify-center rounded-full bg-[#10231B] text-[11px] font-semibold text-[#C9F26B] ring-4 ring-background"
             >
-              <TruckIcon className="size-4" />
+              {step.number}
             </span>
-          </div>
-          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-            {step.description}
-          </p>
-        </div>
-      </article>
-    </li>
-  );
-}
-
-function MobileStepStory() {
-  return (
-    <div className="mt-8 lg:hidden" data-mobile-truck-story>
-      <ol className="mx-auto w-full max-w-3xl space-y-5 px-4 pb-4 sm:px-8">
-        {STEPS.map((step, index) => (
-          <MobileStepCard key={step.number} step={step} index={index} />
+            <article className="min-w-0 flex-1 overflow-hidden rounded-[1.75rem] bg-card text-card-foreground shadow-[0_18px_40px_-34px_rgba(16,35,27,0.5)] ring-1 ring-foreground/10">
+              <div className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_8rem] sm:gap-x-4 sm:p-5">
+                <div className="min-w-0 sm:col-start-1 sm:row-start-1">
+                  <p className="metric text-[10px] font-semibold tracking-[0.16em] text-primary uppercase">
+                    {step.eyebrow}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
+                    {step.title}
+                  </h3>
+                </div>
+                <p className="text-sm leading-relaxed text-muted-foreground sm:col-start-1 sm:row-start-2">
+                  {step.description}
+                </p>
+                <div className="w-28 max-w-full sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:w-full sm:self-center">
+                  {step.art}
+                </div>
+              </div>
+            </article>
+          </li>
         ))}
-        <li>
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-card/60 px-5 py-4 text-sm text-muted-foreground">
+        <li className="pl-14 sm:pl-[3.75rem]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-card/60 px-4 py-3.5 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
-              <ArrowRightIcon aria-hidden="true" className="size-4 text-primary" />
-              Every handover updates your request timeline automatically.
+              <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0 text-primary" />
+              Every step updates your request timeline automatically.
             </span>
             <a
               href="#coverage"
               className="rounded-full text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
-              See national coverage
+              Explore coverage
             </a>
           </div>
         </li>
-      </ol>
+        </ol>
+      </div>
     </div>
   );
 }
 
 /**
  * Home section: five verified pickup steps told as a scroll-scrubbed truck
- * journey. Desktop pins a deep-ink stage while the truck travels through five
- * checkpoints; mobile deals each step as its own card with a local route scene
- * that advances as the card scrolls in, so nothing stays pinned over the next
- * section. Reduced-motion users get the full vertical timeline with the same
- * artwork.
+ * journey on desktop. Mobile uses a single vertical route with one unique
+ * illustration per step and no sticky positioning, so nothing overlaps the
+ * next section. Reduced-motion users get the full vertical timeline.
  */
 export function HomeHowItWorks() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -612,17 +406,17 @@ export function HomeHowItWorks() {
               id="home-how-title"
               className="mt-3 font-display text-3xl leading-[1.12] font-semibold tracking-[-0.035em] text-balance sm:text-4xl lg:text-5xl"
             >
-              One bag. Five checkpoints.{" "}
-              <span className="marker-highlight">Zero mystery.</span>
+              Five clear steps.{" "}
+              <span className="marker-highlight">One tracked pickup.</span>
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Follow a single pickup from your doorstep to its second life —
-              every handover is recorded as it moves.
+              See exactly what happens after you request a pickup, who handles
+              it and how every step is recorded.
             </p>
           </div>
           <p className="metric inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-card px-3.5 py-2 text-[11px] tracking-[0.12em] text-muted-foreground uppercase ring-1 ring-foreground/10 lg:self-end">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
-            Follow the truck
+            Follow the route
           </p>
         </div>
       </div>
@@ -645,7 +439,7 @@ export function HomeHowItWorks() {
                   <div className="relative flex items-start justify-between gap-4 p-7">
                     <div>
                       <p className="metric text-[11px] tracking-[0.18em] text-[#C9F26B] uppercase">
-                        The route
+                        Your pickup route
                       </p>
                       <p className="mt-2 font-display text-2xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-3xl">
                         {current.eyebrow}
@@ -672,7 +466,7 @@ export function HomeHowItWorks() {
 
                   <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 border-t border-[#F6F2E8]/10 bg-[#10231B]/80 px-7 py-4 backdrop-blur-xs">
                     <p className="metric text-[10px] tracking-[0.16em] text-[#F6F2E8]/60 uppercase">
-                      Scroll to move the truck
+                      Scroll to follow the route
                     </p>
                     <div className="flex items-center gap-1.5">
                       {STEPS.map((step, index) => (
@@ -750,7 +544,7 @@ export function HomeHowItWorks() {
             </div>
           </div>
 
-          <MobileStepStory />
+          <MobileRoute />
         </>
       )}
 
@@ -761,8 +555,8 @@ export function HomeHowItWorks() {
               aria-hidden="true"
               className="mt-1.5 size-1.5 shrink-0 rounded-full bg-clay"
             />
-            Amounts shown at payment are calculated by the server from verified
-            weights and active category rates — never estimated in the browser.
+            Every amount is calculated from verified weights and live category
+            rates — never estimated in your browser.
           </p>
           <div className="flex flex-wrap items-center gap-2.5">
             <PickupCtaButton size="default" className="w-full sm:w-auto" />
@@ -774,7 +568,7 @@ export function HomeHowItWorks() {
               )}
             >
               <MapPinIcon aria-hidden="true" />
-              Where we operate
+              Explore coverage
             </Link>
           </div>
         </div>
@@ -819,13 +613,13 @@ function TimelineSteps({ className }: { className?: string }) {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-card/60 px-5 py-4 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             <ArrowRightIcon aria-hidden="true" className="size-4 text-primary" />
-            Every handover updates your request timeline automatically.
+            Every step updates your request timeline automatically.
           </span>
           <a
             href="#coverage"
             className="rounded-full text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
-            See national coverage
+            Explore coverage
           </a>
         </div>
       </li>

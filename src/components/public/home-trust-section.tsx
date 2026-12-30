@@ -45,7 +45,7 @@ export function HomeTrustSection() {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="metric text-xs font-medium tracking-[0.2em] text-primary uppercase">
-              11 · Trusted across the network
+              11 · Our network
             </p>
             <h2
               id="home-trust-title"
@@ -55,8 +55,8 @@ export function HomeTrustSection() {
               <span className="marker-highlight">street by street.</span>
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Community partners, recycling teams and the neighbourhoods where
-              pickups run today — one network moving material back into use.
+              Neighbourhoods, collection crews and recycling partners working
+              together to keep valuable materials in use.
             </p>
           </div>
           <p className="inline-flex max-w-xs shrink-0 items-start gap-2.5 rounded-2xl bg-card p-3.5 text-xs leading-relaxed text-muted-foreground ring-1 ring-foreground/10">
@@ -65,7 +65,7 @@ export function HomeTrustSection() {
               className="mt-0.5 size-4 shrink-0 text-primary"
             />
             <span>
-              Active neighbourhoods stream live from the pickup catalog.{" "}
+              Active pickup areas stream live from the catalog.{" "}
               <span className="font-medium text-foreground">
                 {SHOWCASE_DISCLOSURE}
               </span>

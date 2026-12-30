@@ -25,17 +25,17 @@ function buildItems(
     });
   }
   if (areas.length > 0) {
-    const cities = Array.from(new Set(areas.map((area) => area.city)));
+    const districts = new Set(areas.map((area) => area.city));
     items.push({
       key: "areas",
-      label: `${areas.length} active pickup ${areas.length === 1 ? "area" : "areas"} · ${cities.slice(0, 3).join(" / ")}`,
+      label: `${areas.length} active pickup areas across ${districts.size} districts`,
       kind: "area",
     });
   }
   items.push(
-    { key: "note-1", label: "Live catalog · active materials only", kind: "note" },
-    { key: "note-2", label: "Verified weight at every handover", kind: "note" },
-    { key: "note-3", label: "Collected → weighed → recycled", kind: "note" },
+    { key: "note-1", label: "Live rates from the active catalog", kind: "note" },
+    { key: "note-2", label: "Verified weight at every pickup", kind: "note" },
+    { key: "note-3", label: "Collected · Weighed · Recycled", kind: "note" },
   );
   return items;
 }

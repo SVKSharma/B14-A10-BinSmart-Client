@@ -136,9 +136,9 @@ export function PublicFooter() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F6F2E8]/70">
-              A neighbourhood collection and recycling platform for Dhaka —
-              clear pickups, verified weights and a visible second life for
-              every material.
+              Doorstep waste collection and recycling for households across
+              Bangladesh — simple pickups, verified weights and a clear second
+              life for every material.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -158,7 +158,7 @@ export function PublicFooter() {
 
             <p className="metric mt-7 inline-flex items-center gap-2 text-[11px] tracking-[0.14em] text-[#F6F2E8]/60 uppercase">
               <RecycleIcon aria-hidden="true" className="size-4 text-[#C9F26B]" />
-              Circular City Field Notes
+              Smarter waste collection for Bangladesh
             </p>
           </div>
 
@@ -216,8 +216,8 @@ export function PublicFooter() {
                 </li>
               </ul>
               <p className="mt-5 text-xs leading-relaxed text-[#F6F2E8]/60">
-                Pickup updates and request details live inside your signed-in
-                dashboard.
+                Pickup updates and request details are available in your
+                signed-in dashboard.
               </p>
             </div>
           </div>
@@ -242,7 +242,7 @@ export function PublicFooter() {
             <span className="hidden sm:inline" aria-hidden="true">
               ·
             </span>
-            <span>Built for circular neighbourhoods.</span>
+            <span>Built for cleaner neighbourhoods.</span>
           </div>
         </div>
       </div>
