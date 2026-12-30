@@ -25,7 +25,7 @@ export function FormAlert({ tone = "error", children, className }: FormAlertProp
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm leading-relaxed",
+        "auth-alert flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm leading-relaxed",
         TONES[tone],
         className,
       )}

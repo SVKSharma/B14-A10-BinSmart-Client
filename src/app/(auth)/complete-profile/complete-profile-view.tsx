@@ -140,6 +140,7 @@ function CompleteProfileForm({ nextParam }: { nextParam: string | null }) {
           >
             <Input
               {...register("name")}
+              className="auth-input"
               type="text"
               autoComplete="name"
               placeholder="Ayesha Rahman"
@@ -156,6 +157,7 @@ function CompleteProfileForm({ nextParam }: { nextParam: string | null }) {
           >
             <Input
               {...register("phone")}
+              className="auth-input"
               type="tel"
               inputMode="tel"
               autoComplete="tel"
@@ -167,7 +169,7 @@ function CompleteProfileForm({ nextParam }: { nextParam: string | null }) {
           <Button
             type="submit"
             size="lg"
-            className="w-full"
+            className="auth-submit w-full"
             loading={isSubmitting}
             disabled={signingOut}
           >

@@ -28,10 +28,14 @@ export function GoogleButton({
       loading={loading}
       disabled={disabled}
       onClick={onClick}
-      className={cn("w-full", className)}
+      className={cn("auth-google w-full", className)}
     >
-      {!loading ? <GoogleIcon className="size-4.5" aria-hidden="true" /> : null}
-      {label}
+      {!loading ? (
+        <span className="auth-google__icon" aria-hidden="true">
+          <GoogleIcon className="size-4" />
+        </span>
+      ) : null}
+      <span>{label}</span>
     </Button>
   );
 }

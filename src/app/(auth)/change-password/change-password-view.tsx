@@ -239,7 +239,7 @@ function ChangePasswordForm({ nextParam }: { nextParam: string | null }) {
           <Button
             type="submit"
             size="lg"
-            className="w-full"
+            className="auth-submit w-full"
             loading={isSubmitting}
             disabled={signingOut}
           >

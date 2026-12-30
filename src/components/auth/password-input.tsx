@@ -1,39 +1,80 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "cn";
+import { emitAuthSignal } from "./auth-signal";
 
 type PasswordInputProps = Omit<React.ComponentProps<typeof Input>, "type">;
 
 /**
- * Password control with an accessible show/hide toggle. Keeps `type="password"`
- * until the user chooses to reveal it; never submits the toggle button.
+ * Password control with an accessible show/hide toggle. The eye sits on a
+ * slim light rail: toggling drives a spark from masked to visible, flares the
+ * field, and returns pointer focus to the input so typing never stops.
+ * Keeps `type="password"` until the user chooses to reveal it.
  */
-export function PasswordInput({ className, ...props }: PasswordInputProps) {
+export function PasswordInput({
+  className,
+  onFocus,
+  onBlur,
+  ...props
+}: PasswordInputProps) {
   const [visible, setVisible] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  function toggleVisibility(event: React.MouseEvent<HTMLButtonElement>) {
+    const next = !visible;
+    setVisible(next);
+    emitAuthSignal(next ? "reveal" : "mask");
+    // Pointer clicks keep the field hot; keyboard activation keeps focus on
+    // the toggle so Space/Enter can flip it again without tabbing back.
+    if (event.detail > 0) {
+      requestAnimationFrame(() => {
+        wrapperRef.current?.querySelector("input")?.focus();
+      });
+    }
+  }
 
   return (
-    <div className="relative">
+    <div
+      ref={wrapperRef}
+      className="auth-password relative"
+      data-visible={visible || undefined}
+    >
       <Input
         {...props}
         type={visible ? "text" : "password"}
-        className={cn("pr-12", className)}
+        onFocus={(event) => {
+          onFocus?.(event);
+          emitAuthSignal("focus");
+        }}
+        onBlur={(event) => {
+          onBlur?.(event);
+          emitAuthSignal("blur");
+        }}
+        className={cn("auth-input pr-14", className)}
       />
       <button
         type="button"
-        onClick={() => setVisible((current) => !current)}
+        data-cursor="eye"
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={toggleVisibility}
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
         title={visible ? "Hide password" : "Show password"}
-        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset"
+        className="auth-eye"
       >
-        {visible ? (
-          <EyeOffIcon aria-hidden="true" className="size-4" />
-        ) : (
-          <EyeIcon aria-hidden="true" className="size-4" />
-        )}
+        <span className="auth-eye__glyph" aria-hidden="true">
+          {visible ? (
+            <EyeOffIcon className="size-[18px]" />
+          ) : (
+            <EyeIcon className="size-[18px]" />
+          )}
+        </span>
+        <span className="auth-eye__track" aria-hidden="true">
+          <span className="auth-eye__spark" />
+        </span>
       </button>
     </div>
   );

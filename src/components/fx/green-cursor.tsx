@@ -1,0 +1,226 @@
+"use client";
+
+import { useEffect, useRef, type RefObject } from "react";
+
+interface GreenCursorProps {
+  rootRef?: RefObject<HTMLElement | null>;
+  rootSelector?: string;
+}
+
+/**
+ * Signature green cursor for reactive grid surfaces (auth gateway + public
+ * hero). It keeps a familiar pointer arrow, adds a soft orbital ring, and
+ * swaps to a pointing hand over every link, button and clickable control.
+ * Fine-pointer only; touch and reduced-motion users keep native cursors.
+ */
+export function GreenCursor({ rootRef, rootSelector }: GreenCursorProps) {
+  const layerRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLSpanElement>(null);
+  const glyphRef = useRef<HTMLSpanElement>(null);
+  const rippleRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const root =
+      rootRef?.current ??
+      (rootSelector ? document.querySelector<HTMLElement>(rootSelector) : null);
+    const layer = layerRef.current;
+    const ring = ringRef.current;
+    const glyph = glyphRef.current;
+    const ripple = rippleRef.current;
+    if (!root || !layer || !ring || !glyph || !ripple) return;
+
+    const rootEl: HTMLElement = root;
+    const layerEl: HTMLDivElement = layer;
+    const ringEl: HTMLSpanElement = ring;
+    const glyphEl: HTMLSpanElement = glyph;
+    const rippleEl: HTMLSpanElement = ripple;
+
+    const fineQuery = window.matchMedia("(pointer: fine)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let enabled = false;
+    let visible = false;
+    let frame = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let ringX = 0;
+    let ringY = 0;
+    let glyphX = 0;
+    let glyphY = 0;
+
+    function setNativeHidden(next: boolean) {
+      if (next) {
+        document.documentElement.dataset.greenCursor = "true";
+      } else {
+        delete document.documentElement.dataset.greenCursor;
+      }
+    }
+
+    function paint() {
+      ringEl.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      glyphEl.style.transform = `translate3d(${glyphX}px, ${glyphY}px, 0)`;
+    }
+
+    function loop() {
+      ringX += (targetX - ringX) * 0.18;
+      ringY += (targetY - ringY) * 0.18;
+      glyphX += (targetX - glyphX) * 0.78;
+      glyphY += (targetY - glyphY) * 0.78;
+      paint();
+      frame = requestAnimationFrame(loop);
+    }
+
+    function setVisible(next: boolean) {
+      if (visible === next) return;
+      visible = next;
+      layerEl.dataset.visible = next ? "true" : "false";
+    }
+
+    function setMode(next: string) {
+      if (layerEl.dataset.mode !== next) layerEl.dataset.mode = next;
+    }
+
+    function setSurface(next: string) {
+      if (layerEl.dataset.surface !== next) layerEl.dataset.surface = next;
+    }
+
+    function isInside(target: EventTarget | null) {
+      return target instanceof Node && rootEl.contains(target);
+    }
+
+    function resolveMode(target: EventTarget | null): string {
+      if (!(target instanceof Element)) return "default";
+      if (target.closest("[data-cursor='eye']")) return "eye";
+      const control = target.closest(
+        "input, textarea, select, button, a[href], [role='button'], label[for], summary",
+      );
+      if (!control) return "default";
+      if (
+        control instanceof HTMLInputElement ||
+        control instanceof HTMLTextAreaElement
+      ) {
+        if (
+          control instanceof HTMLInputElement &&
+          (control.type === "checkbox" ||
+            control.type === "radio" ||
+            control.type === "range" ||
+            control.type === "file")
+        ) {
+          return "interactive";
+        }
+        return "text";
+      }
+      return "interactive";
+    }
+
+    function resolveSurface(target: EventTarget | null): string {
+      if (!(target instanceof Element)) return "theme";
+      return target.closest("[data-cursor-surface='dark'], .auth-field")
+        ? "dark"
+        : "theme";
+    }
+
+    function onPointerMove(event: PointerEvent) {
+      if (!enabled || event.pointerType === "touch") return;
+      if (!isInside(event.target)) {
+        setVisible(false);
+        setNativeHidden(false);
+        return;
+      }
+      setNativeHidden(true);
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!visible) {
+        ringX = glyphX = targetX;
+        ringY = glyphY = targetY;
+        paint();
+        setVisible(true);
+      }
+      setMode(resolveMode(event.target));
+      setSurface(resolveSurface(event.target));
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      if (!enabled || event.pointerType === "touch") return;
+      if (!isInside(event.target)) return;
+      layerEl.dataset.pressed = "true";
+      rippleEl.style.left = `${event.clientX}px`;
+      rippleEl.style.top = `${event.clientY}px`;
+      rippleEl.classList.remove("is-active");
+      // Restart the CSS animation even on rapid clicks.
+      void rippleEl.offsetWidth;
+      rippleEl.classList.add("is-active");
+    }
+
+    function onPointerUp() {
+      delete layerEl.dataset.pressed;
+    }
+
+    function onPointerLeave() {
+      setVisible(false);
+      setNativeHidden(false);
+      delete layerEl.dataset.pressed;
+    }
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      setVisible(false);
+      setNativeHidden(false);
+      delete layerEl.dataset.pressed;
+    }
+
+    function syncEnabled() {
+      enabled = fineQuery.matches && !motionQuery.matches;
+      if (enabled) {
+        if (!frame) frame = requestAnimationFrame(loop);
+      } else {
+        stop();
+      }
+    }
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerUp, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    fineQuery.addEventListener("change", syncEnabled);
+    motionQuery.addEventListener("change", syncEnabled);
+
+    syncEnabled();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      setNativeHidden(false);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+      fineQuery.removeEventListener("change", syncEnabled);
+      motionQuery.removeEventListener("change", syncEnabled);
+    };
+  }, [rootRef, rootSelector]);
+
+  return (
+    <div
+      ref={layerRef}
+      aria-hidden="true"
+      className="green-cursor"
+      data-visible="false"
+      data-mode="default"
+      data-surface="theme"
+    >
+      <span ref={rippleRef} className="green-cursor__ripple" />
+      <span ref={ringRef} className="green-cursor__ring" />
+      <span ref={glyphRef} className="green-cursor__glyph">
+        <svg className="green-cursor__arrow" viewBox="0 0 26 30">
+          <path d="M0.5 0.5V22.5l5.7-5.3 4.2 9.3 4.2-1.8-4.3-9.2h8.2L0.5 0.5Z" />
+        </svg>
+        <svg className="green-cursor__hand" viewBox="0 0 28 34">
+          <path d="M8.2 17.5V4a2.2 2.2 0 0 1 4.4 0v7.5h2V7a2.2 2.2 0 0 1 4.4 0v6.5h2V9.2a2.2 2.2 0 0 1 4.4 0v9.2c0 5.8-2.1 10.4-4.7 12.3-1 .8-2.2 1.2-3.5 1.2H9.8c-1.7 0-3.3-.8-4.3-2.2l-4.7-7a2.3 2.3 0 0 1 3.6-2.9l3.8 3.7V17.5Z" />
+        </svg>
+      </span>
+    </div>
+  );
+}

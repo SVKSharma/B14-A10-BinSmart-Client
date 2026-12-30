@@ -1558,6 +1558,730 @@
   }
 }
 
+/* -------------------------------------------------------------------------- */
+/* Auth — The Signal Field                                                    */
+/* -------------------------------------------------------------------------- */
+
+.auth-shell {
+  --auth-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-field {
+  background:
+    radial-gradient(120% 85% at 92% 4%, rgba(33, 104, 74, 0.55), transparent 56%),
+    linear-gradient(155deg, #0b1d16 0%, #071712 58%, #06130f 100%);
+}
+
+.auth-field__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(92% 76% at 46% 42%, transparent 38%, rgba(4, 13, 10, 0.62) 100%),
+    linear-gradient(to bottom, rgba(4, 12, 9, 0.25), transparent 18%, transparent 80%, rgba(4, 12, 9, 0.4));
+}
+
+.auth-rail-packet {
+  position: absolute;
+  top: 0.25rem;
+  left: 15px;
+  width: 3px;
+  height: 2.25rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(to bottom, transparent, #c9f26b 55%, transparent);
+  filter: blur(0.3px);
+  box-shadow: 0 0 14px 1px rgba(201, 242, 107, 0.65);
+  opacity: 0;
+  animation: auth-rail-travel 4.8s var(--auth-ease) infinite;
+}
+
+@keyframes auth-rail-travel {
+  0% {
+    top: 0.25rem;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  78% {
+    opacity: 0.75;
+  }
+  100% {
+    top: calc(100% - 2.5rem);
+    opacity: 0;
+  }
+}
+
+.auth-stage {
+  background: var(--background);
+  isolation: isolate;
+}
+
+.auth-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 84% 72% at 52% 44%, black 10%, transparent 78%);
+  opacity: 0.75;
+}
+
+.auth-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 38% at 80% 10%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 72%),
+    radial-gradient(42% 44% at 8% 92%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--background) 35%, transparent), transparent 28%, transparent 76%, color-mix(in srgb, var(--background) 55%, transparent));
+}
+
+.auth-console-wrap {
+  filter: drop-shadow(0 34px 60px rgba(2, 10, 7, 0.26));
+}
+
+.auth-console {
+  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 88%, transparent), color-mix(in srgb, var(--card) 72%, transparent));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 55%, transparent),
+    0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent),
+    0 28px 70px -34px color-mix(in srgb, var(--foreground) 38%, transparent);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+
+.dark .auth-console {
+  border-color: color-mix(in srgb, var(--primary) 17%, var(--border));
+  background:
+    linear-gradient(180deg, rgba(21, 44, 34, 0.78), rgba(11, 27, 21, 0.76));
+  box-shadow:
+    inset 0 1px 0 rgba(215, 247, 190, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 34px 90px -34px rgba(0, 0, 0, 0.8),
+    0 0 80px -44px rgba(201, 242, 107, 0.4);
+}
+
+.auth-console::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(70% 45% at 12% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+    radial-gradient(50% 34% at 100% 100%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 74%);
+}
+
+.auth-console::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--primary) 65%, transparent), transparent);
+  opacity: 0.55;
+}
+
+.auth-corner {
+  position: absolute;
+  z-index: 2;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.auth-corner--tl {
+  top: -6px;
+  left: -6px;
+  border-top: 1.5px solid var(--primary);
+  border-left: 1.5px solid var(--primary);
+  border-top-left-radius: 8px;
+}
+
+.auth-corner--tr {
+  top: -6px;
+  right: -6px;
+  border-top: 1.5px solid var(--primary);
+  border-right: 1.5px solid var(--primary);
+  border-top-right-radius: 8px;
+}
+
+.auth-corner--bl {
+  bottom: -6px;
+  left: -6px;
+  border-bottom: 1.5px solid var(--primary);
+  border-left: 1.5px solid var(--primary);
+  border-bottom-left-radius: 8px;
+}
+
+.auth-corner--br {
+  right: -6px;
+  bottom: -6px;
+  border-right: 1.5px solid var(--primary);
+  border-bottom: 1.5px solid var(--primary);
+  border-bottom-right-radius: 8px;
+}
+
+.auth-mode-switch {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 40%, transparent);
+}
+
+.dark .auth-mode-switch {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 30px -24px rgba(0, 0, 0, 0.8);
+}
+
+.auth-shell .auth-input {
+  height: 3rem;
+  border-radius: 0.95rem;
+  border-color: color-mix(in srgb, var(--input) 72%, transparent);
+  background: color-mix(in srgb, var(--card) 64%, transparent);
+  padding-inline: 0.95rem;
+  color: var(--foreground);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--auth-ease),
+    background-color 0.25s ease;
+}
+
+.dark .auth-shell .auth-input {
+  border-color: color-mix(in srgb, var(--input) 62%, transparent);
+  background: rgba(6, 18, 13, 0.42);
+}
+
+.auth-shell .auth-input::placeholder {
+  color: color-mix(in srgb, var(--muted-foreground) 68%, transparent);
+}
+
+.auth-shell .auth-input:hover {
+  border-color: color-mix(in srgb, var(--foreground) 28%, var(--input));
+}
+
+.auth-shell .auth-input:focus-visible {
+  border-color: color-mix(in srgb, var(--primary) 78%, transparent);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--primary) 17%, transparent),
+    0 0 30px -8px color-mix(in srgb, var(--primary) 62%, transparent);
+}
+
+.auth-shell .auth-input:focus-visible::placeholder {
+  color: color-mix(in srgb, var(--muted-foreground) 48%, transparent);
+}
+
+.dark .auth-shell .auth-input:focus-visible {
+  background: rgba(8, 23, 17, 0.8);
+}
+
+.auth-shell .auth-input[aria-invalid="true"] {
+  border-color: color-mix(in srgb, var(--destructive) 72%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--destructive) 14%, transparent);
+}
+
+.auth-shell .auth-input[aria-invalid="true"]:focus-visible {
+  border-color: color-mix(in srgb, var(--destructive) 82%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--destructive) 18%, transparent),
+    0 0 26px -8px color-mix(in srgb, var(--destructive) 55%, transparent);
+}
+
+.auth-shell .auth-input:disabled {
+  opacity: 0.58;
+}
+
+/* Password rail — the eye rides a track whose leading light ignites on reveal. */
+.auth-password::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 1;
+  border-radius: 1.05rem;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent),
+    0 0 36px -4px color-mix(in srgb, var(--primary) 75%, transparent);
+}
+
+.auth-password[data-visible="true"]::after {
+  animation: auth-field-flare 0.7s var(--auth-ease);
+}
+
+@keyframes auth-field-flare {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.auth-shell .auth-password .auth-input {
+  padding-right: 3.65rem;
+}
+
+.auth-eye {
+  position: absolute;
+  top: 50%;
+  right: 0.42rem;
+  z-index: 2;
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid transparent;
+  border-radius: 0.78rem;
+  color: var(--muted-foreground);
+  background: transparent;
+  outline: none;
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.auth-eye:hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
+  border-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+}
+
+.auth-eye:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 55%, transparent);
+  color: var(--foreground);
+}
+
+.auth-eye__glyph {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transition: color 0.25s ease;
+}
+
+.auth-eye__glyph svg {
+  animation: auth-eye-pop 0.35s var(--auth-ease);
+}
+
+@keyframes auth-eye-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-16deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.auth-eye__track {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.26rem;
+  left: 0.5rem;
+  height: 1.5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted-foreground) 48%, transparent);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-eye__spark {
+  position: absolute;
+  bottom: 50%;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, 50%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted-foreground) 88%, transparent);
+  transition:
+    left 0.42s var(--auth-ease),
+    background-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.auth-password[data-visible="true"] .auth-eye {
+  color: var(--primary);
+}
+
+.auth-password[data-visible="true"] .auth-eye__track {
+  background: color-mix(in srgb, var(--primary) 62%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+.auth-password[data-visible="true"] .auth-eye__spark {
+  left: 100%;
+  background: var(--primary);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent),
+    0 0 13px 2px color-mix(in srgb, var(--primary) 85%, transparent);
+}
+
+.auth-shell .auth-google {
+  position: relative;
+  height: 3rem;
+  gap: 0.65rem;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--border) 95%, transparent);
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, var(--card) 58%, transparent);
+  color: var(--foreground);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 35%, transparent);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.3s var(--auth-ease),
+    transform 0.25s var(--auth-ease);
+}
+
+.auth-shell .auth-google::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--primary) 16%, transparent) 46%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.75s var(--auth-ease);
+}
+
+.auth-shell .auth-google:hover {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 42%, transparent),
+    0 12px 30px -18px color-mix(in srgb, var(--primary) 60%, transparent);
+  transform: translateY(-1px);
+}
+
+.auth-shell .auth-google:hover::before {
+  transform: translateX(120%);
+}
+
+.auth-google__icon {
+  display: inline-grid;
+  width: 1.85rem;
+  height: 1.85rem;
+  place-items: center;
+  border-radius: 0.62rem;
+  border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
+  background: color-mix(in srgb, white 88%, transparent);
+  box-shadow: 0 2px 5px rgba(2, 10, 7, 0.08);
+}
+
+.auth-shell .auth-submit {
+  position: relative;
+  height: 3rem;
+  overflow: hidden;
+  border-radius: 0.95rem;
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 82%, var(--foreground)));
+  color: var(--primary-foreground);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 42%, transparent),
+    0 14px 30px -16px color-mix(in srgb, var(--primary) 80%, transparent);
+  transition:
+    box-shadow 0.3s var(--auth-ease),
+    transform 0.25s var(--auth-ease),
+    filter 0.25s ease;
+}
+
+.auth-shell .auth-submit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(108deg, transparent 28%, color-mix(in srgb, white 36%, transparent) 48%, transparent 66%);
+  transform: translateX(-130%);
+  animation: auth-submit-sheen 4.8s ease-in-out infinite;
+}
+
+.auth-shell .auth-submit:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 48%, transparent),
+    0 18px 38px -16px color-mix(in srgb, var(--primary) 92%, transparent);
+}
+
+.auth-shell .auth-submit:active:not(:disabled) {
+  transform: translateY(0) scale(0.995);
+}
+
+.auth-shell .auth-submit [data-icon="inline-end"] {
+  transition: transform 0.3s var(--auth-ease);
+}
+
+.auth-shell .auth-submit:hover [data-icon="inline-end"] {
+  transform: translateX(3px);
+}
+
+@keyframes auth-submit-sheen {
+  0%,
+  58% {
+    transform: translateX(-130%);
+  }
+  78%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+.auth-alert {
+  animation: auth-alert-in 0.4s var(--auth-ease);
+}
+
+@keyframes auth-alert-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-strength {
+  margin-top: -0.2rem;
+  margin-bottom: 0.15rem;
+}
+
+.auth-strength__bar {
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 11%, transparent);
+  opacity: 0.55;
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.35s ease,
+    transform 0.35s var(--auth-ease);
+  transform: scaleX(0.94);
+  transform-origin: left center;
+}
+
+.auth-strength__bar[data-lit="true"] {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.auth-strength[data-score="1"] .auth-strength__bar[data-lit="true"] {
+  background: var(--clay);
+}
+
+.auth-strength[data-score="2"] .auth-strength__bar[data-lit="true"] {
+  background: var(--sky);
+}
+
+.auth-strength[data-score="3"] .auth-strength__bar[data-lit="true"],
+.auth-strength[data-score="4"] .auth-strength__bar[data-lit="true"] {
+  background: var(--primary);
+  box-shadow: 0 0 10px -1px color-mix(in srgb, var(--primary) 65%, transparent);
+}
+
+/* Custom fine-pointer cursor — a classic green pointer with an orbital ring
+   that becomes a pointing hand over links and buttons. */
+html[data-green-cursor="true"],
+html[data-green-cursor="true"] * {
+  cursor: none !important;
+}
+
+.green-cursor {
+  --gc-fill: var(--primary);
+  --gc-edge: var(--primary-foreground);
+  --gc-glow: color-mix(in srgb, var(--primary) 58%, transparent);
+  --gc-soft: color-mix(in srgb, var(--primary) 13%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.green-cursor[data-surface="dark"] {
+  --gc-fill: #c9f26b;
+  --gc-edge: #06130f;
+  --gc-glow: rgba(201, 242, 107, 0.58);
+  --gc-soft: rgba(201, 242, 107, 0.15);
+}
+
+.green-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.green-cursor__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid color-mix(in srgb, var(--gc-fill) 62%, transparent);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, var(--gc-soft) 0%, transparent 68%);
+  box-shadow:
+    inset 0 0 12px var(--gc-soft),
+    0 0 20px -5px var(--gc-glow);
+  transition:
+    width 0.28s var(--auth-ease),
+    height 0.28s var(--auth-ease),
+    border-radius 0.28s var(--auth-ease),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    scale 0.2s var(--auth-ease);
+  will-change: transform;
+}
+
+.green-cursor__glyph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  will-change: transform;
+}
+
+.green-cursor__arrow,
+.green-cursor__hand {
+  display: block;
+  height: auto;
+  fill: var(--gc-fill);
+  stroke: var(--gc-edge);
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+  filter:
+    drop-shadow(0 2px 3px rgba(2, 10, 7, 0.28))
+    drop-shadow(0 0 7px var(--gc-glow));
+  transition:
+    opacity 0.18s ease,
+    scale 0.2s var(--auth-ease);
+}
+
+.green-cursor__arrow {
+  width: 25px;
+  margin: -0.5px 0 0 -0.5px;
+}
+
+.green-cursor__hand {
+  display: none;
+  width: 28px;
+  margin: -2px 0 0 -10.5px;
+}
+
+.green-cursor[data-mode="interactive"] .green-cursor__arrow,
+.green-cursor[data-mode="eye"] .green-cursor__arrow {
+  display: none;
+}
+
+.green-cursor[data-mode="interactive"] .green-cursor__hand,
+.green-cursor[data-mode="eye"] .green-cursor__hand {
+  display: block;
+}
+
+.green-cursor[data-mode="interactive"] .green-cursor__ring,
+.green-cursor[data-mode="eye"] .green-cursor__ring {
+  width: 44px;
+  height: 44px;
+  border-color: color-mix(in srgb, var(--gc-fill) 82%, transparent);
+  background: radial-gradient(circle, var(--gc-soft) 0%, transparent 72%);
+  box-shadow:
+    inset 0 0 16px var(--gc-soft),
+    0 0 24px -5px var(--gc-glow);
+}
+
+.green-cursor[data-mode="eye"] .green-cursor__ring {
+  border-color: var(--gc-fill);
+  box-shadow:
+    inset 0 0 18px var(--gc-soft),
+    0 0 28px -4px var(--gc-glow);
+}
+
+.green-cursor[data-mode="text"] .green-cursor__glyph {
+  opacity: 0;
+}
+
+.green-cursor[data-mode="text"] .green-cursor__ring {
+  width: 2px;
+  height: 27px;
+  border-color: transparent;
+  border-radius: 999px;
+  background: var(--gc-fill);
+  box-shadow: 0 0 14px 1px var(--gc-glow);
+}
+
+.green-cursor[data-pressed="true"] .green-cursor__ring {
+  scale: 0.78;
+}
+
+.green-cursor[data-pressed="true"] .green-cursor__arrow,
+.green-cursor[data-pressed="true"] .green-cursor__hand {
+  scale: 0.9;
+}
+
+.green-cursor__ripple {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: 1px solid var(--gc-fill);
+  border-radius: 999px;
+  opacity: 0;
+}
+
+.green-cursor__ripple.is-active {
+  animation: green-cursor-ripple 0.55s var(--auth-ease) forwards;
+}
+
+@keyframes green-cursor-ripple {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-rail-packet,
+  .auth-shell .auth-submit::before,
+  .auth-eye__glyph svg {
+    animation: none !important;
+  }
+
+  .auth-rail-packet {
+    display: none;
+  }
+
+  .green-cursor {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .coverage-halo,
   .coverage-orbit,

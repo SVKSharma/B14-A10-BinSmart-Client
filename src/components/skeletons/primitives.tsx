@@ -689,53 +689,67 @@ export function AuthCardSkeleton({
     );
   }
 
+  const showModeSwitch = variant === "login" || variant === "register";
+
   return (
-    <div className="space-y-7">
-      <div className="space-y-2.5">
-        <Skeleton className="h-3 w-28 rounded-full" />
-        <Skeleton className="h-10 w-4/5 rounded-xl" />
-        <div className="space-y-2 pt-1">
-          <Skeleton className="h-4 w-full rounded-full" />
-          <Skeleton className="h-4 w-2/3 rounded-full" />
+    <div>
+      {showModeSwitch ? (
+        <Skeleton className="mb-5 h-12 w-full rounded-full" />
+      ) : null}
+      <div className="space-y-6">
+        <div className="space-y-4">
+          <Skeleton className="h-6 w-32 rounded-full" />
+          <div className="space-y-2.5">
+            <Skeleton className="h-10 w-4/5 rounded-xl sm:h-11" />
+            <Skeleton className="h-4 w-full rounded-full" />
+            <Skeleton className="h-4 w-2/3 rounded-full" />
+          </div>
         </div>
-      </div>
 
-      <div className="space-y-5">
-        {variant === "login" ? (
-          <>
-            <Skeleton className="h-12 w-full rounded-full" />
-            <div className="flex items-center gap-3">
-              <Skeleton className="h-px flex-1 rounded-full" />
-              <Skeleton className="h-3 w-10 rounded-full" />
-              <Skeleton className="h-px flex-1 rounded-full" />
+        <div className="space-y-4">
+          {variant !== "change-password" ? (
+            <>
+              <Skeleton className="h-12 w-full rounded-xl" />
+              <div className="flex items-center gap-3">
+                <Skeleton className="h-px flex-1 rounded-full" />
+                <Skeleton className="h-3 w-28 rounded-full" />
+                <Skeleton className="h-px flex-1 rounded-full" />
+              </div>
+            </>
+          ) : null}
+
+          {Array.from(
+            { length: fields || (variant === "login" ? 2 : 0) },
+            (_, index) => (
+              <div key={index} className="space-y-2">
+                <Skeleton className="h-3 w-24 rounded-full" />
+                <Skeleton className="h-12 w-full rounded-xl" />
+              </div>
+            ),
+          )}
+
+          {variant === "register" ? (
+            <div className="flex flex-wrap gap-1.5">
+              <Skeleton className="h-5 w-28 rounded-full" />
+              <Skeleton className="h-5 w-32 rounded-full" />
+              <Skeleton className="h-5 w-28 rounded-full" />
             </div>
-          </>
-        ) : null}
+          ) : null}
 
-        {Array.from({ length: fields || (variant === "login" ? 2 : 0) }, (_, index) => (
-          <div key={index} className="space-y-2">
-            <Skeleton className="h-3 w-24 rounded-full" />
-            <Skeleton className="h-11 w-full rounded-xl" />
-          </div>
-        ))}
+          {variant === "change-password" ? (
+            <div className="space-y-2.5 rounded-xl bg-clay/10 p-4">
+              <Skeleton className="h-3 w-32 rounded-full" />
+              <Skeleton className="h-3 w-full rounded-full" />
+              <Skeleton className="h-3 w-5/6 rounded-full" />
+            </div>
+          ) : null}
 
-        {variant === "register" ? (
-          <Skeleton className="h-3 w-2/3 rounded-full" />
-        ) : null}
+          <Skeleton className="h-12 w-full rounded-xl" />
+        </div>
 
-        {variant === "change-password" ? (
-          <div className="space-y-2.5 rounded-2xl bg-muted/40 p-4">
-            <Skeleton className="h-3 w-32 rounded-full" />
-            <Skeleton className="h-3 w-full rounded-full" />
-            <Skeleton className="h-3 w-5/6 rounded-full" />
-          </div>
-        ) : null}
-
-        <Skeleton className="h-12 w-full rounded-full" />
-      </div>
-
-      <div className="border-t border-border pt-5">
-        <Skeleton className="h-4 w-1/2 rounded-full" />
+        <div className="border-t border-border/70 pt-5">
+          <Skeleton className="h-4 w-1/2 rounded-full" />
+        </div>
       </div>
     </div>
   );

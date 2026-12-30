@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
+import { GreenCursor } from "@/components/fx/green-cursor";
+import { SignalField } from "@/components/fx/signal-field";
 import { HeroCollectionLoop } from "@/components/public/hero-collection-loop";
 import { PickupCtaButton } from "@/components/public/pickup-cta-button";
 
@@ -46,11 +48,20 @@ export function HomeHero() {
   return (
     <section
       aria-labelledby="hero-title"
+      data-home-hero=""
       className="relative isolate overflow-hidden"
     >
       <div
         aria-hidden="true"
         className="field-grid pointer-events-none absolute inset-0 -z-20"
+      />
+      <SignalField
+        className="-z-10"
+        cellSize={52}
+        appearance="theme"
+        baseGrid={false}
+        ambient={false}
+        gridOrigin="start"
       />
       <div
         aria-hidden="true"
@@ -157,7 +168,10 @@ export function HomeHero() {
               aria-hidden="true"
               className="absolute -inset-2 rounded-[2.75rem] border border-dashed border-primary/30 sm:-inset-3 sm:rounded-[3rem]"
             />
-            <div className="premium-card premium-card-dark relative overflow-hidden rounded-[2.5rem] bg-[#10231B] ring-1 ring-foreground/10">
+            <div
+              data-cursor-surface="dark"
+              className="premium-card premium-card-dark relative overflow-hidden rounded-[2.5rem] bg-[#10231B] ring-1 ring-foreground/10"
+            >
               <div className="relative aspect-[4/5] w-full sm:aspect-[6/5] lg:aspect-[4/5]">
                 <HeroCollectionLoop />
               </div>
@@ -204,6 +218,8 @@ export function HomeHero() {
           </div>
         </div>
       </div>
+
+      <GreenCursor rootSelector="[data-home-hero]" />
     </section>
   );
 }

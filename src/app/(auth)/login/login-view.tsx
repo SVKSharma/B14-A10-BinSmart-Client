@@ -22,6 +22,8 @@ import { startGoogleSignIn } from "@/lib/google-sign-in";
 import { loginSchema, type LoginValues } from "@/lib/validation";
 import { AuthCard } from "@/components/auth/auth-card";
 import { GuestOnly } from "@/components/auth/auth-gate";
+import { AuthModeSwitch } from "@/components/auth/auth-mode-switch";
+import { emitAuthSignal } from "@/components/auth/auth-signal";
 import { FormAlert } from "@/components/auth/form-alert";
 import { GoogleButton } from "@/components/auth/google-button";
 import { PasswordInput } from "@/components/auth/password-input";
@@ -52,6 +54,7 @@ function LoginForm({ nextParam }: { nextParam: string | null }) {
 
   async function onSubmit(values: LoginValues) {
     setFormError(null);
+    emitAuthSignal("submit");
     let result: Awaited<ReturnType<typeof authClient.signIn.email>>;
     try {
       result = await authClient.signIn.email({
@@ -64,6 +67,7 @@ function LoginForm({ nextParam }: { nextParam: string | null }) {
         "We couldn't sign you in. Please try again.",
       );
       setFormError(getAuthErrorMessage(normalized.code, normalized.message));
+      emitAuthSignal("error");
       return;
     }
 
@@ -73,11 +77,13 @@ function LoginForm({ nextParam }: { nextParam: string | null }) {
         "We couldn't sign you in. Please try again.",
       );
       setFormError(getAuthErrorMessage(normalized.code, normalized.message));
+      emitAuthSignal("error");
       return;
     }
 
     // Session cookie is now set (new session): drop any previous in-memory
     // JWT, then re-read `/api/me` for the authoritative role flags.
+    emitAuthSignal("success");
     clearAuthToken();
     const me = await refresh();
     if (me) {
@@ -95,6 +101,7 @@ function LoginForm({ nextParam }: { nextParam: string | null }) {
     const { error } = await startGoogleSignIn(nextParam);
     if (error) {
       setFormError(error);
+      emitAuthSignal("error");
       setGoogleLoading(false);
     }
   }
@@ -103,96 +110,100 @@ function LoginForm({ nextParam }: { nextParam: string | null }) {
   const registerHref = withNextParam("/register", nextParam);
 
   return (
-    <AuthCard
-      eyebrow="Welcome back"
-      title="Sign in to your bin."
-      description="Track pickups, see verified weights and keep every recycling handover in one place."
-      footer={
-        <p>
-          New to Bin Smart?{" "}
-          <Link
-            href={registerHref}
-            className="font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Create a customer account
-          </Link>
-        </p>
-      }
-    >
-      <div className="space-y-4">
-        {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
+    <>
+      <AuthModeSwitch active="login" nextParam={nextParam} />
+      <AuthCard
+        eyebrow="Welcome back"
+        title="Sign in to your bin."
+        description="Track pickups, see verified weights and keep every recycling handover in one place."
+        footer={
+          <p>
+            New to Bin Smart?{" "}
+            <Link
+              href={registerHref}
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Create a customer account
+            </Link>
+          </p>
+        }
+      >
+        <div className="space-y-4">
+          {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
 
-        <GoogleButton
-          loading={googleLoading}
-          disabled={busy}
-          onClick={() => void onGoogleClick()}
-        />
-
-        <div className="flex items-center gap-3">
-          <Separator className="flex-1" />
-          <span className="text-xs text-muted-foreground">
-            or continue with email
-          </span>
-          <Separator className="flex-1" />
-        </div>
-
-        <form
-          noValidate
-          onSubmit={handleSubmit(onSubmit)}
-          className="space-y-5"
-          aria-busy={isSubmitting || undefined}
-        >
-          <FormField
-            id="login-email"
-            label="Email address"
-            error={errors.email?.message}
-            required
-          >
-            <Input
-              {...register("email")}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              disabled={busy}
-            />
-          </FormField>
-
-          <FormField
-            id="login-password"
-            label="Password"
-            error={errors.password?.message}
-            required
-          >
-            <PasswordInput
-              {...register("password")}
-              autoComplete="current-password"
-              placeholder="Your password"
-              disabled={busy}
-            />
-          </FormField>
-
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full"
-            loading={isSubmitting}
+          <GoogleButton
+            loading={googleLoading}
             disabled={busy}
-          >
-            Sign in
-            {!isSubmitting ? (
-              <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-            ) : null}
-          </Button>
-        </form>
+            onClick={() => void onGoogleClick()}
+          />
 
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          Operator and admin accounts are created by Bin Smart. Sign in with the
-          temporary password you were given, and you&apos;ll be asked to change
-          it first.
-        </p>
-      </div>
-    </AuthCard>
+          <div className="flex items-center gap-3">
+            <Separator className="flex-1" />
+            <span className="metric text-[10px] tracking-[0.16em] text-muted-foreground/80 uppercase">
+              or continue with email
+            </span>
+            <Separator className="flex-1" />
+          </div>
+
+          <form
+            noValidate
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-4"
+            aria-busy={isSubmitting || undefined}
+          >
+            <FormField
+              id="login-email"
+              label="Email address"
+              error={errors.email?.message}
+              required
+            >
+              <Input
+                {...register("email")}
+                className="auth-input"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                disabled={busy}
+              />
+            </FormField>
+
+            <FormField
+              id="login-password"
+              label="Password"
+              error={errors.password?.message}
+              required
+            >
+              <PasswordInput
+                {...register("password")}
+                autoComplete="current-password"
+                placeholder="Your password"
+                disabled={busy}
+              />
+            </FormField>
+
+            <Button
+              type="submit"
+              size="lg"
+              className="auth-submit w-full"
+              loading={isSubmitting}
+              disabled={busy}
+            >
+              Sign in
+              {!isSubmitting ? (
+                <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
+              ) : null}
+            </Button>
+          </form>
+
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Operator and admin accounts are created by Bin Smart. Sign in with the
+            temporary password you were given, and you&apos;ll be asked to change
+            it first.
+          </p>
+        </div>
+      </AuthCard>
+    </>
   );
 }
 
