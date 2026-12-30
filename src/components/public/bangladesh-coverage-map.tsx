@@ -90,6 +90,7 @@ const HUB_IDS = new Map(
 );
 
 const CAPITAL_ID = HUB_IDS.get("Dhaka") ?? "dhaka";
+const HUB_DISTRICT_IDS = new Set(HUB_IDS.values());
 
 interface NetworkEdge {
   id: string;
@@ -262,6 +263,10 @@ function MapCanvas({
           <stop offset="0%" stopColor="#E4FF9B" />
           <stop offset="100%" stopColor="#C9F26B" />
         </linearGradient>
+        <linearGradient id={`${glowId}-land`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#1D4B39" />
+          <stop offset="100%" stopColor="#143A2C" />
+        </linearGradient>
       </defs>
 
       <ellipse cx="360" cy="380" rx="320" ry="330" fill={`url(#${glowId})`} />
@@ -282,18 +287,29 @@ function MapCanvas({
       <g>
         {PROJECTED_DISTRICTS.map((district) => {
           const isLive = liveByDistrict.has(district.id);
+          const isHub = HUB_DISTRICT_IDS.has(district.id);
           const isActive = activeId === district.id;
           const isSelected = selectedId === district.id;
           const inFocus =
             focusDivision === "all" || district.division === focusDivision;
-          const fill = isLive
-            ? isActive
-              ? "#E4FF9B"
-              : `url(#${glowId}-live)`
-            : isActive
-              ? "#3D6B58"
+          // Every district can be live at once, so live areas stay a deep
+          // forest tone with lime outlines and nodes; division hubs and the
+          // hovered/selected district carry the full lime fill. That keeps the
+          // dark-map contrast and leaves the travelling packets readable.
+          const fill = isActive
+            ? "#E4FF9B"
+            : isLive
+              ? isHub
+                ? `url(#${glowId}-live)`
+                : `url(#${glowId}-land)`
               : "#1E4034";
-          const stroke = isLive ? "#10231B" : isActive ? "#C9F26B" : "#72C7D9";
+          const stroke = isActive
+            ? "#10231B"
+            : isLive
+              ? isHub
+                ? "#10231B"
+                : "#C9F26B"
+              : "#72C7D9";
           return (
             <path
               key={district.id}
@@ -302,7 +318,15 @@ function MapCanvas({
               fillRule="evenodd"
               stroke={stroke}
               strokeWidth={isActive || isSelected ? 2.2 : 1}
-              strokeOpacity={isLive ? 0.6 : isActive ? 0.9 : 0.28}
+              strokeOpacity={
+                isActive || isSelected
+                  ? 0.85
+                  : isLive
+                    ? isHub
+                      ? 0.6
+                      : 0.5
+                    : 0.28
+              }
               opacity={inFocus ? 1 : 0.28}
               className="cursor-pointer transition-[opacity,fill] duration-300 outline-none"
               onMouseEnter={() => onHover(district.id)}
@@ -581,7 +605,7 @@ const PHASES = [
     label: "03 · Live pickup areas",
     title: "Coverage you can see.",
     description:
-      "Lime districts have active pickup areas in the live catalog. Select any district to see the upazilas and neighbourhoods we serve.",
+      "Lime outlines mark districts with active pickup areas in the live catalog. Select any district to see the upazilas and neighbourhoods we serve.",
   },
 ] as const;
 
@@ -899,7 +923,7 @@ export function BangladeshCoverageMap({
                     </div>
                     <p className="text-xs leading-relaxed text-[#F6F2E8]/55">
                       {areasOk
-                        ? "Lime districts have active pickup areas in the live catalog. Select a district to inspect it."
+                        ? "Lime outlines mark districts with active pickup areas in the live catalog. Select a district to inspect it."
                         : "Live service areas are unavailable right now — showing the national network only."}
                     </p>
                   </div>
